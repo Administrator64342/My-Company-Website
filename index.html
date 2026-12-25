@@ -56,7 +56,7 @@ footer .flex-col a,footer .flex-col button{justify-content:flex-start}
 
 <header class="sticky top-0 z-20 border-b border-slate-200 dark:border-slate-700 bg-white dark:bg-ink">
  <nav class="max-w-6xl mx-auto flex items-center gap-3 px-4 h-16">
-  <a href="#top" class="flex items-center gap-2 font-bold mr-auto min-w-0"><svg id="mono" viewBox="0 0 40 40" class="w-9 h-9 shrink-0" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0a66d6"/><text x="20" y="25.5" text-anchor="middle" font-size="15" font-weight="800" font-family="system-ui,sans-serif" fill="#fff">DJX</text></svg><img id="logo" alt="" class="w-9 h-9" hidden onerror="this.style.display='none';document.getElementById('mono').style.display=''"><span data-c="company" class="truncate"></span></a>
+  <a href="#top" class="flex items-center gap-2 font-bold mr-auto min-w-0"><svg id="mono" viewBox="0 0 40 40" class="w-9 h-9 shrink-0" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0a66d6"/><text x="20" y="25.5" text-anchor="middle" font-size="15" font-weight="800" font-family="system-ui,sans-serif" fill="#fff" data-t="logoText">DJX</text></svg><img id="logo" alt="" class="w-9 h-9" hidden onerror="this.style.display='none';document.getElementById('mono').style.display=''"><span data-c="company" class="truncate"></span></a>
   <div class="hidden md:flex gap-6"><a href="#services">Services</a><a href="#why">Why us</a><a href="#contact">Contact</a></div>
   <button id="theme" aria-label="Switch dark or light mode" class="p-2 text-xl"><span class="dark:hidden">☾</span><span class="hidden dark:inline">☀</span></button>
   <a href="#contact" class="bg-signal text-white rounded-md px-3 py-2 text-sm font-semibold whitespace-nowrap">Get a quote</a>
@@ -67,48 +67,48 @@ footer .flex-col a,footer .flex-col button{justify-content:flex-start}
 <main id="top">
 <section class="grid-bg">
  <div class="max-w-6xl mx-auto px-4 py-20 md:py-32">
-  <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight max-w-4xl leading-tight">From the first cable to the last screen, one team builds it.</h1>
-  <p class="mt-5 text-lg max-w-2xl text-slate-600 dark:text-slate-300">IT, multi-brand firewalls, structured cabling, security, LED displays, automation and power solutions.</p>
+  <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight max-w-4xl leading-tight" data-t="heroTitle">From the first cable to the last screen, one team builds it.</h1>
+  <p class="mt-5 text-lg max-w-2xl text-slate-600 dark:text-slate-300" data-t="heroSubtitle">IT, multi-brand firewalls, structured cabling, security, LED displays, automation and power solutions.</p>
   <p data-c="tagline" class="mt-2 font-semibold"></p>
   <div class="mt-8 flex flex-wrap gap-3"><a href="#contact" class="bg-signal text-white rounded-md px-6 py-3 font-semibold">Get a quote</a><a href="#services" class="border-2 border-current rounded-md px-6 py-3 font-semibold">View services</a></div>
  </div>
 </section>
 
 <section class="bg-ink dark:bg-black/30 text-white">
- <ul class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 px-4 py-8 font-semibold border-b-4 border-fibre">
+ <ul id="stats" class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 px-4 py-8 font-semibold border-b-4 border-fibre">
   <li>5+ years experience</li><li>End-to-end turnkey execution</li><li>Multi-brand enterprise security</li><li>24/7 technical support</li>
  </ul>
 </section>
 
 <section id="services" class="max-w-6xl mx-auto px-4 py-16">
- <h2 class="text-3xl font-bold">Our services</h2>
+ <h2 class="text-3xl font-bold" data-t="servicesTitle">Our services</h2>
  <div id="tabs" class="flex gap-2 overflow-x-auto py-5" role="group" aria-label="Filter services"></div>
  <div id="list" class="grid md:grid-cols-2 gap-6"></div>
 </section>
 
 <section class="border-y border-slate-200 dark:border-slate-700">
  <div class="max-w-6xl mx-auto px-4 py-10">
-  <h2 class="text-xl font-bold">Technologies and brands we work with</h2>
+  <h2 class="text-xl font-bold" data-t="brandsTitle">Technologies and brands we work with</h2>
   <p class="mt-4 leading-9 font-semibold text-slate-500 dark:text-slate-400 flex flex-wrap gap-x-7" id="brands"></p>
  </div>
 </section>
 
 <section id="why" class="max-w-6xl mx-auto px-4 py-16">
- <h2 class="text-3xl font-bold">Why choose us</h2>
- <div class="mt-6 grid md:grid-cols-2 gap-8">
+ <h2 class="text-3xl font-bold" data-t="whyTitle">Why choose us</h2>
+ <div id="whyList" class="mt-6 grid md:grid-cols-2 gap-8">
   <div><h3 class="font-bold">Everything under one roof</h3><p>Hardware, cabling, software, networking and power handled by one team.</p></div>
   <div><h3 class="font-bold">Enterprise security standards</h3><p>Firewall hardening and secure VPN across multiple brands.</p></div>
   <div><h3 class="font-bold">Fast deployment</h3><p>Planned installation, testing, labeling and handover.</p></div>
   <div><h3 class="font-bold">AMC support</h3><p>Maintenance contracts and emergency troubleshooting after handover.</p></div>
  </div>
- <h2 class="text-2xl font-bold mt-14">Service areas</h2>
+ <h2 class="text-2xl font-bold mt-14" data-t="areasTitle">Service areas</h2>
  <p id="areas" class="mt-3 text-lg"></p>
 </section>
 
 <section id="contact" class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10">
  <div>
-  <h2 class="text-3xl font-bold">Request a quote</h2>
-  <p class="mt-4">Tell us what you need, or contact us directly.</p>
+  <h2 class="text-3xl font-bold" data-t="contactTitle">Request a quote</h2>
+  <p class="mt-4" data-t="contactIntro">Tell us what you need, or contact us directly.</p>
   <p class="mt-4">Phone: <a id="tel" data-c="phone" class="underline"></a></p>
   <p>WhatsApp: <a id="wa" data-c="whatsapp" class="underline" target="_blank" rel="noopener"></a></p>
   <p>Email: <a id="mail" data-c="email" class="underline break-all"></a></p>
@@ -128,7 +128,7 @@ footer .flex-col a,footer .flex-col button{justify-content:flex-start}
 
 <footer class="bg-ink dark:bg-black/40 text-slate-200 px-4 pt-10 pb-48">
  <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
-  <div><b data-c="company"></b><p>Turnkey IT, security, LED, automation and power solutions in the UAE.</p><div class="flex items-center gap-4 mt-3"><a data-ig target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg></a><div id="social" class="flex gap-4 underline"></div></div></div>
+  <div><b data-c="company"></b><p data-t="footerText">Turnkey IT, security, LED, automation and power solutions in the UAE.</p><div class="flex items-center gap-4 mt-3"><a data-ig target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg></a><div id="social" class="flex gap-4 underline"></div></div></div>
   <div class="flex flex-col"><b>Quick links</b><a href="#services">Services</a><a href="#why">Why us</a><a href="#contact">Contact</a><button class="text-left" onclick="privacy.showModal()">Privacy policy</button></div>
   <div><b>Services</b><ul id="foot"></ul></div>
  </div>
@@ -159,7 +159,7 @@ footer .flex-col a,footer .flex-col button{justify-content:flex-start}
 
 <dialog id="privacy" class="max-w-md rounded-lg p-6">
  <h2 class="text-xl font-bold">Privacy policy</h2>
- <p class="mt-3">We use the details you send in the quote form only to reply to your enquiry. The form is delivered by Web3Forms. We do not sell your data. Your theme choice and a copy of this site are stored on your device. The page loads styling from the Tailwind CDN. Contact us to have your details deleted.</p>
+ <p class="mt-3" data-t="privacyText">We use the details you send in the quote form only to reply to your enquiry. The form is delivered by Web3Forms. We do not sell your data. Your theme choice and a copy of this site are stored on your device. The page loads styling from the Tailwind CDN. Contact us to have your details deleted.</p>
  <form method="dialog"><button class="mt-4 underline">Close</button></form>
 </dialog>
 
@@ -195,7 +195,17 @@ const DEFAULTS={"led":["Led-1.jpeg","Led-2.jpeg","Led-3.jpeg"],"it":["IT Infrast
 const src=n=>'./images/'+encodeURIComponent(n);
 const BRANDS='Fortinet,Cisco,Palo Alto,Sophos,SonicWall,WatchGuard,Ubiquiti,MikroTik,Linksys,Hikvision,Dahua,Synology,Colorlight,ZKTeco,Microsoft,SAP';
 
+const getJSON=async file=>{try{const r=await fetch('./'+file,{cache:'no-cache',signal:AbortSignal.timeout?.(6000)});if(r.ok)return await r.json()||{}}catch(e){}return {}};
+const [gallery,data,X]=await Promise.all(['gallery.json','services.json','site-content.json'].map(getJSON));
 const $=id=>document.getElementById(id), C=SITE_CONFIG;
+// site-content.json replaces the built-in values; empty entries keep them
+for(const k of ['company','tagline','phone','whatsapp','email','instagramUrl','wechatId','wechatQrImage','web3formsKey'])
+ if(typeof X[k]==='string'&&X[k]&&(k!=='instagramUrl'||X[k].startsWith('https://')))C[k]=X[k];
+if(Array.isArray(X.serviceAreas))C.serviceAreas=X.serviceAreas;
+document.querySelectorAll('[data-t]').forEach(e=>{const v=X[e.dataset.t];if(typeof v==='string'&&v)e.textContent=v});
+if(Array.isArray(X.stats))$('stats').replaceChildren(...X.stats.map(t=>Object.assign(document.createElement('li'),{textContent:t})));
+if(Array.isArray(X.whyCards))$('whyList').replaceChildren(...X.whyCards.map(c=>{const d=document.createElement('div');
+ d.append(Object.assign(document.createElement('h3'),{className:'font-bold',textContent:c.title}),Object.assign(document.createElement('p'),{textContent:c.text}));return d}));
 const el=(tag,text,cls,parent)=>{const e=document.createElement(tag);e.textContent=text;e.className=cls||'';if(parent)parent.append(e);return e};
 document.querySelectorAll('[data-c]').forEach(e=>e.textContent=C[e.dataset.c]);
 document.title=C.company+' | IT, Security, LED, Cabling & Automation in UAE';
@@ -204,7 +214,7 @@ if(C.logo){$('logo').src=C.logo;$('logo').hidden=false;$('mono').style.display='
 $('wa').href=$('float').href=wa;
 document.querySelectorAll('[data-ig]').forEach(a=>a.href=C.instagramUrl||'https://www.instagram.com/');$('year').textContent=new Date().getFullYear();
 $('areas').textContent=C.serviceAreas.join(', ')+', United Arab Emirates';
-BRANDS.split(',').forEach(b=>el('span',b,'',$('brands')));
+(Array.isArray(X.brands)?X.brands:BRANDS.split(',')).forEach(b=>el('span',b,'',$('brands')));
 for(const [n,url] of Object.entries(C.social))if(url){const a=el('a',n,'',$('social'));a.href=url;a.target='_blank';a.rel='noopener'}
 
 let set=[],pos=0,startX=0;
@@ -227,8 +237,6 @@ $('wcShut').onclick=()=>$('wc').close();
 $('wc').onclick=e=>{if(e.target===$('wc'))$('wc').close()};
 $('wcCopy').onclick=async()=>{try{await navigator.clipboard.writeText(C.wechatId);$('wcCopy').textContent='Copied'}catch(e){$('wcCopy').textContent='Press and hold the ID to copy'}};
 
-const getJSON=async file=>{try{const r=await fetch('./'+file,{cache:'no-cache',signal:AbortSignal.timeout?.(6000)});if(r.ok)return await r.json()||{}}catch(e){}return {}};
-const [gallery,data]=await Promise.all([getJSON('gallery.json'),getJSON('services.json')]);
 // text from services.json replaces the built-in fallback above
 SERVICES.forEach((row,i)=>{
  row[2]=row[2].split(';');

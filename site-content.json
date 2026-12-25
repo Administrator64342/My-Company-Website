@@ -1,0 +1,70 @@
+{
+  "company": "DJX Technologies",
+  "tagline": "Your turnkey technology partner",
+  "phone": "+971 52 581 1072",
+  "whatsapp": "+971 52 581 1072",
+  "instagramUrl": "https://www.instagram.com/shibily_dhanish_villan/",
+  "wechatQrImage": "",
+  "email": "",
+  "wechatId": "",
+  "web3formsKey": "",
+  "logoText": "DJX",
+  "serviceAreas": [
+    "Dubai",
+    "Umm Al Quwain",
+    "Sharjah",
+    "Abu Dhabi"
+  ],
+  "heroTitle": "From the first cable to the last screen, one team builds it.",
+  "heroSubtitle": "IT, multi-brand firewalls, structured cabling, security, LED displays, automation and power solutions.",
+  "servicesTitle": "Our services",
+  "brandsTitle": "Technologies and brands we work with",
+  "whyTitle": "Why choose us",
+  "areasTitle": "Service areas",
+  "contactTitle": "Request a quote",
+  "contactIntro": "Tell us what you need, or contact us directly.",
+  "footerText": "Turnkey IT, security, LED, automation and power solutions in the UAE.",
+  "privacyText": "We use the details you send in the quote form only to reply to your enquiry. The form is delivered by Web3Forms. We do not sell your data. Your theme choice and a copy of this site are stored on your device. The page loads styling from the Tailwind CDN. Contact us to have your details deleted.",
+  "stats": [
+    "5+ years experience",
+    "End-to-end turnkey execution",
+    "Multi-brand enterprise security",
+    "24/7 technical support"
+  ],
+  "whyCards": [
+    {
+      "title": "Everything under one roof",
+      "text": "Hardware, cabling, software, networking and power handled by one team."
+    },
+    {
+      "title": "Enterprise security standards",
+      "text": "Firewall hardening and secure VPN across multiple brands."
+    },
+    {
+      "title": "Fast deployment",
+      "text": "Planned installation, testing, labeling and handover."
+    },
+    {
+      "title": "AMC support",
+      "text": "Maintenance contracts and emergency troubleshooting after handover."
+    }
+  ],
+  "brands": [
+    "Fortinet",
+    "Cisco",
+    "Palo Alto",
+    "Sophos",
+    "SonicWall",
+    "WatchGuard",
+    "Ubiquiti",
+    "MikroTik",
+    "Linksys",
+    "Hikvision",
+    "Dahua",
+    "Synology",
+    "Colorlight",
+    "ZKTeco",
+    "Microsoft",
+    "SAP"
+  ]
+}

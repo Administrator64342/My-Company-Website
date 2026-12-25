@@ -19,10 +19,13 @@ figure button{width:100%;color:#d33;background:none}
 #status{position:fixed;left:0;right:0;bottom:0;margin:0;padding:14px;background:#0b1f33;color:#fff;text-align:center}
 #status:empty{display:none}
 #status.bad{background:#a11}
-.busy button,.busy .add,.busy input{opacity:.5;pointer-events:none}
+.busy button,.busy .add,.busy input,.busy textarea{opacity:.5;pointer-events:none}
 [hidden]{display:none!important}
 .row{display:flex;gap:8px;align-items:center}
-.row input{margin:4px 0;flex:1;min-width:0}
+.row input,.row textarea{margin:4px 0;flex:1;min-width:0}
+textarea{font:inherit;width:100%;box-sizing:border-box;border-radius:8px;border:1px solid #8886;padding:8px 14px}
+.col{flex:1;min-width:0}
+summary{font-size:1.2rem;font-weight:700;min-height:44px;cursor:pointer}
 .row button{color:#d33;background:none;min-width:44px}
 </style>
 </head>
@@ -42,7 +45,7 @@ figure button{width:100%;color:#d33;background:none}
 const API='https://api.github.com/repos/Administrator64342/My-Company-Website/contents/', BRANCH='main';
 const CATS={led:'LED display',it:'IT, firewall & server',cabling:'Cabling & networking',software:'Software & ERP',security:'Security & surveillance',automation:'Automation & BMS',power:'Electrical & power',support:'Support & AMC'};
 const $=id=>document.getElementById(id);
-let token='',text={},dirty=new Set(),gallery={},files={},busy=false;
+let site=null,siteOpen=false,token='',text={},dirty=new Set(),gallery={},files={},busy=false;
 try{token=localStorage.getItem('ghToken')||''}catch(e){}
 
 const say=(t,bad)=>{$('status').textContent=t;$('status').className=bad?'bad':''};
@@ -73,6 +76,7 @@ async function saveJSON(path,change,message){
 const saveGallery=async(change,message)=>gallery=await saveJSON('gallery.json',change,message);
 async function load(){
  gallery=(await readJSON('gallery.json')).data;
+ if(!dirty.has('#site'))try{site=(await readJSON('site-content.json')).data}catch(e){if(e.status!==404)throw e;site=null}
  // keep any unsaved text edits
  (await readJSON('services.json')).data.services.forEach(s=>{if(!dirty.has(s.id))text[s.id]=s});
  files={};(await api('images')).forEach(f=>files[f.name]=f);
@@ -81,6 +85,7 @@ async function load(){
 function make(tag,props,parent){const e=Object.assign(document.createElement(tag),props);parent.append(e);return e}
 function render(){
  $('list').textContent='';
+ siteEditor($('list'));
  for(const [id,title] of Object.entries(CATS)){
   const sec=make('section',{},$('list')), names=gallery[id]||[];
   const t=text[id]||(text[id]={id,title,bullets:[]});
@@ -121,6 +126,47 @@ function saveText(t){run(async()=>{
  say('Saving...');
  await saveJSON('services.json',d=>{const i=d.services.findIndex(s=>s.id===t.id);if(i<0)d.services.push(clean);else d.services[i]=clean},'Update text: '+t.id);
  text[t.id]=clean;dirty.delete(t.id);render();
+ say('Saved! Site will update in 1-2 minutes.');
+})}
+const FIELDS=[['company','Company name'],['logoText','Logo letters'],['tagline','Tagline'],['heroTitle','Main headline','area'],['heroSubtitle','Subtitle','area'],['stats','Highlights','list'],
+['servicesTitle','Services section title'],['brandsTitle','Brands section title'],['brands','Brand names','list'],['whyTitle','"Why choose us" title'],['whyCards','Feature cards','cards'],
+['areasTitle','Service areas title'],['serviceAreas','Service areas','list'],['contactTitle','Contact title'],['contactIntro','Contact introduction','area'],['phone','Phone number'],['whatsapp','WhatsApp number (with country code)'],['email','Email'],['instagramUrl','Instagram link'],['wechatId','WeChat ID'],['wechatQrImage','WeChat QR image path'],['web3formsKey','Web3Forms access key'],['footerText','Footer text','area'],['privacyText','Privacy policy','area']];
+function siteEditor(root){
+ const d=make('details',{open:siteOpen,ontoggle:()=>siteOpen=d.open},make('section',{},root));
+ make('summary',{textContent:'Site content (headline, brands, contacts...)'},d);
+ if(!site){make('p',{textContent:'Upload site-content.json to your repository, then tap Refresh.'},d);return}
+ const touch=()=>dirty.add('#site');
+ const input=(parent,obj,key,label,area)=>make(area?'textarea':'input',{value:obj[key]||'',ariaLabel:label,placeholder:label,rows:3,oninput:e=>{obj[key]=e.target.value;touch()}},parent);
+ for(const [key,label,type] of FIELDS){
+  make('h3',{textContent:label},d);
+  const box=make('div',{},d);
+  if(type!=='list'&&type!=='cards'){input(make('div',{className:'row'},box),site,key,label,type==='area');continue}
+  const cards=type==='cards', items=site[key]||(site[key]=[]);
+  const draw=()=>{
+   box.textContent='';
+   items.forEach((item,i)=>{
+    const row=make('div',{className:'row'},box);
+    if(cards){const col=make('div',{className:'col'},row);input(col,item,'title','Card title');input(col,item,'text','Description',true)}
+    else input(row,items,i,label+' '+(i+1));
+    make('button',{type:'button',textContent:'×',ariaLabel:'Delete '+label+' '+(i+1),onclick:()=>{items.splice(i,1);touch();draw()}},row);
+   });
+   make('button',{type:'button',textContent:'+ Add',onclick:()=>{items.push(cards?{title:'',text:''}:'');touch();draw()}},box);
+  };
+  draw();
+ }
+ make('p',{},d);
+ make('button',{type:'button',className:'main',textContent:'Save Site Content',onclick:saveSite},d);
+}
+function saveSite(){run(async()=>{
+ const clean={};
+ for(const [key,,type] of FIELDS){const v=site[key];
+  clean[key]=type==='list'?(v||[]).map(x=>x.trim()).filter(Boolean):type==='cards'?(v||[]).map(c=>({title:(c.title||'').trim(),text:(c.text||'').trim()})).filter(c=>c.title||c.text):(v||'').trim()}
+ if(!clean.company)throw new Error('Company name cannot be empty.');
+ if(clean.instagramUrl&&!clean.instagramUrl.startsWith('https://'))throw new Error('The Instagram link must start with https://');
+ for(const k of ['phone','whatsapp'])if(clean[k]&&clean[k].replace(/\D/g,'').length<8)throw new Error('Check the '+k+' number.');
+ say('Saving...');
+ site=await saveJSON('site-content.json',d=>Object.assign(d,clean),'Update site content');
+ dirty.delete('#site');render();
  say('Saved! Site will update in 1-2 minutes.');
 })}
 async function run(task){
