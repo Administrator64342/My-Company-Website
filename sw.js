@@ -1,5 +1,5 @@
 // Change VERSION whenever you want old caches cleared
-const VERSION='site-v6';
+const VERSION='site-v7';
 const TAILWIND='https://cdn.tailwindcss.com/3.4.17';
 const FILES=['./','./manifest.json','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
