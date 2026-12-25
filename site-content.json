@@ -63,11 +63,53 @@
     "Dahua",
     "Synology",
     "Colorlight",
-    "Novastar",
-    "KYStar",
-    "Huidu",
     "ZKTeco",
     "Microsoft",
     "SAP"
+  ],
+  "teamTitle": "Get in touch",
+  "salesTeam": [
+    {
+      "name": "Alex (Sales Manager)",
+      "tel": "+971 50 000 0001",
+      "email": "sales1@djxtech.example",
+      "whatsapp": "+971 50 000 0001",
+      "wechat": "djx_sales1",
+      "photo": ""
+    },
+    {
+      "name": "Sara (Sales Executive)",
+      "tel": "+971 50 000 0002",
+      "email": "sales2@djxtech.example",
+      "whatsapp": "+971 50 000 0002",
+      "wechat": "djx_sales2",
+      "photo": ""
+    }
+  ],
+  "technicalTeam": [
+    {
+      "name": "David (LED & Display Support)",
+      "tel": "+971 52 000 0001",
+      "email": "tech1@djxtech.example",
+      "whatsapp": "+971 52 000 0001",
+      "wechat": "djx_tech1",
+      "photo": ""
+    },
+    {
+      "name": "Ravi (IT, Firewall & Network)",
+      "tel": "+971 52 000 0002",
+      "email": "tech2@djxtech.example",
+      "whatsapp": "+971 52 000 0002",
+      "wechat": "djx_tech2",
+      "photo": ""
+    },
+    {
+      "name": "Sam (CCTV & Access Control)",
+      "tel": "+971 52 000 0003",
+      "email": "tech3@djxtech.example",
+      "whatsapp": "+971 52 000 0003",
+      "wechat": "djx_tech3",
+      "photo": ""
+    }
   ]
 }

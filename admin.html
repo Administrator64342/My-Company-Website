@@ -24,7 +24,7 @@ figure button{width:100%;color:#d33;background:none}
 .row{display:flex;gap:8px;align-items:center}
 .row input,.row textarea{margin:4px 0;flex:1;min-width:0}
 textarea{font:inherit;width:100%;box-sizing:border-box;border-radius:8px;border:1px solid #8886;padding:8px 14px}
-.col{flex:1;min-width:0}
+.col{flex:1;min-width:0;border-left:3px solid #0a66d6;padding-left:8px;margin-bottom:12px}
 summary{font-size:1.2rem;font-weight:700;min-height:44px;cursor:pointer}
 .row button{color:#d33;background:none;min-width:44px}
 </style>
@@ -76,7 +76,7 @@ async function saveJSON(path,change,message){
 const saveGallery=async(change,message)=>gallery=await saveJSON('gallery.json',change,message);
 async function load(){
  gallery=(await readJSON('gallery.json')).data;
- if(!dirty.has('#site'))try{site=(await readJSON('site-content.json')).data}catch(e){if(e.status!==404)throw e;site=null}
+ if(!dirty.has('#site'))try{site=(await readJSON('site-content.json')).data;for(const k in TEAM)site[k]??=structuredClone(TEAM[k])}catch(e){if(e.status!==404)throw e;site=null}
  // keep any unsaved text edits
  (await readJSON('services.json')).data.services.forEach(s=>{if(!dirty.has(s.id))text[s.id]=s});
  files={};(await api('images')).forEach(f=>files[f.name]=f);
@@ -128,7 +128,10 @@ function saveText(t){run(async()=>{
  text[t.id]=clean;dirty.delete(t.id);render();
  say('Saved! Site will update in 1-2 minutes.');
 })}
-const FIELDS=[['company','Company name'],['logoText','Logo letters'],['tagline','Tagline'],['heroTitle','Main headline','area'],['heroSubtitle','Subtitle','area'],['stats','Highlights','list'],
+const TEAM={"teamTitle":"Get in touch","salesTeam":[{"name":"Alex (Sales Manager)","tel":"+971 50 000 0001","email":"sales1@djxtech.example","whatsapp":"+971 50 000 0001","wechat":"djx_sales1","photo":""},{"name":"Sara (Sales Executive)","tel":"+971 50 000 0002","email":"sales2@djxtech.example","whatsapp":"+971 50 000 0002","wechat":"djx_sales2","photo":""}],"technicalTeam":[{"name":"David (LED & Display Support)","tel":"+971 52 000 0001","email":"tech1@djxtech.example","whatsapp":"+971 52 000 0001","wechat":"djx_tech1","photo":""},{"name":"Ravi (IT, Firewall & Network)","tel":"+971 52 000 0002","email":"tech2@djxtech.example","whatsapp":"+971 52 000 0002","wechat":"djx_tech2","photo":""},{"name":"Sam (CCTV & Access Control)","tel":"+971 52 000 0003","email":"tech3@djxtech.example","whatsapp":"+971 52 000 0003","wechat":"djx_tech3","photo":""}]};
+const MEMBER=[['name','Name & role'],['tel','Phone'],['email','Email'],['whatsapp','WhatsApp (with country code)'],['wechat','WeChat ID'],['photo','Photo URL (optional, https://...)']];
+const SHAPE={cards:[['title','Card title'],['text','Description',true]],team:MEMBER};
+const FIELDS=[['teamTitle','Team section title'],['salesTeam','Sales team','team'],['technicalTeam','Technical team','team'],['company','Company name'],['logoText','Logo letters'],['tagline','Tagline'],['heroTitle','Main headline','area'],['heroSubtitle','Subtitle','area'],['stats','Highlights','list'],
 ['servicesTitle','Services section title'],['brandsTitle','Brands section title'],['brands','Brand names','list'],['whyTitle','"Why choose us" title'],['whyCards','Feature cards','cards'],
 ['areasTitle','Service areas title'],['serviceAreas','Service areas','list'],['contactTitle','Contact title'],['contactIntro','Contact introduction','area'],['phone','Phone number'],['whatsapp','WhatsApp number (with country code)'],['email','Email'],['instagramUrl','Instagram link'],['wechatId','WeChat ID'],['wechatQrImage','WeChat QR image path'],['web3formsKey','Web3Forms access key'],['footerText','Footer text','area'],['privacyText','Privacy policy','area']];
 function siteEditor(root){
@@ -140,17 +143,17 @@ function siteEditor(root){
  for(const [key,label,type] of FIELDS){
   make('h3',{textContent:label},d);
   const box=make('div',{},d);
-  if(type!=='list'&&type!=='cards'){input(make('div',{className:'row'},box),site,key,label,type==='area');continue}
-  const cards=type==='cards', items=site[key]||(site[key]=[]);
+  if(type!=='list'&&!SHAPE[type]){input(make('div',{className:'row'},box),site,key,label,type==='area');continue}
+  const shape=SHAPE[type], items=site[key]||(site[key]=[]);
   const draw=()=>{
    box.textContent='';
    items.forEach((item,i)=>{
     const row=make('div',{className:'row'},box);
-    if(cards){const col=make('div',{className:'col'},row);input(col,item,'title','Card title');input(col,item,'text','Description',true)}
+    if(shape){const col=make('div',{className:'col'},row);shape.forEach(([k,l,area])=>input(col,item,k,l,area))}
     else input(row,items,i,label+' '+(i+1));
     make('button',{type:'button',textContent:'×',ariaLabel:'Delete '+label+' '+(i+1),onclick:()=>{items.splice(i,1);touch();draw()}},row);
    });
-   make('button',{type:'button',textContent:'+ Add',onclick:()=>{items.push(cards?{title:'',text:''}:'');touch();draw()}},box);
+   make('button',{type:'button',textContent:'+ Add',onclick:()=>{items.push(shape?Object.fromEntries(shape.map(([k])=>[k,''])):'');touch();draw()}},box);
   };
   draw();
  }
@@ -160,7 +163,7 @@ function siteEditor(root){
 function saveSite(){run(async()=>{
  const clean={};
  for(const [key,,type] of FIELDS){const v=site[key];
-  clean[key]=type==='list'?(v||[]).map(x=>x.trim()).filter(Boolean):type==='cards'?(v||[]).map(c=>({title:(c.title||'').trim(),text:(c.text||'').trim()})).filter(c=>c.title||c.text):(v||'').trim()}
+  clean[key]=type==='list'?(v||[]).map(x=>x.trim()).filter(Boolean):SHAPE[type]?(v||[]).map(c=>Object.fromEntries(SHAPE[type].map(([k])=>[k,(c[k]||'').trim()]))).filter(c=>Object.values(c).some(Boolean)):(v||'').trim()}
  if(!clean.company)throw new Error('Company name cannot be empty.');
  if(clean.instagramUrl&&!clean.instagramUrl.startsWith('https://'))throw new Error('The Instagram link must start with https://');
  for(const k of ['phone','whatsapp'])if(clean[k]&&clean[k].replace(/\D/g,'').length<8)throw new Error('Check the '+k+' number.');

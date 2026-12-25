@@ -57,11 +57,11 @@ footer .flex-col a,footer .flex-col button{justify-content:flex-start}
 <header class="sticky top-0 z-20 border-b border-slate-200 dark:border-slate-700 bg-white dark:bg-ink">
  <nav class="max-w-6xl mx-auto flex items-center gap-3 px-4 h-16">
   <a href="#top" class="flex items-center gap-2 font-bold mr-auto min-w-0"><svg id="mono" viewBox="0 0 40 40" class="w-9 h-9 shrink-0" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0a66d6"/><text x="20" y="25.5" text-anchor="middle" font-size="15" font-weight="800" font-family="system-ui,sans-serif" fill="#fff" data-t="logoText">DJX</text></svg><img id="logo" alt="" class="w-9 h-9" hidden onerror="this.style.display='none';document.getElementById('mono').style.display=''"><span data-c="company" class="truncate"></span></a>
-  <div class="hidden md:flex gap-6"><a href="#services">Services</a><a href="#why">Why us</a><a href="#contact">Contact</a></div>
+  <div class="hidden md:flex gap-6"><a href="#services">Services</a><a href="#why">Why us</a><a href="#team">Support</a><a href="#contact">Contact</a></div>
   <button id="theme" aria-label="Switch dark or light mode" class="p-2 text-xl"><span class="dark:hidden">☾</span><span class="hidden dark:inline">☀</span></button>
   <a href="#contact" class="bg-signal text-white rounded-md px-3 py-2 text-sm font-semibold whitespace-nowrap">Get a quote</a>
  </nav>
- <div class="md:hidden flex justify-center gap-8 pb-2 text-sm"><a href="#services">Services</a><a href="#why">Why us</a><a href="#contact">Contact</a></div>
+ <div class="md:hidden flex justify-center gap-8 pb-2 text-sm"><a href="#services">Services</a><a href="#why">Why us</a><a href="#team">Support</a><a href="#contact">Contact</a></div>
 </header>
 
 <main id="top">
@@ -105,6 +105,12 @@ footer .flex-col a,footer .flex-col button{justify-content:flex-start}
  <p id="areas" class="mt-3 text-lg"></p>
 </section>
 
+<section id="team" class="max-w-6xl mx-auto px-4 py-16 text-center">
+ <h2 class="text-3xl font-bold" data-t="teamTitle">Get in touch</h2>
+ <div id="teamTabs" class="flex justify-center gap-3 mt-6" role="group" aria-label="Choose team"></div>
+ <div id="teamList" class="grid md:grid-cols-2 gap-6 mt-6 text-left"></div>
+</section>
+
 <section id="contact" class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10">
  <div>
   <h2 class="text-3xl font-bold" data-t="contactTitle">Request a quote</h2>
@@ -129,7 +135,7 @@ footer .flex-col a,footer .flex-col button{justify-content:flex-start}
 <footer class="bg-ink dark:bg-black/40 text-slate-200 px-4 pt-10 pb-48">
  <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
   <div><b data-c="company"></b><p data-t="footerText">Turnkey IT, security, LED, automation and power solutions in the UAE.</p><div class="flex items-center gap-4 mt-3"><a data-ig target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg></a><div id="social" class="flex gap-4 underline"></div></div></div>
-  <div class="flex flex-col"><b>Quick links</b><a href="#services">Services</a><a href="#why">Why us</a><a href="#contact">Contact</a><button class="text-left" onclick="privacy.showModal()">Privacy policy</button></div>
+  <div class="flex flex-col"><b>Quick links</b><a href="#services">Services</a><a href="#why">Why us</a><a href="#team">Support</a><a href="#contact">Contact</a><button class="text-left" onclick="privacy.showModal()">Privacy policy</button></div>
   <div><b>Services</b><ul id="foot"></ul></div>
  </div>
  <p class="max-w-6xl mx-auto mt-8">© <span id="year"></span> <span data-c="company"></span></p>
@@ -230,12 +236,13 @@ $('box').onkeydown=e=>{if(e.key==='ArrowLeft')show(pos-1);if(e.key==='ArrowRight
 $('box').ontouchstart=e=>startX=e.touches[0].clientX;
 $('box').ontouchend=e=>{const d=e.changedTouches[0].clientX-startX;if(Math.abs(d)>60&&set.length>1&&!$('big').classList.contains('zoom'))show(pos+(d<0?1:-1))};
 
-$('wcId').textContent=C.wechatId;
-if(C.wechatQrImage){$('wcQr').src=C.wechatQrImage;$('wcQr').hidden=false}
-$('wcBtn').onclick=()=>{$('wcCopy').textContent='Copy ID';$('wc').showModal()};
+let wcCurrent='';
+const openWeChat=(id,qr)=>{wcCurrent=id;$('wcId').textContent=id;$('wcCopy').textContent='Copy ID';
+ $('wcQr').hidden=!qr;if(qr)$('wcQr').src=qr;$('wc').showModal()};
+$('wcBtn').onclick=()=>openWeChat(C.wechatId,C.wechatQrImage);
 $('wcShut').onclick=()=>$('wc').close();
 $('wc').onclick=e=>{if(e.target===$('wc'))$('wc').close()};
-$('wcCopy').onclick=async()=>{try{await navigator.clipboard.writeText(C.wechatId);$('wcCopy').textContent='Copied'}catch(e){$('wcCopy').textContent='Press and hold the ID to copy'}};
+$('wcCopy').onclick=async()=>{try{await navigator.clipboard.writeText(wcCurrent);$('wcCopy').textContent='Copied'}catch(e){$('wcCopy').textContent='Press and hold the ID to copy'}};
 
 // text from services.json replaces the built-in fallback above
 SERVICES.forEach((row,i)=>{
@@ -246,6 +253,35 @@ SERVICES.forEach((row,i)=>{
  if(d.icon)row[1]=d.icon;
  if(Array.isArray(d.bullets))row[2]=d.bullets;
 });
+
+// Support & sales team (edit in admin.html)
+const TEAM={"teamTitle":"Get in touch","salesTeam":[{"name":"Alex (Sales Manager)","tel":"+971 50 000 0001","email":"sales1@djxtech.example","whatsapp":"+971 50 000 0001","wechat":"djx_sales1","photo":""},{"name":"Sara (Sales Executive)","tel":"+971 50 000 0002","email":"sales2@djxtech.example","whatsapp":"+971 50 000 0002","wechat":"djx_sales2","photo":""}],"technicalTeam":[{"name":"David (LED & Display Support)","tel":"+971 52 000 0001","email":"tech1@djxtech.example","whatsapp":"+971 52 000 0001","wechat":"djx_tech1","photo":""},{"name":"Ravi (IT, Firewall & Network)","tel":"+971 52 000 0002","email":"tech2@djxtech.example","whatsapp":"+971 52 000 0002","wechat":"djx_tech2","photo":""},{"name":"Sam (CCTV & Access Control)","tel":"+971 52 000 0003","email":"tech3@djxtech.example","whatsapp":"+971 52 000 0003","wechat":"djx_tech3","photo":""}]};
+const PERSON='<svg viewBox="0 0 24 24" class="w-9 h-9" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7z"/></svg>';
+const teams=[['Sales','salesTeam'],['Technical','technicalTeam']].map(([label,key])=>[label,Array.isArray(X[key])?X[key]:TEAM[key]]);
+const showTeam=n=>{
+ [...$('teamTabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+ $('teamList').replaceChildren();
+ teams[n][1].forEach(m=>{
+  const card=el('article','','flex gap-4 items-start p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm min-w-0',$('teamList'));
+  const info=el('div','','flex-1 min-w-0',card);
+  el('h3',m.name||'','text-lg font-bold mb-1',info);
+  const row=(icon,label,value,href)=>{if(!value)return;
+   const a=el(href?'a':'button','','flex items-center gap-3 min-h-[44px] text-left break-all hover:text-signal',info);
+   el('span',icon,'w-5 shrink-0 text-center text-signal',a).setAttribute('aria-hidden','true');el('span',label+': '+value,'',a);
+   if(href){a.href=href;if(href.startsWith('https')){a.target='_blank';a.rel='noopener'}}else{a.type='button';a.onclick=()=>openWeChat(value,'')}};
+  const digits=v=>(v||'').replace(/[^0-9+]/g,'');
+  row('☎','Tel',m.tel,'tel:'+digits(m.tel));
+  row('✉','Email',m.email,'mailto:'+m.email);
+  row('✆','WhatsApp',m.whatsapp,'https://wa.me/'+digits(m.whatsapp).replace('+',''));
+  row('💬','WeChat',m.wechat);
+  const face=el('div','','w-16 h-16 shrink-0 rounded-full overflow-hidden grid place-items-center bg-signal text-white',card);
+  face.innerHTML=PERSON;
+  if(/^(https:\/\/|\.\/)/.test(m.photo||'')){const img=new Image();img.alt=m.name||'';img.className='w-full h-full object-cover';img.onload=()=>face.replaceChildren(img);img.src=m.photo}
+ });
+};
+teams.forEach(([label],i)=>el('button',label,'min-h-[44px] px-8 rounded-full border aria-pressed:bg-signal aria-pressed:text-white',$('teamTabs')).onclick=()=>showTeam(i));
+showTeam(0);
+if(!teams.some(t=>t[1].length))$('team').hidden=true;
 
 const cards=SERVICES.map(([name,icon,items],n)=>{
  const card=el('article','','card flex flex-col min-w-0 p-4 rounded-xl border border-slate-200 dark:border-slate-700 border-t-4 border-t-signal bg-white dark:bg-slate-900/40 shadow-sm',$('list'));
