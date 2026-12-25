@@ -1,0 +1,104 @@
+{
+  "services": [
+    {
+      "id": "led",
+      "title": "LED display",
+      "icon": "▦",
+      "bullets": [
+        "Indoor & outdoor LED screen installation",
+        "Pixel pitch selection & module layout engineering (P1.86, P2.5, P3.9, P5)",
+        "Video processor setup & receiving card mapping",
+        "Cloud CMS configuration & content management",
+        "LED power load (SMPS) & MCB protection setup",
+        "LED screen troubleshooting & maintenance"
+      ]
+    },
+    {
+      "id": "it",
+      "title": "IT, firewall & server",
+      "icon": "⛨",
+      "bullets": [
+        "Multi-brand enterprise firewall configuration & security hardening (Fortinet/FortiGate, Sophos, Palo Alto, Cisco, SonicWall, WatchGuard, Ubiquiti, MikroTik)",
+        "SSL-VPN & site-to-site IPsec VPN (multi-branch connectivity)",
+        "Windows Server & Active Directory configuration",
+        "Synology NAS storage setup & management",
+        "SQL Server database administration & integration",
+        "Enterprise email setup & migration",
+        "Automated security alerts & Geo-IP filtering"
+      ]
+    },
+    {
+      "id": "cabling",
+      "title": "Cabling & networking",
+      "icon": "⇄",
+      "bullets": [
+        "Structured cabling (Cat6 / Cat6A / Cat7 data & voice cabling)",
+        "Server rack dressing, patch panel termination & cable labeling",
+        "Fiber optic cabling, splicing, OTDR testing & SFP/SFP+ uplinks",
+        "Network backbone & managed PoE+ switch infrastructure",
+        "Enterprise Wi-Fi & access point deployment",
+        "Computer networking & router configuration",
+        "EPABX & PA system configuration",
+        "System security, upgrades & technical support"
+      ]
+    },
+    {
+      "id": "software",
+      "title": "Software & ERP",
+      "icon": "⌘",
+      "bullets": [
+        "ERP, CRM & SAP implementation, configuration & integration",
+        "Custom web applications (HRMS, production trackers, vehicle management)",
+        "Mobile app development (Android & iOS)",
+        "Biometric attendance to cloud API integration",
+        "Workflow automation & custom scripting"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security & surveillance",
+      "icon": "◉",
+      "bullets": [
+        "IP & fiber CCTV system installation",
+        "NVR configuration & remote monitoring setup",
+        "AI/smart CCTV & PC-based attendance integration (working hours calculation & analytics)",
+        "Biometric attendance & access control systems",
+        "Boom barrier & flap barrier installation (RFID / NFC / Emirates ID integration)",
+        "Fire alarm & burglar alarm systems",
+        "Video & audio door phone systems",
+        "Guard tour patrol systems"
+      ]
+    },
+    {
+      "id": "automation",
+      "title": "Automation & BMS",
+      "icon": "⚙",
+      "bullets": [
+        "Gate automation",
+        "Home automation",
+        "Building management systems (BMS)"
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Electrical & power",
+      "icon": "⚡",
+      "bullets": [
+        "Electrical works & installations",
+        "Three-phase power load distribution & diagnostics",
+        "UPS installation",
+        "Generator installation",
+        "Solar panel installation"
+      ]
+    },
+    {
+      "id": "support",
+      "title": "Support & AMC",
+      "icon": "✚",
+      "bullets": [
+        "Annual maintenance contracts (AMC) for CCTV, network, firewall, LED, server & access control systems",
+        "24/7 technical support & emergency troubleshooting"
+      ]
+    }
+  ]
+}

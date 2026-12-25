@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Photo manager</title>
+<title>Website manager</title>
 <style>
 :root{color-scheme:light dark}
 body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:16px 16px 90px}
@@ -19,14 +19,17 @@ figure button{width:100%;color:#d33;background:none}
 #status{position:fixed;left:0;right:0;bottom:0;margin:0;padding:14px;background:#0b1f33;color:#fff;text-align:center}
 #status:empty{display:none}
 #status.bad{background:#a11}
-.busy button,.busy .add{opacity:.5;pointer-events:none}
+.busy button,.busy .add,.busy input{opacity:.5;pointer-events:none}
 [hidden]{display:none!important}
+.row{display:flex;gap:8px;align-items:center}
+.row input{margin:4px 0;flex:1;min-width:0}
+.row button{color:#d33;background:none;min-width:44px}
 </style>
 </head>
 <body>
-<h1>Photo manager</h1>
+<h1>Website manager</h1>
 <form id="login">
- <p>Paste your GitHub access token to manage website photos.</p>
+ <p>Paste your GitHub access token to manage website photos and text.</p>
  <input id="token" type="password" placeholder="GitHub token" aria-label="GitHub token" autocomplete="off" required>
  <button class="main">Log in</button>
 </form>
@@ -39,7 +42,7 @@ figure button{width:100%;color:#d33;background:none}
 const API='https://api.github.com/repos/Administrator64342/My-Company-Website/contents/', BRANCH='main';
 const CATS={led:'LED display',it:'IT, firewall & server',cabling:'Cabling & networking',software:'Software & ERP',security:'Security & surveillance',automation:'Automation & BMS',power:'Electrical & power',support:'Support & AMC'};
 const $=id=>document.getElementById(id);
-let token='',gallery={},files={},busy=false;
+let token='',text={},dirty=new Set(),gallery={},files={},busy=false;
 try{token=localStorage.getItem('ghToken')||''}catch(e){}
 
 const say=(t,bad)=>{$('status').textContent=t;$('status').className=bad?'bad':''};
@@ -52,23 +55,26 @@ async function api(path,method='GET',body){
  throw Object.assign(new Error(msg),{status:r.status});
 }
 const imgPath=n=>'images/'+encodeURIComponent(n);
-async function readGallery(){
- try{const f=await api('gallery.json');
-  const text=new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g,'')),c=>c.charCodeAt(0)));
-  return {data:JSON.parse(text),sha:f.sha}}
+async function readJSON(path){
+ try{const f=await api(path);
+  const raw=new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+  return {data:JSON.parse(raw),sha:f.sha}}
  catch(e){
-  if(e.status===404)throw new Error('gallery.json not found. Upload it to the repository first, and check the token access.');
+  if(e.status===404)throw Object.assign(new Error(path+' not found. Upload it to the repository first, and check the token access.'),{status:404});
   throw e}
 }
-async function saveGallery(change,message){
- const {data,sha}=await readGallery();
+async function saveJSON(path,change,message){
+ const {data,sha}=await readJSON(path);
  change(data);
  const bytes=new TextEncoder().encode(JSON.stringify(data,null,2));
- await api('gallery.json','PUT',{message,sha,content:btoa(String.fromCharCode(...bytes))});
- gallery=data;
+ await api(path,'PUT',{message,sha,content:btoa(String.fromCharCode(...bytes))});
+ return data;
 }
+const saveGallery=async(change,message)=>gallery=await saveJSON('gallery.json',change,message);
 async function load(){
- gallery=(await readGallery()).data;
+ gallery=(await readJSON('gallery.json')).data;
+ // keep any unsaved text edits
+ (await readJSON('services.json')).data.services.forEach(s=>{if(!dirty.has(s.id))text[s.id]=s});
  files={};(await api('images')).forEach(f=>files[f.name]=f);
  render();
 }
@@ -77,7 +83,9 @@ function render(){
  $('list').textContent='';
  for(const [id,title] of Object.entries(CATS)){
   const sec=make('section',{},$('list')), names=gallery[id]||[];
-  make('h2',{textContent:title+' ('+names.length+')'},sec);
+  const t=text[id]||(text[id]={id,title,bullets:[]});
+  const head=make('h2',{textContent:t.title+' ('+names.length+' photos)'},sec);
+  editor(sec,t,head);
   const grid=make('div',{className:'grid'},sec);
   names.forEach(name=>{
    const fig=make('figure',{},grid);
@@ -88,6 +96,33 @@ function render(){
   make('input',{type:'file',accept:'image/*',multiple:true,hidden:true,onchange:e=>add(id,[...e.target.files])},label);
  }
 }
+function editor(sec,t){
+ const box=make('div',{},sec), touch=()=>dirty.add(t.id);
+ const draw=()=>{
+  box.textContent='';
+  make('label',{textContent:'Service title'},box);
+  const row=make('div',{className:'row'},box);
+  make('input',{value:t.title,ariaLabel:'Service title',oninput:e=>{t.title=e.target.value;touch()}},row);
+  make('label',{textContent:'Bullet points'},box);
+  t.bullets.forEach((b,i)=>{
+   const r=make('div',{className:'row'},box);
+   make('input',{value:b,ariaLabel:'Bullet point '+(i+1),oninput:e=>{t.bullets[i]=e.target.value;touch()}},r);
+   make('button',{type:'button',textContent:'×',ariaLabel:'Delete bullet point '+(i+1),onclick:()=>{t.bullets.splice(i,1);touch();draw()}},r);
+  });
+  make('button',{type:'button',textContent:'+ Add Bullet Point',onclick:()=>{t.bullets.push('');touch();draw();[...box.querySelectorAll('input')].pop().focus()}},box);
+  box.append(' ');
+  make('button',{type:'button',className:'main',textContent:'Save Changes',onclick:()=>saveText(t)},box);
+ };
+ draw();
+}
+function saveText(t){run(async()=>{
+ const clean={...t,title:t.title.trim(),bullets:t.bullets.map(b=>b.trim()).filter(Boolean)};
+ if(!clean.title)throw new Error('The service title cannot be empty.');
+ say('Saving...');
+ await saveJSON('services.json',d=>{const i=d.services.findIndex(s=>s.id===t.id);if(i<0)d.services.push(clean);else d.services[i]=clean},'Update text: '+t.id);
+ text[t.id]=clean;dirty.delete(t.id);render();
+ say('Saved! Site will update in 1-2 minutes.');
+})}
 async function run(task){
  if(busy)return;
  busy=true;document.body.classList.add('busy');
@@ -138,8 +173,8 @@ function start(){run(async()=>{
 })}
 $('login').onsubmit=e=>{e.preventDefault();token=$('token').value.trim();start()};
 $('reload').onclick=start;
-$('logout').onclick=()=>{try{localStorage.removeItem('ghToken')}catch(e){}location.reload()};
-onbeforeunload=e=>{if(busy)e.preventDefault()};
+$('logout').onclick=()=>{if(dirty.size&&!confirm('You have unsaved text changes. Log out anyway?'))return;dirty.clear();try{localStorage.removeItem('ghToken')}catch(e){}location.reload()};
+onbeforeunload=e=>{if(busy||dirty.size)e.preventDefault()};
 if(token)start();
 </script>
 </body>
