@@ -1,0 +1,34 @@
+{
+  "led": [
+    "Led-1.jpeg",
+    "Led-2.jpeg",
+    "Led-3.jpeg"
+  ],
+  "it": [
+    "IT Infrastructure & Server Solutions-1.jpeg",
+    "IT & Firewall Server Solutions.jpeg",
+    "IT Infrastructure & Server Solutions-2.jpeg"
+  ],
+  "cabling": [
+    "Structured Cabling & Fiber Splicing.jpeg"
+  ],
+  "software": [
+    "Software-erp.jpeg"
+  ],
+  "security": [
+    "Security & Surveillance Systems-1.jpeg",
+    "Flap-barrier-install.jpeg",
+    "Boom-barrier-install.jpeg",
+    "Security & Surveillance Systems-2.jpeg"
+  ],
+  "automation": [
+    "automation-bms.jpeg"
+  ],
+  "power": [
+    "Electrical-power-1.jpeg",
+    "Electrical-power-2.jpeg"
+  ],
+  "support": [
+    "Ongoing Support & AMC.jpeg"
+  ]
+}

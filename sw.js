@@ -1,7 +1,7 @@
 // Change VERSION whenever you want old caches cleared
-const VERSION='site-v7';
+const VERSION='site-v8';
 const TAILWIND='https://cdn.tailwindcss.com/3.4.17';
-const FILES=['./','./manifest.json','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png'];
+const FILES=['./','./manifest.json','./gallery.json','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(VERSION);
   // a missing file must not stop installation; photos are cached when viewed
@@ -21,7 +21,8 @@ self.addEventListener('fetch',e=>{
   e.respondWith((async()=>{
     const c=await caches.open(VERSION);
     try{
-      const res=await fetch(r);
+      // gallery.json: always ask the server, so photo changes show at once
+      const res=await fetch(r,r.url.includes('gallery.json')?{cache:'no-cache'}:undefined);
       if(res.status===200||res.type==='opaque') e.waitUntil(c.put(r,res.clone()).catch(()=>{}));
       return res;
     }catch(err){

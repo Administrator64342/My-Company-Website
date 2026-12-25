@@ -163,7 +163,7 @@ footer .flex-col a,footer .flex-col button{justify-content:flex-start}
  <form method="dialog"><button class="mt-4 underline">Close</button></form>
 </dialog>
 
-<script>
+<script type="module">
 // ===== EDIT YOUR DETAILS HERE =====
 const SITE_CONFIG={
  company:'DJX Technologies',
@@ -189,16 +189,10 @@ const SERVICES=[
 ['Automation & BMS','⚙','Gate automation;Home automation;Building management systems (BMS)'],
 ['Electrical & power','⚡','Electrical works & installations;Three-phase power load distribution & diagnostics;UPS installation;Generator installation;Solar panel installation'],
 ['Support & AMC','✚','Annual maintenance contracts (AMC) for CCTV, network, firewall, LED, server & access control systems;24/7 technical support & emergency troubleshooting']];
-// Exact filenames in ./images/ (without .jpeg), same order as SERVICES
-const IMAGES=[["Led-1","Led-2","Led-3"],
- ["IT Infrastructure & Server Solutions-1","IT & Firewall Server Solutions","IT Infrastructure & Server Solutions-2"],
- ["Structured Cabling & Fiber Splicing"],
- ["Software-erp"],
- ["Security & Surveillance Systems-1","Flap-barrier-install","Boom-barrier-install","Security & Surveillance Systems-2"],
- ["automation-bms"],
- ["Electrical-power-1","Electrical-power-2"],
- ["Ongoing Support & AMC"]];
-const src=n=>'./images/'+encodeURIComponent(n)+'.jpeg';
+// Fallback photos, used only if gallery.json cannot be loaded. Manage photos in admin.html
+const IDS=["led", "it", "cabling", "software", "security", "automation", "power", "support"];
+const DEFAULTS={"led":["Led-1.jpeg","Led-2.jpeg","Led-3.jpeg"],"it":["IT Infrastructure & Server Solutions-1.jpeg","IT & Firewall Server Solutions.jpeg","IT Infrastructure & Server Solutions-2.jpeg"],"cabling":["Structured Cabling & Fiber Splicing.jpeg"],"software":["Software-erp.jpeg"],"security":["Security & Surveillance Systems-1.jpeg","Flap-barrier-install.jpeg","Boom-barrier-install.jpeg","Security & Surveillance Systems-2.jpeg"],"automation":["automation-bms.jpeg"],"power":["Electrical-power-1.jpeg","Electrical-power-2.jpeg"],"support":["Ongoing Support & AMC.jpeg"]};
+const src=n=>'./images/'+encodeURIComponent(n);
 const BRANDS='Fortinet,Cisco,Palo Alto,Sophos,SonicWall,WatchGuard,Ubiquiti,MikroTik,Linksys,Hikvision,Dahua,Synology,Colorlight,ZKTeco,Microsoft,SAP';
 
 const $=id=>document.getElementById(id), C=SITE_CONFIG;
@@ -233,10 +227,14 @@ $('wcShut').onclick=()=>$('wc').close();
 $('wc').onclick=e=>{if(e.target===$('wc'))$('wc').close()};
 $('wcCopy').onclick=async()=>{try{await navigator.clipboard.writeText(C.wechatId);$('wcCopy').textContent='Copied'}catch(e){$('wcCopy').textContent='Press and hold the ID to copy'}};
 
+let gallery={};
+try{const r=await fetch('./gallery.json',{cache:'no-cache',signal:AbortSignal.timeout?.(6000)});if(r.ok)gallery=await r.json()||{}}catch(e){}
+
 const cards=SERVICES.map(([name,icon,items],n)=>{
  const card=el('article','','card flex flex-col min-w-0 p-4 rounded-xl border border-slate-200 dark:border-slate-700 border-t-4 border-t-signal bg-white dark:bg-slate-900/40 shadow-sm',$('list'));
  const wrap=el('div','','relative group mb-4 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800',card);
- const track=el('div','','track flex overflow-x-auto',wrap), files=IMAGES[n], many=files.length>1;
+ const track=el('div','','track flex overflow-x-auto',wrap), files=Array.isArray(gallery[IDS[n]])?gallery[IDS[n]]:DEFAULTS[IDS[n]], many=files.length>1;
+ if(!files.length)el('div',icon,'aspect-video grid place-items-center text-5xl text-signal',track).style.flex='0 0 100%';
  const photos=files.map((f,k)=>({src:src(f),alt:name+' photo '+(k+1)}));
  photos.forEach((p,k)=>{
   const slide=el('button','','slide relative aspect-video overflow-hidden',track);slide.type='button';slide.setAttribute('aria-label','Enlarge '+p.alt);
