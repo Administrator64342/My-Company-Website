@@ -61,17 +61,21 @@ footer .flex-col a,footer .flex-col button{justify-content:flex-start}
 @media(min-width:768px){#bot{width:110px;height:136px}}
 #bot[hidden],#chat[hidden],#bubble[hidden]{display:none}
 #bot img,#chatFace img{width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 6px 8px #0006)}
-[data-state=idle] img{animation:float 3.2s ease-in-out infinite}
-[data-state=hover] img{animation:bounce .7s ease-in-out infinite}
+#bot,#bot:focus,#bot:active,#bot.dragging{outline:none!important;border:none!important;background:transparent!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
+#bot img,#chatFace img{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+#bot.no-art{height:44px;display:grid;place-items:center;border-radius:99px;background:#0a66d6!important;color:#fff;font-size:13px;font-weight:700}
+[data-state=idle] img{animation:float 2.8s ease-in-out infinite}
+#bot:focus-visible img,[data-state=hover] img{filter:drop-shadow(0 0 12px #22d3ee) drop-shadow(0 6px 8px #0006)}
+[data-state=hover] img{animation:wave 1s ease-in-out infinite;transform-origin:50% 90%}
 [data-state=drag]{cursor:grabbing!important}
-[data-state=drag] img{animation:fly .5s ease-in-out infinite alternate}
-[data-state=think] img{animation:nod .6s ease-in-out infinite}
+#bot[data-state=drag] img{transform:rotate(var(--tilt,0deg)) scale(1.12);transition:transform .15s;filter:drop-shadow(0 22px 14px #0007)}
+[data-state=think] img{animation:nod .7s ease-in-out infinite}
 [data-state=talk] img{animation:talk .8s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-7px) scale(1.02)}}
-@keyframes bounce{35%{transform:translateY(-10px) rotate(-7deg)}70%{transform:rotate(5deg)}}
-@keyframes fly{from{transform:rotate(10deg) scale(1.1)}to{transform:rotate(16deg) scale(1.1) translateY(-4px)}}
-@keyframes nod{50%{transform:rotate(8deg) translateY(2px);filter:drop-shadow(0 0 10px #38bdf8)}}
-@keyframes talk{50%{transform:scale(1.07);filter:drop-shadow(0 0 14px #38bdf8)}}
+#chatFace[data-state=idle] img{animation:talk 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes wave{20%{transform:translateY(-12px) rotate(-10deg)}45%{transform:rotate(9deg)}65%{transform:translateY(-7px) rotate(-7deg)}85%{transform:rotate(4deg)}}
+@keyframes nod{50%{transform:rotate(9deg) translateY(3px)}}
+@keyframes talk{50%{transform:scale(1.09);filter:drop-shadow(0 0 14px #22d3ee)}}
 #bubble{position:fixed;z-index:36;max-width:210px;padding:8px 12px;border-radius:14px;background:#0b1f33;color:#fff;font-size:13px;box-shadow:0 6px 18px #0005;pointer-events:none}
 #chat{position:fixed;right:12px;bottom:12px;z-index:40;display:flex;flex-direction:column;width:min(370px,calc(100vw - 24px));height:min(560px,calc(100dvh - 24px));border-radius:20px;border:1px solid #94a3b866;background:#ffffffe6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 50px #0006;overflow:hidden}
 .dark #chat{background:#0b1f33e6}
@@ -180,11 +184,11 @@ footer .flex-col a,footer .flex-col button{justify-content:flex-start}
  <button type="button" id="wcBtn" aria-label="WeChat" title="WeChat" style="background:#07C160"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3C4.6 3 1 5.9 1 9.500c0 2 1.1 3.800 2.900 5L3 17l3-1.500c.9.300 1.9.500 3 .500h.3c-.2-.6-.3-1.100-.3-1.700 0-3.400 3.300-6 7.200-6h.4C15.9 5.200 12.800 3 9 3z"/><path d="M23 14.300c0-3-3-5.400-6.700-5.400s-6.700 2.400-6.7 5.400 3 5.400 6.700 5.400c.8 0 1.600-.1 2.300-.4L21 20.500l-.7-2.100c1.6-1 2.700-2.500 2.700-4.100z"/></svg></button>
 </div>
 
-<button type="button" id="bot" aria-label="Ask DJX AI (drag to move)"><img id="botImg" alt="" draggable="false"></button>
+<div id="bot" role="button" tabindex="0" aria-label="Ask DJX AI (drag to move)"><img id="botImg" src="images/djx-bot.png" alt="" draggable="false"></div>
 <div id="bubble" role="tooltip" hidden>Need help with LED, CCTV, or IT?</div>
 <section id="chat" aria-label="Ask DJX AI" hidden>
  <div class="flex items-center gap-3 p-3 bg-ink text-white">
-  <div id="chatFace" class="w-12 h-14 shrink-0"><img id="chatImg" alt=""></div>
+  <div id="chatFace" class="w-12 h-14 shrink-0"><img id="chatImg" src="images/djx-bot.png" alt="" draggable="false"></div>
   <div class="flex-1 min-w-0"><h2 class="font-bold">Ask DJX AI</h2><p class="text-xs">Your IT, Security &amp; LED Assistant</p></div>
   <button type="button" id="chatShut" aria-label="Close chat" class="w-11 h-11 text-2xl">×</button>
  </div>
@@ -395,14 +399,26 @@ $('form').onsubmit=async e=>{
  btn.disabled=false};
 
 // ===== DJX Bot: swap images per state here (empty = use idle image + CSS animation) =====
-const BOT={idle:'./images/djx-bot.png',wave:'',think:'',talk:'',drag:''};
+const BOT_IMAGES={idle:'images/djx-bot.png',wave:'images/djx-wave.png',think:'images/djx-think.png',fly:'images/djx-fly.png',happy:'images/djx-happy.png'};
 const bot=$('bot'),chat=$('chat'),bubble=$('bubble'),log=$('chatLog');
 const faces=[$('botImg'),$('chatImg')];
 let state='idle',drag=null,replyTimer;
-const setState=s=>{state=s;const art={hover:BOT.wave,think:BOT.think,talk:BOT.talk,drag:BOT.drag}[s]||BOT.idle;
- bot.dataset.state=$('chatFace').dataset.state=s;faces.forEach(f=>{if(f.getAttribute('src')!==art)f.src=art})};
-faces.forEach(f=>f.onerror=()=>{f.onerror=null;f.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="72" font-size="64" text-anchor="middle">🤖</text></svg>')});
+// only images that really loaded are ever shown, so the bot can never turn into an empty box
+const ready={};
+const load=path=>new Promise(done=>{const i=new Image();i.onload=()=>done(path);i.onerror=()=>done('');i.src=path});
+const artFor=s=>ready[{hover:'wave',think:'think',drag:'fly',talk:'happy'}[s]]||ready.idle;
+const paint=()=>{const art=artFor(state);if(art)faces.forEach(f=>{if(f.getAttribute('src')!==art)f.src=art})};
+const setState=s=>{state=s;bot.dataset.state=$('chatFace').dataset.state=s;paint()};
 setState('idle');
+(async()=>{
+ ready.idle=await load(BOT_IMAGES.idle)||await load('./djx-bot.png');
+ if(!ready.idle){bot.textContent='Ask DJX';bot.classList.add('no-art');return}
+ paint();
+ for(const k of ['wave','think','fly','happy'])load(BOT_IMAGES[k]).then(p=>{ready[k]=p;paint()});
+})();
+// one friendly wave after the page opens (useful on touch screens, which have no hover)
+setTimeout(()=>{if(state!=='idle'||bot.hidden||drag)return;setState('hover');showBubble();
+ setTimeout(()=>{if(state==='hover'&&!bot.matches(':hover')){bubble.hidden=true;setState('idle')}},3500)},2500);
 
 const clamp=(v,max)=>Math.min(Math.max(v,4),Math.max(4,max));
 const place=(x,y)=>Object.assign(bot.style,{left:clamp(x,document.documentElement.clientWidth-bot.offsetWidth-4)+'px',top:clamp(y,innerHeight-bot.offsetHeight-4)+'px',right:'auto',bottom:'auto'});
@@ -411,14 +427,16 @@ const showBubble=()=>{bubble.hidden=false;const r=bot.getBoundingClientRect();
  bubble.style.top=(r.top>bubble.offsetHeight+10?r.top-bubble.offsetHeight-6:r.bottom+6)+'px'};
 bot.onpointerenter=e=>{if(e.pointerType==='mouse'&&!drag){setState('hover');showBubble()}};
 bot.onpointerleave=()=>{bubble.hidden=true;if(!drag)setState('idle')};
-bot.onpointerdown=e=>{if(e.button)return;const r=bot.getBoundingClientRect();drag={x:e.clientX,y:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,moved:false};bot.setPointerCapture(e.pointerId)};
+bot.onpointerdown=e=>{if(e.button)return;const r=bot.getBoundingClientRect();drag={x:e.clientX,y:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,moved:false};bot.setPointerCapture(e.pointerId);bubble.hidden=true;e.preventDefault()};
 bot.onpointermove=e=>{if(!drag)return;
  if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
  if(!drag.moved){drag.moved=true;bubble.hidden=true;setState('drag')}
+ bot.style.setProperty('--tilt',Math.max(-18,Math.min(18,e.movementX*2))+'deg');
  place(e.clientX-drag.dx,e.clientY-drag.dy)};
 bot.onpointerup=()=>{if(!drag)return;const moved=drag.moved;drag=null;setState('idle');if(!moved)openChat()};
 bot.onpointercancel=()=>{drag=null;setState('idle')};
-bot.onclick=e=>{if(!e.detail)openChat()}; // keyboard
+bot.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openChat()}};
+bot.ondragstart=()=>false;
 addEventListener('resize',()=>{if(bot.style.left)place(parseFloat(bot.style.left),parseFloat(bot.style.top))});
 
 const goServices=n=>{closeChat();$('tabs').children[n+1]?.click();$('services').scrollIntoView()};
