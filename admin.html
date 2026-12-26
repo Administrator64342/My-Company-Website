@@ -128,10 +128,10 @@ function saveText(t){run(async()=>{
  text[t.id]=clean;dirty.delete(t.id);render();
  say('Saved! Site will update in 1-2 minutes.');
 })}
-const TEAM={"teamTitle":"Get in touch","salesTeam":[{"name":"Alex (Sales Manager)","tel":"+971 50 000 0001","email":"sales1@djxtech.example","whatsapp":"+971 50 000 0001","wechat":"djx_sales1","photo":""},{"name":"Sara (Sales Executive)","tel":"+971 50 000 0002","email":"sales2@djxtech.example","whatsapp":"+971 50 000 0002","wechat":"djx_sales2","photo":""}],"technicalTeam":[{"name":"David (LED & Display Support)","tel":"+971 52 000 0001","email":"tech1@djxtech.example","whatsapp":"+971 52 000 0001","wechat":"djx_tech1","photo":""},{"name":"Ravi (IT, Firewall & Network)","tel":"+971 52 000 0002","email":"tech2@djxtech.example","whatsapp":"+971 52 000 0002","wechat":"djx_tech2","photo":""},{"name":"Sam (CCTV & Access Control)","tel":"+971 52 000 0003","email":"tech3@djxtech.example","whatsapp":"+971 52 000 0003","wechat":"djx_tech3","photo":""}]};
+const TEAM={"salesCardTitle": "Sales Manager", "technicalCardTitle": "Technical Support", "salesBanner": "", "technicalBanner": "","teamTitle":"Get in touch","salesTeam":[{"name":"Alex (Sales Manager)","tel":"+971 50 000 0001","email":"sales1@djxtech.example","whatsapp":"+971 50 000 0001","wechat":"djx_sales1","photo":""},{"name":"Sara (Sales Executive)","tel":"+971 50 000 0002","email":"sales2@djxtech.example","whatsapp":"+971 50 000 0002","wechat":"djx_sales2","photo":""}],"technicalTeam":[{"name":"David (LED & Display Support)","tel":"+971 52 000 0001","email":"tech1@djxtech.example","whatsapp":"+971 52 000 0001","wechat":"djx_tech1","photo":""},{"name":"Ravi (IT, Firewall & Network)","tel":"+971 52 000 0002","email":"tech2@djxtech.example","whatsapp":"+971 52 000 0002","wechat":"djx_tech2","photo":""},{"name":"Sam (CCTV & Access Control)","tel":"+971 52 000 0003","email":"tech3@djxtech.example","whatsapp":"+971 52 000 0003","wechat":"djx_tech3","photo":""}]};
 const MEMBER=[['name','Name & role'],['tel','Phone'],['email','Email'],['whatsapp','WhatsApp (with country code)'],['wechat','WeChat ID'],['photo','Photo URL (optional, https://...)']];
 const SHAPE={cards:[['title','Card title'],['text','Description',true]],team:MEMBER};
-const FIELDS=[['teamTitle','Team section title'],['salesTeam','Sales team','team'],['technicalTeam','Technical team','team'],['company','Company name'],['logoText','Logo letters'],['tagline','Tagline'],['heroTitle','Main headline','area'],['heroSubtitle','Subtitle','area'],['stats','Highlights','list'],
+const FIELDS=[['teamTitle','Team section title'],['salesCardTitle','Sales card title'],['salesBanner','Sales card photo','image'],['technicalCardTitle','Technical card title'],['technicalBanner','Technical card photo','image'],['salesTeam','Sales team','team'],['technicalTeam','Technical team','team'],['company','Company name'],['logoText','Logo letters'],['tagline','Tagline'],['heroTitle','Main headline','area'],['heroSubtitle','Subtitle','area'],['stats','Highlights','list'],
 ['servicesTitle','Services section title'],['brandsTitle','Brands section title'],['brands','Brand names','list'],['whyTitle','"Why choose us" title'],['whyCards','Feature cards','cards'],
 ['areasTitle','Service areas title'],['serviceAreas','Service areas','list'],['contactTitle','Contact title'],['contactIntro','Contact introduction','area'],['phone','Phone number'],['whatsapp','WhatsApp number (with country code)'],['email','Email'],['instagramUrl','Instagram link'],['wechatId','WeChat ID'],['wechatQrImage','WeChat QR image path'],['web3formsKey','Web3Forms access key'],['footerText','Footer text','area'],['privacyText','Privacy policy','area']];
 function siteEditor(root){
@@ -143,6 +143,7 @@ function siteEditor(root){
  for(const [key,label,type] of FIELDS){
   make('h3',{textContent:label},d);
   const box=make('div',{},d);
+  if(type==='image'){imageField(box,key,label);continue}
   if(type!=='list'&&!SHAPE[type]){input(make('div',{className:'row'},box),site,key,label,type==='area');continue}
   const shape=SHAPE[type], items=site[key]||(site[key]=[]);
   const draw=()=>{
@@ -159,6 +160,18 @@ function siteEditor(root){
  }
  make('p',{},d);
  make('button',{type:'button',className:'main',textContent:'Save Site Content',onclick:saveSite},d);
+}
+function imageField(box,key,label){
+ box.textContent='';
+ make('input',{value:site[key]||'',placeholder:'Empty = built-in picture',ariaLabel:label,oninput:e=>{site[key]=e.target.value;dirty.add('#site')}},box);
+ const pick=make('label',{className:'add',textContent:'Upload Photo'},box);
+ make('input',{type:'file',accept:'image/*',hidden:true,onchange:e=>{const f=e.target.files[0];if(f)run(async()=>{
+  say('Uploading...');
+  const name=key+'-'+Date.now()+'.jpeg';
+  await api(imgPath(name),'PUT',{message:'Add banner '+name,content:await compress(f)});
+  site[key]='./images/'+name;dirty.add('#site');imageField(box,key,label);
+  say('Photo uploaded. Now tap "Save Site Content".');
+ })}},pick);
 }
 function saveSite(){run(async()=>{
  const clean={};

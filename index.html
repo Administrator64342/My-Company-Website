@@ -50,6 +50,13 @@ footer .flex-col a,footer .flex-col button{justify-content:flex-start}
 .fabs{position:fixed;right:14px;bottom:18px;z-index:30;display:flex;flex-direction:column;gap:10px}
 .fabs>*{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 4px 12px #0005}
 .fabs svg{width:26px;height:26px}
+.banner{transition:transform .25s,box-shadow .25s}
+.banner[hidden]{display:none}
+.banner[aria-expanded=true]{outline:3px solid #0a66d6}
+@media(hover:hover){.banner:hover{transform:translateY(-4px);box-shadow:0 14px 30px #0003}}
+#teamPanel:not([hidden]){animation:reveal .35s ease-out}
+@keyframes reveal{from{opacity:0;transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){.banner,#teamPanel{transition:none;animation:none!important}}
 </style>
 </head>
 <body class="bg-white text-ink dark:bg-ink dark:text-slate-100 transition-colors">
@@ -107,8 +114,11 @@ footer .flex-col a,footer .flex-col button{justify-content:flex-start}
 
 <section id="team" class="max-w-6xl mx-auto px-4 py-16 text-center">
  <h2 class="text-3xl font-bold" data-t="teamTitle">Get in touch</h2>
- <div id="teamTabs" class="flex justify-center gap-3 mt-6" role="group" aria-label="Choose team"></div>
- <div id="teamList" class="grid md:grid-cols-2 gap-6 mt-6 text-left"></div>
+ <div id="teamCards" class="grid md:grid-cols-2 gap-6 mt-8"></div>
+ <div id="teamPanel" class="mt-8 text-left" hidden>
+  <div class="flex items-center justify-between gap-3"><h3 id="teamName" class="text-2xl font-bold"></h3><button type="button" id="teamClose" class="min-h-[44px] px-5 rounded-full border">Close ×</button></div>
+  <div id="teamList" class="grid md:grid-cols-2 gap-6 mt-4"></div>
+ </div>
 </section>
 
 <section id="contact" class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10">
@@ -258,8 +268,12 @@ SERVICES.forEach((row,i)=>{
 const TEAM={"teamTitle":"Get in touch","salesTeam":[{"name":"Alex (Sales Manager)","tel":"+971 50 000 0001","email":"sales1@djxtech.example","whatsapp":"+971 50 000 0001","wechat":"djx_sales1","photo":""},{"name":"Sara (Sales Executive)","tel":"+971 50 000 0002","email":"sales2@djxtech.example","whatsapp":"+971 50 000 0002","wechat":"djx_sales2","photo":""}],"technicalTeam":[{"name":"David (LED & Display Support)","tel":"+971 52 000 0001","email":"tech1@djxtech.example","whatsapp":"+971 52 000 0001","wechat":"djx_tech1","photo":""},{"name":"Ravi (IT, Firewall & Network)","tel":"+971 52 000 0002","email":"tech2@djxtech.example","whatsapp":"+971 52 000 0002","wechat":"djx_tech2","photo":""},{"name":"Sam (CCTV & Access Control)","tel":"+971 52 000 0003","email":"tech3@djxtech.example","whatsapp":"+971 52 000 0003","wechat":"djx_tech3","photo":""}]};
 const PERSON='<svg viewBox="0 0 24 24" class="w-9 h-9" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7z"/></svg>';
 const teams=[['Sales','salesTeam'],['Technical','technicalTeam']].map(([label,key])=>[label,Array.isArray(X[key])?X[key]:TEAM[key]]);
+let openTeam=-1;
+const closeTeam=()=>{openTeam=-1;$('teamPanel').hidden=true;[...$('teamCards').children].forEach(c=>c.setAttribute('aria-expanded','false'))};
 const showTeam=n=>{
- [...$('teamTabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+ if(openTeam===n)return closeTeam();
+ openTeam=n;$('teamPanel').hidden=false;$('teamName').textContent=banners[n][0];
+ [...$('teamCards').children].forEach((c,i)=>c.setAttribute('aria-expanded',i===n));
  $('teamList').replaceChildren();
  teams[n][1].forEach(m=>{
   const card=el('article','','flex gap-4 items-start p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm min-w-0',$('teamList'));
@@ -279,8 +293,21 @@ const showTeam=n=>{
   if(/^(https:\/\/|\.\/)/.test(m.photo||'')){const img=new Image();img.alt=m.name||'';img.className='w-full h-full object-cover';img.onload=()=>face.replaceChildren(img);img.src=m.photo}
  });
 };
-teams.forEach(([label],i)=>el('button',label,'min-h-[44px] px-8 rounded-full border aria-pressed:bg-signal aria-pressed:text-white',$('teamTabs')).onclick=()=>showTeam(i));
-showTeam(0);
+// built-in placeholder banners, used until a photo is set in admin.html
+const art=icon=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#0b1f33"/><stop offset="1" stop-color="#0a66d6"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">'+icon+'</g></svg>');
+const banners=[
+ [X.salesCardTitle||'Sales Manager',X.salesBanner,art('<circle cx="320" cy="140" r="42"/><path d="M240 265c0-100 160-100 160 0"/><circle cx="190" cy="165" r="28"/><path d="M135 255c0-55 55-70 85-50"/><circle cx="450" cy="165" r="28"/><path d="M505 255c0-55-55-70-85-50"/>')],
+ [X.technicalCardTitle||'Technical Support',X.technicalBanner,art('<path d="M225 200v-30a95 95 0 0 1 190 0v30"/><rect x="205" y="185" width="45" height="75" rx="18"/><rect x="390" y="185" width="45" height="75" rx="18"/><path d="M412 260c0 35-35 45-80 45"/>')]];
+banners.forEach(([title,photo,fallback],i)=>{
+ const card=el('button','','banner block w-full overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm',$('teamCards'));
+ card.type='button';card.setAttribute('aria-expanded','false');card.setAttribute('aria-controls','teamPanel');
+ const img=el('img','','w-full aspect-video object-cover',card);img.alt='';
+ img.onerror=()=>{img.onerror=null;img.src=fallback};
+ img.src=/^(https:\/\/|\.\/)/.test(photo||'')?photo:fallback;
+ el('span',title,'block py-4 text-xl font-semibold',card);
+ card.hidden=!teams[i][1].length;
+ card.onclick=()=>{showTeam(i);if(openTeam===i)$('teamPanel').scrollIntoView({block:'nearest'})}});
+$('teamClose').onclick=()=>{const c=$('teamCards').children[openTeam];closeTeam();c.focus()};
 if(!teams.some(t=>t[1].length))$('team').hidden=true;
 
 const cards=SERVICES.map(([name,icon,items],n)=>{

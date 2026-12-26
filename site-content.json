@@ -111,5 +111,9 @@
       "wechat": "djx_tech3",
       "photo": ""
     }
-  ]
+  ],
+  "salesCardTitle": "Sales Manager",
+  "technicalCardTitle": "Technical Support",
+  "salesBanner": "",
+  "technicalBanner": ""
 }
