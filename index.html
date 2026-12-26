@@ -64,19 +64,26 @@ footer .flex-col a,footer .flex-col button{justify-content:flex-start}
 #bot,#bot:focus,#bot:active,#bot.dragging{outline:none!important;border:none!important;background:transparent!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
 #bot img,#chatFace img{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 #bot.no-art{height:44px;display:grid;place-items:center;border-radius:99px;background:#0a66d6!important;color:#fff;font-size:13px;font-weight:700}
-[data-state=idle] img{animation:float 2.8s ease-in-out infinite}
+[data-state=idle] img{animation:breathe 4.6s ease-in-out infinite;transform-origin:50% 100%}
 #bot:focus-visible img,[data-state=hover] img{filter:drop-shadow(0 0 12px #22d3ee) drop-shadow(0 6px 8px #0006)}
 [data-state=hover] img{animation:wave 1s ease-in-out infinite;transform-origin:50% 90%}
 [data-state=drag]{cursor:grabbing!important}
 #bot[data-state=drag] img{transform:rotate(var(--tilt,0deg)) scale(1.12);transition:transform .15s;filter:drop-shadow(0 22px 14px #0007)}
 [data-state=think] img{animation:nod .7s ease-in-out infinite}
 [data-state=talk] img{animation:talk .8s ease-in-out infinite}
-#chatFace[data-state=idle] img{animation:talk 2.4s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-12px)}}
+#chatFace[data-state=idle] img{animation:breathe 4.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:none}30%{transform:translate(2px,-6px) scale(.98,1.035) rotate(1deg)}55%{transform:translate(0,-7px) scale(1.012,.995)}80%{transform:translate(-2px,-2px) scale(1.025,.978) rotate(-1deg)}}
+#look{display:block;width:100%;height:100%;pointer-events:none;transition:transform .35s ease-out}
+#bot,#look,#bot img,#chatFace img{will-change:transform}
+#bot img{transition:opacity .8s,filter .8s}
+#bot.asleep img{animation-duration:8s;opacity:.65;filter:saturate(.6) brightness(.85)}
+#bot.asleep::after{animation-duration:8s;filter:opacity(.4)}
+[data-state=listen] img{animation:listen 1.8s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes listen{0%,100%{transform:rotate(-7deg)}25%{transform:rotate(-7deg) translateY(4px)}45%{transform:rotate(-6deg)}65%{transform:rotate(-8deg) translateY(3px)}}
 @keyframes wave{20%{transform:translateY(-12px) rotate(-10deg)}45%{transform:rotate(9deg)}65%{transform:translateY(-7px) rotate(-7deg)}85%{transform:rotate(4deg)}}
 @keyframes nod{50%{transform:rotate(9deg) translateY(3px);filter:drop-shadow(0 0 12px #22d3ee)}}
-@keyframes talk{50%{transform:scale(1.09);filter:drop-shadow(0 0 14px #22d3ee)}}
-#bot::after{content:"";position:absolute;left:12%;right:12%;bottom:-6px;height:14px;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,#22d3eecc,#22d3ee00);animation:glow 2.8s ease-in-out infinite}
+@keyframes talk{25%{transform:translateY(-7px) scale(.97,1.05) rotate(-3deg);filter:drop-shadow(0 0 14px #22d3ee)}50%{transform:scale(1.05,.95)}75%{transform:translateY(-4px) scale(.99,1.02) rotate(3deg)}}
+#bot::after{content:"";position:absolute;left:12%;right:12%;bottom:-6px;height:14px;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,#22d3eecc,#22d3ee00);animation:glow 4.6s ease-in-out infinite}
 #bot.no-art::after{display:none}
 #bot{transform-origin:50% 100%}
 #bot[data-state=drag]::after{opacity:.3}
@@ -193,7 +200,7 @@ footer .flex-col a,footer .flex-col button{justify-content:flex-start}
  <button type="button" id="wcBtn" aria-label="WeChat" title="WeChat" style="background:#07C160"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3C4.6 3 1 5.9 1 9.500c0 2 1.1 3.800 2.900 5L3 17l3-1.500c.9.300 1.9.500 3 .500h.3c-.2-.6-.3-1.100-.3-1.700 0-3.400 3.300-6 7.200-6h.4C15.9 5.200 12.800 3 9 3z"/><path d="M23 14.300c0-3-3-5.400-6.700-5.400s-6.700 2.400-6.7 5.400 3 5.400 6.700 5.400c.8 0 1.600-.1 2.300-.4L21 20.500l-.7-2.100c1.6-1 2.700-2.500 2.700-4.100z"/></svg></button>
 </div>
 
-<div id="bot" role="button" tabindex="0" aria-label="Ask DJX AI (drag to move)"><img id="botImg" src="images/djx-bot.png" alt="" draggable="false"></div>
+<div id="bot" role="button" tabindex="0" aria-label="Ask DJX AI (drag to move)"><span id="look"><img id="botImg" src="images/djx-bot.png" alt="" draggable="false"></span></div>
 <div id="bubble" role="status" hidden><span id="bubbleText"></span><button type="button" id="bubbleShut" aria-label="Dismiss tips">×</button></div>
 <section id="chat" aria-label="Ask DJX AI" hidden>
  <div class="flex items-center gap-3 p-3 bg-ink text-white">
@@ -411,11 +418,11 @@ $('form').onsubmit=async e=>{
 const BOT_IMAGES={idle:'images/djx-bot.png',wave:'images/djx-wave.png',think:'images/djx-think.png',fly:'images/djx-fly.png',happy:'images/djx-happy.png'};
 const bot=$('bot'),chat=$('chat'),bubble=$('bubble'),log=$('chatLog');
 const faces=[$('botImg'),$('chatImg')];
-let state='idle',drag=null,replyTimer,actTimer;
+let state='idle',drag=null,replyTimer,actTimer,asleep=false;
 // only images that really loaded are ever shown, so the bot can never turn into an empty box
 const ready={};
 const load=path=>new Promise(done=>{const i=new Image();i.onload=()=>done(path);i.onerror=()=>done('');i.src=path});
-const artFor=s=>ready[{hover:'wave',think:'think',drag:'fly',talk:'happy',happy:'happy'}[s]]||ready.idle;
+const artFor=s=>ready[{hover:'wave',think:'think',drag:'fly',talk:'happy',happy:'happy',listen:'think'}[s]]||ready.idle;
 const paint=()=>{const art=artFor(state);if(art)faces.forEach(f=>{if(f.getAttribute('src')!==art)f.src=art})};
 const setState=s=>{clearTimeout(actTimer);state=s;bot.dataset.state=$('chatFace').dataset.state=s;paint()};
 setState('idle');
@@ -440,7 +447,7 @@ const showBubble=(text,ms)=>{clearTimeout(bubbleTimer);$('bubbleText').textConte
  bubble.style.left=clamp(r.left+r.width/2-bubble.offsetWidth/2,document.documentElement.clientWidth-bubble.offsetWidth-4)+'px';
  bubble.style.top=(r.top>bubble.offsetHeight+10?r.top-bubble.offsetHeight-6:r.bottom+6)+'px';
  if(ms)bubbleTimer=setTimeout(hideBubble,ms)};
-const free=()=>state==='idle'&&!bot.hidden&&!drag&&!document.hidden;
+const free=()=>!asleep&&state==='idle'&&!bot.hidden&&!drag&&!document.hidden;
 $('bubbleShut').onclick=()=>{tipsOff=true;hideBubble()};
 bubble.onpointerenter=()=>clearTimeout(bubbleTimer);
 bubble.onpointerleave=()=>{bubbleTimer=setTimeout(hideBubble,600)};
@@ -472,9 +479,11 @@ addEventListener('scroll',()=>{const now=performance.now(),d=scrollY-lastY,speed
  const k=d>0?1:-1;move(['none',`translateY(${18*k}px) rotate(${5*k}deg)`,`translateY(${-9*k}px) rotate(${-3*k}deg)`,'none'],700)},{passive:true});
 
 // random idle moment every 8 to 12 seconds
-const acts=[()=>play('hover',1600),()=>play('happy',1600),()=>move(['none','rotate(-13deg)','rotate(-13deg)','rotate(10deg)','none'],1600)];
+// curious left-right peek
+const peek=()=>move(['none','perspective(500px) translateX(-9px) rotateY(-28deg) rotate(-7deg)','perspective(500px) translateX(-9px) rotateY(-28deg) rotate(-7deg)','perspective(500px) translateX(9px) rotateY(28deg) rotate(7deg)','perspective(500px) translateX(9px) rotateY(28deg) rotate(7deg)','none'],2600);
+const acts=[peek,()=>play('hover',1600),()=>play('happy',1600),()=>move(['none','rotate(-13deg)','rotate(-13deg)','rotate(10deg)','none'],1600)];
 let last=-1;
-(function idle(){setTimeout(()=>{if(free()){last=(last+1+Math.floor(Math.random()*2))%3;acts[last]()}idle()},8000+Math.random()*4000)})();
+(function idle(){setTimeout(()=>{if(free()){last=(last+1+Math.floor(Math.random()*3))%acts.length;acts[last]()}idle()},8000+Math.random()*4000)})();
 // greeting, then a short tip now and then (× turns tips off)
 setTimeout(()=>{if(free()){play('hover',3000);showBubble(HOVER_TEXT,3500)}},2500);
 setInterval(()=>{if(!tipsOff&&free()&&bubble.hidden)showBubble(TIPS[tip++%TIPS.length],5000)},23000);
@@ -514,6 +523,27 @@ function closeChat(){chat.hidden=true;bot.hidden=false;clearTimeout(replyTimer);
 $('chatShut').onclick=()=>{closeChat();bot.focus({preventScroll:true})};
 chat.onkeydown=e=>{if(e.key==='Escape')$('chatShut').click()};
 $('chatForm').onsubmit=e=>{e.preventDefault();const q=$('chatText').value.trim();if(q){ask(q);$('chatText').value=''}};
+
+// ===== Lifelike reactions =====
+const look=$('look'),text=$('chatText');
+let gazeFrame=0,mouseX=0,mouseY=0,sleepTimer;
+// look toward the mouse (desktop)
+const gaze=()=>{gazeFrame=0;if(drag||asleep||calm.matches||bot.hidden){look.style.transform='';return}
+ const r=bot.getBoundingClientRect(),unit=v=>Math.max(-1,Math.min(1,v/380));
+ const x=unit(mouseX-r.left-r.width/2),y=unit(mouseY-r.top-r.height/3);
+ look.style.transform=`perspective(500px) translate(${x*6}px,${y*4}px) rotateY(${x*24}deg) rotateX(${-y*15}deg) rotate(${x*4}deg)`};
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mouseX=e.clientX;mouseY=e.clientY;if(!gazeFrame)gazeFrame=requestAnimationFrame(gaze)},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>look.style.transform='');
+// sleep after 27 quiet seconds, wake with a cheerful hop
+const activity=()=>{clearTimeout(sleepTimer);
+ if(asleep){asleep=false;bot.classList.remove('asleep');
+  if(!drag&&!bot.hidden){play('hover',1500);move(['none','translateY(6px) scale(1.1,.88)','translateY(-24px) scale(.94,1.08)','translateY(3px) scale(1.06,.94)','none'],700)}}
+ sleepTimer=setTimeout(()=>{if(free()){asleep=true;bot.classList.add('asleep');look.style.transform='';hideBubble()}},27000)};
+['pointermove','pointerdown','keydown','scroll','touchstart','wheel'].forEach(t=>addEventListener(t,activity,{passive:true}));
+activity();
+// listen while the visitor types
+text.onfocus=text.oninput=()=>setState('listen');
+text.onblur=()=>{if(state==='listen')setState('idle')};
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js');
 </script>
