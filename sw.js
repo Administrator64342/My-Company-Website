@@ -1,7 +1,7 @@
 // Change VERSION whenever you want old caches cleared
-const VERSION='site-v12';
+const VERSION='site-v13';
 const TAILWIND='https://cdn.tailwindcss.com/3.4.17';
-const FILES=['./','./manifest.json','./gallery.json','./services.json','./site-content.json','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png'];
+const FILES=['./','./manifest.json','./gallery.json','./services.json','./site-content.json','./images/djx-bot.png','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(VERSION);
   // a missing file must not stop installation; photos are cached when viewed
