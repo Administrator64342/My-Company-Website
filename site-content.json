@@ -114,6 +114,6 @@
   ],
   "salesCardTitle": "Sales",
   "technicalCardTitle": "Technical Support",
-  "salesBanner": "",
-  "technicalBanner": ""
+  "salesBanner": "./images/salesBanner-1798284529477.jpeg",
+  "technicalBanner": "./images/technicalBanner-1798284544367.jpeg"
 }
