@@ -77,8 +77,14 @@ footer .flex-col a,footer .flex-col button{justify-content:flex-start}
 @keyframes g-jump{40%{transform:translateY(-10px) scale(.98,1.03)}75%{transform:scale(1.04,.96)}}
 @keyframes g-float{to{transform:translateY(-6px) scale(1.04)}}
 @keyframes g-z{from{transform:translateY(10px);opacity:1}to{transform:translateY(-18px);opacity:0}}
-#chatFace{overflow:hidden;width:48px;height:56px;flex:0 0 auto}
-#chatFace img{width:200%;max-width:none;margin:-8px 0 0 -50%;pointer-events:none}
+#chatHead{display:flex;align-items:center;gap:10px;flex:0 0 auto;padding:18px 8px 4px 8px;background:linear-gradient(160deg,#eff8ff,#bfdbfe);color:#0b1f33}
+.dark #chatHead{background:linear-gradient(160deg,#2b5f93,#1b4470);color:#fff}
+#chatFace{position:relative;z-index:5;width:105px;height:140px;flex:0 0 auto;padding:0;border:0;background:none;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+#chatFace .girl-rig{display:block}
+@media(max-height:560px){#chatFace{width:66px;height:88px}}
+#chat{animation:chat-in .3s ease-out}
+@keyframes chat-in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){#chat{animation:none}}
 #bubble{position:fixed;z-index:36;max-width:210px;padding:8px 12px;border-radius:14px;background:#0b1f33;color:#fff;font-size:13px;box-shadow:0 6px 18px #0005;display:flex;align-items:center;gap:4px}
 #bubbleShut{width:32px;height:32px;margin:-6px -8px -6px 0;font-size:18px;flex:0 0 auto}
 #chat{position:fixed;right:12px;bottom:12px;z-index:40;display:flex;flex-direction:column;width:min(370px,calc(100vw - 24px));height:min(560px,calc(100dvh - 24px));border-radius:20px;border:1px solid #94a3b866;background:#ffffffe6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 50px #0006;overflow:hidden}
@@ -191,8 +197,8 @@ footer .flex-col a,footer .flex-col button{justify-content:flex-start}
 <div id="bot" role="button" tabindex="0" aria-label="Ask DJX AI (drag to move)"></div>
 <div id="bubble" role="status" hidden><span id="bubbleText"></span><button type="button" id="bubbleShut" aria-label="Dismiss tips">×</button></div>
 <section id="chat" aria-label="Ask DJX AI" hidden>
- <div class="flex items-center gap-3 p-3 bg-ink text-white">
-  <div id="chatFace" class="w-12 h-14 shrink-0"><img id="chatImg" src="images/girl-n.webp" alt="" draggable="false"></div>
+ <div id="chatHead">
+  <button type="button" id="chatFace" aria-label="Show me a trick"></button>
   <div class="flex-1 min-w-0"><h2 class="font-bold">Ask DJX AI</h2><p class="text-xs">Your IT, Security &amp; LED Assistant</p></div>
   <button type="button" id="chatShut" aria-label="Close chat" class="w-11 h-11 text-2xl">×</button>
  </div>
@@ -467,7 +473,7 @@ addEventListener('scroll',()=>{const now=performance.now(),d=scrollY-lastY,speed
 // a random moment every 8 to 12 seconds
 const acts=[...girl.names.map(n=>()=>trick(n)),()=>play('hover',1800),()=>play('happy',1800)];
 let last=-1;
-(function idle(){setTimeout(()=>{if(free()){last=(last+1+Math.floor(Math.random()*3))%acts.length;acts[last]()}idle()},8000+Math.random()*4000)})();
+(function idle(){setTimeout(()=>{if(!asleep&&state==='idle'&&!drag&&!document.hidden){last=(last+1+Math.floor(Math.random()*3))%acts.length;acts[last]()}idle()},8000+Math.random()*4000)})();
 // greeting, then a short tip now and then (× turns tips off)
 setTimeout(()=>{if(free()){play('hover',3000);showBubble(HOVER_TEXT,3500)}},2500);
 setInterval(()=>{if(!tipsOff&&free()&&bubble.hidden)showBubble(TIPS[tip++%TIPS.length],5000)},23000);
@@ -500,11 +506,17 @@ const ask=(question,topic)=>{
   log.scrollTop=p.offsetTop-log.offsetTop-8;
   replyTimer=setTimeout(()=>setState('idle'),1500)},900)};
 TOPICS.forEach(t=>el('button',t.chip,'chip',$('chips')).onclick=()=>ask(t.chip,t));
-if(girl.names.length)el('button','Show me a trick','chip',$('chips')).onclick=()=>{closeChat();nextTrick()};
-function openChat(){hideBubble();clearTimeout(tapTimer);tapTimer=0;chat.hidden=false;bot.hidden=true;setState('talk');
+if(girl.names.length)el('button','Show me a trick','chip',$('chips')).onclick=()=>nextTrick();
+// she glides between her spot on the page and the chat window
+const glide=(el,from)=>{const to=el.getBoundingClientRect();if(calm.matches||!el.animate||!from.width||!to.width)return;
+ el.animate([{transformOrigin:'0 0',transform:`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${from.width/to.width})`},{transformOrigin:'0 0',transform:'none'}],{duration:550,easing:'cubic-bezier(.3,.8,.3,1)'})};
+$('chatFace').onclick=()=>nextTrick();
+function openChat(){if(!chat.hidden)return;const from=bot.getBoundingClientRect();hideBubble();clearTimeout(tapTimer);tapTimer=0;chat.hidden=false;bot.hidden=true;
+ if(girl.el){$('chatFace').append(girl.el);glide($('chatFace'),from)}play('hover',1800);
  if(!log.children.length)bubbleMsg('Hi! I am the DJX automated assistant. What do you need help with?');
- replyTimer=setTimeout(()=>setState('idle'),1500);$('chatShut').focus({preventScroll:true})}
-function closeChat(){chat.hidden=true;bot.hidden=false;clearTimeout(replyTimer);setState('idle')}
+ $('chatShut').focus({preventScroll:true})}
+function closeChat(){if(chat.hidden)return;const from=$('chatFace').getBoundingClientRect();chat.hidden=true;bot.hidden=false;clearTimeout(replyTimer);setState('idle');
+ if(girl.el){bot.append(girl.el);glide(bot,from)}}
 $('chatShut').onclick=()=>{closeChat();bot.focus({preventScroll:true})};
 chat.onkeydown=e=>{if(e.key==='Escape')$('chatShut').click()};
 $('chatForm').onsubmit=e=>{e.preventDefault();const q=$('chatText').value.trim();if(q){ask(q);$('chatText').value=''}};

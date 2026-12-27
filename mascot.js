@@ -85,14 +85,14 @@ window.DJXGirl=(host,onFail)=>{
   load('n');load('hi');setTimeout(()=>Object.keys(POSES).filter(k=>k!=='n'&&k!=='hi').forEach(load),1200);
   const P={head:0,dy:0,bl:0,br:0,mo:0,hl:0,hr:0,pink:0,gx:0,gy:0},calm=matchMedia('(prefers-reduced-motion: reduce)');
   let shown='n',popAt=-1e9;
-  const frame=ms=>{requestAnimationFrame(frame);if(!host.offsetParent&&getComputedStyle(host).position!=='fixed'||host.hidden)return;const t=calm.matches?0:ms/1000,m=mode,sin=Math.sin;
+  const frame=ms=>{requestAnimationFrame(frame);if(!box.offsetWidth)return;const t=calm.matches?0:ms/1000,m=mode,sin=Math.sin;
    let pose=REST[m]||'n',a=[0,0,0,1,1];
    const q=seq;if(q){if(q.t0==null)q.t0=ms;let left=ms-q.t0,st=null;for(const x of q.steps){if(left<x[1]){st=x;break;}left-=x[1];}
     if(st){const u=left/st[1],k=u*u*(3-2*u);pose=st[0];a=st[2].map((v,i)=>v+(st[3][i]-v)*k);
      if(calm.matches)a=[0,0,0,1,1];}else seq=null;}
    if(pics[pose]&&(!ok||tex[pose])&&pose!==shown){shown=pose;popAt=ms;if(!ok)img.src=pics[pose].src;}
    const age=ms-popAt,pop=!q&&!calm.matches&&age<220?sin(age/220*Math.PI)*.035:0;
-   const z=host.offsetWidth/460;box.style.transform=`translate(${a[0]*z}px,${a[1]*z}px) rotate(${a[2]}deg) scale(${a[3]*(1+pop)},${a[4]*(1-pop)})`;
+   const z=box.offsetWidth/460;box.style.transform=`translate(${a[0]*z}px,${a[1]*z}px) rotate(${a[2]}deg) scale(${a[3]*(1+pop)},${a[4]*(1-pop)})`;
    if(!ok||!tex[shown])return;img.style.visibility='hidden';
    const front=['n','hi','up2','cheer'].includes(shown),face=shown==='n'?1:0;
    const shut=['love','dance','sleep','party'].includes(m),blink=!calm.matches&&t%4.6<.18?1:0;
@@ -116,11 +116,12 @@ window.DJXGirl=(host,onFail)=>{
    g.drawArrays(g.TRIANGLE_STRIP,0,4);};
   requestAnimationFrame(frame);
   return{
+    el:box,
     names:Object.keys(TRICKS),
-    mode:m=>{mode=m;seq=null;host.dataset.girl=m},
+    mode:m=>{mode=m;seq=null;box.dataset.girl=m},
     gaze:(x,y)=>{ex=x;ey=y},
     // returns the trick's length in ms
-    play:name=>{mode=name;host.dataset.girl=name;seq={steps:TRICKS[name],t0:null};return seq.steps.reduce((a,x)=>a+x[1],0)}
+    play:name=>{mode=name;box.dataset.girl=name;seq={steps:TRICKS[name],t0:null};return seq.steps.reduce((a,x)=>a+x[1],0)}
   };
 };
 })();
