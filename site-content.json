@@ -73,7 +73,7 @@
   "teamTitle": "Get in touch",
   "salesTeam": [
     {
-      "name": "ASKAR (Sales Manager)",
+      "name": "Askar (Sales Manager)",
       "tel": "+971 50 663 5144",
       "email": "sales1@djxtech.example",
       "whatsapp": "+971 50 663 5144",
@@ -81,7 +81,7 @@
       "photo": "./images/pic-1798488953107.jpeg"
     },
     {
-      "name": "SUDHEESH (Sales Executive)",
+      "name": "Sudheesh (Sales Executive)",
       "tel": "+971 55 372 3715",
       "email": "sales2@djxtech.example",
       "whatsapp": "+971 50 000 0002",
@@ -91,7 +91,7 @@
   ],
   "technicalTeam": [
     {
-      "name": "VISHNU (LED & Display Support)",
+      "name": "Vishnu (LED & Display Support)",
       "tel": "+971 52 000 0001",
       "email": "tech1@djxtech.example",
       "whatsapp": "+971 52 000 0001",
@@ -107,7 +107,7 @@
       "photo": "./images/pic-1798489360693.jpeg"
     },
     {
-      "name": "RAHEES (CCTV & Access Control)",
+      "name": "Rahees (CCTV & Access Control)",
       "tel": "+91 755 895 4856",
       "email": "tech3@djxtech.example",
       "whatsapp": "+91 755 895 4856",
