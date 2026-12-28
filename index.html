@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -13,50 +13,99 @@
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <link rel="manifest" href="./manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>if(window.tailwind)tailwind.config={darkMode:'class',theme:{extend:{colors:{ink:'#0b1f33',signal:'#0a66d6',fibre:'#ffb000'}}}}</script>
 <style>
-body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
-.grid-bg{background-image:linear-gradient(rgba(10,102,214,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(10,102,214,.13) 1px,transparent 1px);background-size:40px 40px;animation:pan 12s linear infinite}
-@keyframes pan{to{background-position:40px 40px}}
-@media(prefers-reduced-motion:reduce){.grid-bg{animation:none}html{scroll-behavior:auto!important}}
-.field{width:100%;border:1px solid #94a3b8;border-radius:6px;padding:.7rem;background:transparent}
-.dark .field option{background:#0b1f33}
-section{scroll-margin-top:4rem}
-html,body{overflow-x:clip}
-article[hidden]{display:none!important}
-.card{transition:transform .25s,box-shadow .25s}
-.track{scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
-.track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:start}
-.photo{object-fit:cover;object-position:center 20%;opacity:0;transition:opacity .5s,transform .35s}
-.photo.loaded{opacity:1}
-.dot{width:7px;height:7px;border-radius:9px;background:#ffffff80;box-shadow:0 0 3px #000}
-.dot.on{width:18px;background:#fff}
-.arrow{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;background:#000a;color:#fff;font-size:28px;line-height:1;opacity:0;transition:opacity .2s;display:none}
-@media(hover:hover){.arrow{display:block}.group:hover .arrow,.arrow:focus-visible{opacity:1}.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #0003}.slide:hover .photo{transform:scale(1.03)}}
-header a,header button,footer a,footer button,#contact a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
-footer .flex-col a,footer .flex-col button{justify-content:flex-start}
-#box{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;box-sizing:border-box;background:#000f;color:#fff;overflow:hidden}
-#box[open]{display:flex;align-items:center;justify-content:center;padding:56px 16px}
-#big{display:block;width:auto;height:auto;max-width:94vw;max-height:75vh;object-fit:contain;flex-shrink:0;transition:transform .25s;cursor:zoom-in}
-#big.zoom{transform:scale(1.8);cursor:zoom-out}
-.ctl{position:absolute;z-index:1;width:48px;height:48px;border-radius:50%;background:#000b;font-size:30px;line-height:1}
-@media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}.card,.photo,#big{transition:none}}
-#tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:10px;padding:4px 2px 12px;margin:12px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-#tabs::-webkit-scrollbar{display:none}
-#tabs button{flex:0 0 auto;width:auto;min-width:max-content;min-height:44px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;padding:8px 18px;border-radius:9999px;font-size:14px}
-@media(min-width:768px){#tabs{flex-wrap:wrap}}
-.fabs{position:fixed;right:14px;bottom:18px;z-index:30;display:flex;flex-direction:column;gap:10px}
-.fabs>*{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 4px 12px #0005}
-.fabs svg{width:26px;height:26px}
-.banner{transition:transform .25s,box-shadow .25s}
-.banner[hidden]{display:none}
-.banner[aria-expanded=true]{outline:3px solid #0a66d6}
-@media(hover:hover){.banner:hover{transform:translateY(-4px);box-shadow:0 14px 30px #0003}}
-#teamPanel:not([hidden]){animation:reveal .35s ease-out}
-@keyframes reveal{from{opacity:0;transform:translateY(-12px)}}
-@media(prefers-reduced-motion:reduce){.banner,#teamPanel{transition:none;animation:none!important}}
+@font-face{font-family:Head;src:url(head.ttf);font-weight:100 800;font-display:swap}
+:root{--navy:#06142a;--blue:#1677ff;--cyan:#38d5ff;--amb:#ffb020;--bg:#f5f8fc;--card:#fff;--ink:#0b1f33;--mut:#526480;--line:#dbe4f0}
+.dark{--bg:#081426;--card:#0f213c;--ink:#eaf2ff;--mut:#9db1cf;--line:#223a5e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}html,body{overflow-x:clip}
+body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+h1,h2,h3,.head{font-family:Head,"Segoe UI",system-ui,sans-serif;line-height:1.18;letter-spacing:-.02em}
+h2{font-size:clamp(26px,5vw,40px)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+section{scroll-margin-top:60px}.sec{padding:64px 0}
+.kick{color:var(--blue);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+header{position:fixed;inset:0 0 auto;z-index:30;color:#fff;transition:background .3s,box-shadow .3s}
+header.solid{background:#06142af0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 24px #0005}
+header .wrap{height:58px;display:flex;align-items:center;gap:6px}
+.logo{display:flex;align-items:center;gap:9px;margin-right:auto;font:700 15px Head,sans-serif;white-space:nowrap}
+.logo b{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-size:12px}
+.ic{width:44px;height:44px;display:grid;place-items:center}
+#menu{position:absolute;top:58px;right:10px;background:#06142af5;border:1px solid #ffffff22;border-radius:16px;padding:8px;min-width:200px;display:grid;box-shadow:0 16px 40px #0007}
+#menu a{padding:12px 14px;border-radius:10px}
+#nav{display:none;gap:26px;margin-right:14px;font-size:15px}
+@media(min-width:800px){#nav{display:flex}#burger{display:none}}
+.hero{position:relative;background:var(--navy);color:#fff;padding:92px 0 40px;overflow:hidden}
+#pix{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero .wrap{position:relative;display:grid;gap:30px}
+.hero h1{font-size:clamp(32px,6.4vw,54px);font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),#8ab8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c3d4ee;margin-top:14px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;border:1px solid transparent}
+.btn.p{background:var(--blue);color:#fff;box-shadow:0 8px 24px #1677ff55}.btn.o{border-color:#8aa6cf66}
+.screen{position:relative;border-radius:18px;padding:7px;background:linear-gradient(140deg,#3a5c8c,#0b1b36 40%,#2a4a78);box-shadow:0 30px 70px #000a,0 0 60px #1677ff44}
+.screen video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#000}
+#vbtn{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;background:#000a;color:#fff;font-size:13px}
+@media(min-width:900px){.hero{padding:130px 0 80px}.hero .wrap{grid-template-columns:1fr 1.1fr;align-items:center}}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:-18px;position:relative;z-index:2}
+@media(min-width:800px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 10px 26px #0b1f3318}
+.stat b{display:block;font:800 30px Head,sans-serif;color:var(--blue)}.stat span{font-size:13px;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+@media(min-width:800px){.tiles{grid-template-columns:repeat(4,1fr);gap:18px}}
+.tile{display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.tile:hover{transform:translateY(-5px);box-shadow:0 16px 34px #0b1f3330}.tile:active{transform:scale(.97)}
+.tile img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:var(--navy)}
+.tile div{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tile svg{color:var(--blue)}.tile h3{font-size:15px}.tile small{color:var(--blue);font-weight:700;margin-top:auto}
+dialog{border:0;background:var(--card);color:var(--ink)}dialog::backdrop{background:#020a16cc}
+#sheet{width:min(560px,100%);max-width:100%;max-height:88dvh;margin:auto auto 0;border-radius:22px 22px 0 0;overflow:auto}
+@media(min-width:700px){#sheet{margin:auto;border-radius:22px}}
+#sheet[open]{animation:up .35s ease-out}@keyframes up{from{transform:translateY(60px);opacity:0}}
+#sheet img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+#sheet .in{padding:18px}#sheet ul{list-style:none;margin:14px 0}
+#sheet li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}#sheet li::before{content:"✓";color:var(--blue);font-weight:800}
+#sheetX{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;background:#000b;color:#fff;font-size:22px}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.steps{list-style:none;margin-top:28px;display:grid;gap:22px;position:relative}
+.steps li{display:flex;gap:14px;position:relative}
+.steps .n{width:52px;height:52px;border-radius:16px;background:var(--navy);color:var(--cyan);display:grid;place-items:center;flex:0 0 auto;z-index:1;border:1px solid var(--line)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:25px;top:52px;width:2px;height:calc(100% - 30px);background:linear-gradient(var(--blue),var(--cyan));transform-origin:top;transform:scaleY(0);transition:transform .7s .3s}
+.steps.in li::after{transform:scaleY(1)}
+.steps p{color:var(--mut);font-size:14px}
+@media(min-width:800px){.steps{grid-template-columns:repeat(4,1fr)}.steps li{flex-direction:column}.steps li:not(:last-child)::after{left:52px;top:25px;height:2px;width:calc(100% - 30px);transform-origin:left;transform:scaleX(0)}.steps.in li::after{transform:scaleX(1)}}
+.grid2{display:grid;gap:14px;margin-top:24px}@media(min-width:800px){.grid2{grid-template-columns:1fr 1fr}}
+.why{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.why svg{color:var(--amb);width:30px;height:30px}.why p{color:var(--mut);font-size:14px}
+#btabs{display:flex;gap:8px;overflow-x:auto;padding:18px 0 14px;scrollbar-width:none}
+#btabs button{flex:0 0 auto;display:flex;gap:8px;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;white-space:nowrap}
+#btabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}#btabs svg{width:18px;height:18px}
+@media(min-width:800px){#btabs{flex-wrap:wrap}}
+#bgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:800px){#bgrid{grid-template-columns:repeat(5,1fr)}}
+#bgrid span{display:grid;place-items:center;text-align:center;min-height:58px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font:700 15px Head,sans-serif;animation:pop .35s both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.areas{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.areas span{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:9px 16px;font-weight:600}.areas svg{width:18px;height:18px;color:var(--blue)}
+.teamCard{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:left;width:100%}
+.teamCard[aria-expanded=true]{outline:2px solid var(--blue)}
+.member{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.member a,.member button{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;word-break:break-all;text-align:left}.member svg{color:var(--blue)}
+.field{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);font-size:16px}
+#form{display:grid;gap:10px}
+footer{background:var(--navy);color:#c3d4ee;padding:40px 0 150px;font-size:14px}
+#fab{position:fixed;right:14px;bottom:18px;z-index:36;display:grid;gap:10px;justify-items:end}
+#fabMain{width:54px;height:54px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px #0006}
+#fabList{display:grid;gap:8px;justify-items:end}
+#fabList>*{display:flex;gap:10px;align-items:center;min-height:46px;padding:0 16px;border-radius:99px;color:#fff;font-weight:700;box-shadow:0 6px 16px #0005;animation:up .25s ease-out}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+#wc{margin:auto;border-radius:16px;padding:24px;text-align:center}
+/* small helpers used by the assistant */
+.flex{display:flex}.flex-wrap{flex-wrap:wrap}.flex-1{flex:1 1 0%}.min-w-0{min-width:0}.gap-2{gap:8px}.p-2{padding:8px}.p-3{padding:12px}.space-y-3>*+*{margin-top:12px}
+.overflow-y-auto{overflow-y:auto}.overflow-x-auto{overflow-x:auto}.shrink-0{flex-shrink:0}.whitespace-nowrap{white-space:nowrap}.border-t{border-top:1px solid #94a3b866}
+.font-bold{font-weight:700}.text-xs{font-size:12px}.text-2xl{font-size:24px}.w-11{width:44px}.h-11{height:44px}.bg-signal{background:var(--blue)}.text-white{color:#fff}.rounded-md{border-radius:8px}.px-4{padding-inline:16px}.font-semibold{font-weight:600}
 #bot{position:fixed;right:64px;bottom:12px;z-index:35;width:108px;height:144px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transform-origin:50% 100%}
 @media(min-width:768px){#bot{width:141px;height:188px}}
 #bot[hidden],#chat[hidden],#bubble[hidden]{display:none}
@@ -94,105 +143,148 @@ footer .flex-col a,footer .flex-col button{justify-content:flex-start}
 .chip{min-height:44px;padding:6px 14px;border-radius:9999px;border:1px solid #0a66d6;font-size:13px;font-weight:600}
 @media(prefers-reduced-motion:reduce){.girl-body,#bot.asleep::after{animation:none!important}}
 #chips .chip{flex:0 0 auto}
+#logo{width:34px;height:34px;border-radius:9px}
+.stat strong{font:700 15px Head,sans-serif;display:block}
+#track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--navy)}
+#track .slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:16/9;padding:0}#track img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 20%}
+#count{display:block;text-align:center;font-size:12px;color:var(--mut);padding-top:6px}
+.marq{overflow:hidden;margin-top:14px;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq div{display:flex;width:max-content;animation:run 30s linear infinite}
+.marq+.marq div{animation-direction:reverse}
+.marq span{margin-right:12px;padding:14px 24px;border:1px solid var(--line);border-radius:14px;background:var(--card);font:700 16px Head,sans-serif;white-space:nowrap}
+.marq:hover div{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+.av{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;display:grid;place-items:center;overflow:hidden;flex:0 0 auto}.av img{width:100%;height:100%;object-fit:cover}
+.teamCard img.banner{width:110px;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.mtop{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.fcols{display:grid;gap:26px}@media(min-width:800px){.fcols{grid-template-columns:2fr 1fr 1fr}}
+footer .fcols div{display:flex;flex-direction:column;align-items:flex-start}footer ul{list-style:none}footer button,footer .fcols div>a{padding:5px 0;text-align:left;color:inherit}footer ul button{padding:5px 0}
+#box{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;background:#000f;color:#fff;overflow:hidden}
+#box[open]{display:flex;align-items:center;justify-content:center;padding:56px 16px}
+#big{max-width:94vw;max-height:75vh;object-fit:contain;transition:transform .25s;cursor:zoom-in}#big.zoom{transform:scale(1.8);cursor:zoom-out}
+.ctl{position:absolute;z-index:1;width:48px;height:48px;border-radius:50%;background:#000b;color:#fff;font-size:30px;line-height:1}
+#shut{right:12px;top:12px}#prev{left:8px;top:50%}#next{right:8px;top:50%}#cap{position:absolute;bottom:16px;inset-inline:60px;text-align:center;font-size:14px}
+#wc{width:min(290px,90vw)}#wc h2,#privacy h2{font-size:20px}#wcShut{position:absolute;top:4px;right:6px;width:44px;height:44px;font-size:24px}
+#wcId{margin:12px 0;font-weight:700;word-break:break-all;user-select:all}#wcQr{width:190px;margin:8px auto;display:block}
+#wcCopy{background:#078a45;color:#fff!important;border-radius:10px;padding:12px 22px;font-weight:700}
+#privacy{margin:auto;max-width:min(440px,92vw);border-radius:16px;padding:22px}#privacy p{margin:12px 0}#privacy form button{text-decoration:underline}
+#bgrid span{word-break:break-word}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marq div{animation:none;flex-wrap:wrap;width:auto}.marq [aria-hidden]{display:none}#bgrid span{animation:none}.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
-<body class="bg-white text-ink dark:bg-ink dark:text-slate-100 transition-colors">
+<body>
+<svg hidden>
+<symbol id="led" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8h.01M11 8h.01M15 8h.01M7 12h.01M11 12h.01M15 12h.01"/></symbol>
+<symbol id="it" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="cabling" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></symbol>
+<symbol id="software" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="security" viewBox="0 0 24 24"><path d="M3 7l14-3 1.500 6-14 3z"/><path d="M8 12.500L10 17H4M4 14v6M18.500 8l2.500-.500"/></symbol>
+<symbol id="automation" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><circle cx="12" cy="14" r="2.500"/><path d="M12 9.500v2M12 16.500v2M7.500 14h2M14.500 14h2"/></symbol>
+<symbol id="power" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 9-12h-6z"/></symbol>
+<symbol id="support" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.500"/><rect x="17" y="13" width="4" height="6" rx="1.500"/><path d="M19 19c0 2-3 2.500-6 2.500"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></symbol>
+<symbol id="tool" viewBox="0 0 24 24"><path d="M14 7a4 4 0 0 1 5-4l-3 3 2 2 3-3a4 4 0 0 1-5 5l-9 9-3-3 9-9z"/></symbol>
+<symbol id="box3" viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></symbol>
+<symbol id="tel" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></symbol>
+<symbol id="msg" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.500 7.200L3 21l1.800-6.500A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></symbol>
+</svg>
 
-<header class="sticky top-0 z-20 border-b border-slate-200 dark:border-slate-700 bg-white dark:bg-ink">
- <nav class="max-w-6xl mx-auto flex items-center gap-3 px-4 h-16">
-  <a href="#top" class="flex items-center gap-2 font-bold mr-auto min-w-0"><svg id="mono" viewBox="0 0 40 40" class="w-9 h-9 shrink-0" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0a66d6"/><text x="20" y="25.5" text-anchor="middle" font-size="15" font-weight="800" font-family="system-ui,sans-serif" fill="#fff" data-t="logoText">DJX</text></svg><img id="logo" alt="" class="w-9 h-9" hidden onerror="this.style.display='none';document.getElementById('mono').style.display=''"><span data-c="company" class="truncate"></span></a>
-  <div class="hidden md:flex gap-6"><a href="#services">Services</a><a href="#why">Why us</a><a href="#team">Support</a><a href="#contact">Contact</a></div>
-  <button id="theme" aria-label="Switch dark or light mode" class="p-2 text-xl"><span class="dark:hidden">☾</span><span class="hidden dark:inline">☀</span></button>
-  <a href="#contact" class="bg-signal text-white rounded-md px-3 py-2 text-sm font-semibold whitespace-nowrap">Get a quote</a>
- </nav>
- <div class="md:hidden flex justify-center gap-8 pb-2 text-sm"><a href="#services">Services</a><a href="#why">Why us</a><a href="#team">Support</a><a href="#contact">Contact</a></div>
-</header>
+<header id="head"><div class="wrap">
+ <a class="logo" href="#top"><b id="mono" data-t="logoText">DJX</b><img id="logo" alt="" hidden><span data-c="company"></span></a>
+ <nav id="nav"><a href="#services">Services</a><a href="#how">How we work</a><a href="#why">Why us</a><a href="#team">Support</a><a href="#contact">Contact</a></nav>
+ <button class="ic" id="theme" aria-label="Switch dark or light mode"><svg class="i"><use href="#moon"/></svg></button>
+ <button class="ic" id="burger" aria-label="Menu" aria-expanded="false"><svg class="i"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ <div id="menu" hidden><a href="#services">Services</a><a href="#how">How we work</a><a href="#why">Why us</a><a href="#team">Support</a><a href="#contact">Contact</a></div>
+</div></header>
 
 <main id="top">
-<section class="grid-bg">
- <div class="max-w-6xl mx-auto px-4 py-20 md:py-32">
-  <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight max-w-4xl leading-tight" data-t="heroTitle">From the first cable to the last screen, one team builds it.</h1>
-  <p class="mt-5 text-lg max-w-2xl text-slate-600 dark:text-slate-300" data-t="heroSubtitle">IT, multi-brand firewalls, structured cabling, security, LED displays, automation and power solutions.</p>
-  <p data-c="tagline" class="mt-2 font-semibold"></p>
-  <div class="mt-8 flex flex-wrap gap-3"><a href="#contact" class="bg-signal text-white rounded-md px-6 py-3 font-semibold">Get a quote</a><a href="#services" class="border-2 border-current rounded-md px-6 py-3 font-semibold">View services</a></div>
- </div>
-</section>
+<div class="hero"><canvas id="pix" aria-hidden="true"></canvas><div class="wrap">
+ <div><h1 id="hTitle">From the first cable to the last screen, <em>one team builds it.</em></h1>
+  <p data-t="heroSubtitle">IT, multi-brand firewalls, structured cabling, security, LED displays, automation and power solutions.</p><p data-c="tagline" style="font-weight:700"></p>
+  <div class="btns"><a class="btn p" href="#contact">Get a quote</a><a class="btn o" href="#services">View services</a></div></div>
+ <div class="screen"><video id="vid" src="hero.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="Animation of our services: LED displays, CCTV, networks, automation"></video><button id="vbtn" aria-label="Pause video">❚❚</button></div>
+</div></div>
 
-<section class="bg-ink dark:bg-black/30 text-white">
- <ul id="stats" class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 px-4 py-8 font-semibold border-b-4 border-fibre">
-  <li>5+ years experience</li><li>End-to-end turnkey execution</li><li>Multi-brand enterprise security</li><li>24/7 technical support</li>
- </ul>
-</section>
+<div class="wrap"><div class="stats" id="stats"></div></div>
 
-<section id="services" class="max-w-6xl mx-auto px-4 py-16">
- <h2 class="text-3xl font-bold" data-t="servicesTitle">Our services</h2>
- <div id="tabs" class="flex gap-2 overflow-x-auto py-5" role="group" aria-label="Filter services"></div>
- <div id="list" class="grid md:grid-cols-2 gap-6"></div>
-</section>
+<section id="services" class="sec"><div class="wrap rv"><p class="kick">What we do</p><h2 data-t="servicesTitle">Our services</h2><div class="tiles" id="tiles"></div></div></section>
 
-<section class="border-y border-slate-200 dark:border-slate-700">
- <div class="max-w-6xl mx-auto px-4 py-10">
-  <h2 class="text-xl font-bold" data-t="brandsTitle">Technologies and brands we work with</h2>
-  <p class="mt-4 leading-9 font-semibold text-slate-500 dark:text-slate-400 flex flex-wrap gap-x-7" id="brands"></p>
- </div>
-</section>
+<section id="how" class="sec alt"><div class="wrap rv"><p class="kick">Simple process</p><h2>How we work</h2>
+ <ol class="steps">
+  <li><span class="n"><svg class="i"><use href="#pin"/></svg></span><div><h3>1. Site visit</h3><p>We see the location and understand what you need.</p></div></li>
+  <li><span class="n"><svg class="i"><use href="#pen"/></svg></span><div><h3>2. Design &amp; quote</h3><p>A clear plan, the equipment list and the price.</p></div></li>
+  <li><span class="n"><svg class="i"><use href="#tool"/></svg></span><div><h3>3. Installation</h3><p>Planned fitting, testing, labeling and handover.</p></div></li>
+  <li><span class="n"><svg class="i"><use href="#support"/></svg></span><div><h3>4. Support &amp; AMC</h3><p>Maintenance and help after the job is done.</p></div></li>
+ </ol></div></section>
 
-<section id="why" class="max-w-6xl mx-auto px-4 py-16">
- <h2 class="text-3xl font-bold" data-t="whyTitle">Why choose us</h2>
- <div id="whyList" class="mt-6 grid md:grid-cols-2 gap-8">
-  <div><h3 class="font-bold">Everything under one roof</h3><p>Hardware, cabling, software, networking and power handled by one team.</p></div>
-  <div><h3 class="font-bold">Enterprise security standards</h3><p>Firewall hardening and secure VPN across multiple brands.</p></div>
-  <div><h3 class="font-bold">Fast deployment</h3><p>Planned installation, testing, labeling and handover.</p></div>
-  <div><h3 class="font-bold">AMC support</h3><p>Maintenance contracts and emergency troubleshooting after handover.</p></div>
- </div>
- <h2 class="text-2xl font-bold mt-14" data-t="areasTitle">Service areas</h2>
- <p id="areas" class="mt-3 text-lg"></p>
-</section>
+<section id="why" class="sec"><div class="wrap rv"><p class="kick">Our strengths</p><h2 data-t="whyTitle">Why choose us</h2><div class="grid2" id="whyList"></div>
+ <h3 style="margin-top:40px;font-size:22px" data-t="areasTitle">Service areas</h3><div class="areas" id="areas"></div></div></section>
 
-<section id="team" class="max-w-6xl mx-auto px-4 py-16 text-center">
- <h2 class="text-3xl font-bold" data-t="teamTitle">Get in touch</h2>
- <div id="teamCards" class="grid md:grid-cols-2 gap-6 mt-8"></div>
- <div id="teamPanel" class="mt-8 text-left" hidden>
-  <div class="flex items-center justify-between gap-3"><h3 id="teamName" class="text-2xl font-bold"></h3><button type="button" id="teamClose" class="min-h-[44px] px-5 rounded-full border">Close ×</button></div>
-  <div id="teamList" class="grid md:grid-cols-2 gap-6 mt-4"></div>
- </div>
-</section>
+<section id="brandsSec" class="sec alt"><div class="wrap rv"><p class="kick">Our supply range</p><h2 data-t="brandsTitle">Brands we supply &amp; install</h2>
+ <p style="margin-top:10px;color:var(--mut);max-width:40em">We source equipment from leading manufacturers and choose what suits your project and budget.</p>
+ <div id="btabs" role="group" aria-label="Product category"></div><div id="bgrid" aria-live="polite"></div>
+ <p style="margin-top:18px;font-size:12px;color:var(--mut)">Brand names are trademarks of their owners and are listed to show the products we work with. They do not indicate a client relationship, partnership or authorised dealership.</p></div></section>
 
-<section id="contact" class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10">
- <div>
-  <h2 class="text-3xl font-bold" data-t="contactTitle">Request a quote</h2>
-  <p class="mt-4" data-t="contactIntro">Tell us what you need, or contact us directly.</p>
-  <p class="mt-4">Phone: <a id="tel" data-c="phone" class="underline"></a></p>
-  <p>WhatsApp: <a id="wa" data-c="whatsapp" class="underline" target="_blank" rel="noopener"></a></p>
-  <p>Email: <a id="mail" data-c="email" class="underline break-all"></a></p>
- </div>
- <form id="form" class="grid gap-3">
+<section id="clients" class="sec" style="padding:52px 0" hidden><div class="wrap rv"><p class="kick">Trusted by</p><h2>Our clients</h2><p id="demoNote" style="color:var(--mut)" hidden>Preview only: these are placeholder names.</p><div id="clientRows"></div></div></section>
+
+<section id="team" class="sec"><div class="wrap rv"><p class="kick">Talk to us</p><h2 data-t="teamTitle">Get in touch</h2><div class="grid2" id="teamCards"></div>
+ <div id="teamPanel" class="grid2" hidden></div></div></section>
+
+<section id="contact" class="sec alt"><div class="wrap rv grid2" style="gap:30px">
+ <div><p class="kick">Free enquiry</p><h2 data-t="contactTitle">Request a quote</h2><p data-t="contactIntro" style="margin:12px 0;color:var(--mut)">Tell us what you need, or contact us directly.</p>
+  <a class="btn p" id="wa" target="_blank" rel="noopener"><svg class="i"><use href="#msg"/></svg>WhatsApp <span data-c="whatsapp"></span></a><p style="margin-top:14px">Phone: <a id="tel" data-c="phone"></a></p><p style="word-break:break-all">Email: <a id="mail" data-c="email"></a></p></div>
+ <form id="form">
   <input class="field" name="name" placeholder="Name" aria-label="Name" required>
   <input class="field" name="phone" type="tel" placeholder="Phone or WhatsApp" aria-label="Phone or WhatsApp" required>
   <input class="field" name="email" type="email" placeholder="Email" aria-label="Email" required>
   <select class="field" name="service" id="service" aria-label="Service needed" required><option value="">Service needed</option></select>
   <textarea class="field" name="message" rows="4" placeholder="Message" aria-label="Message" required></textarea>
-  <input type="checkbox" name="botcheck" class="hidden" tabindex="-1">
-  <button class="bg-signal text-white rounded-md py-3 font-semibold">Send request</button>
-  <p id="status" role="status"></p>
- </form>
-</section>
+  <input type="checkbox" name="botcheck" hidden tabindex="-1">
+  <button class="btn p">Send request</button><p id="status" role="status"></p>
+ </form></div></section>
 </main>
 
-<footer class="bg-ink dark:bg-black/40 text-slate-200 px-4 pt-10 pb-48">
- <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
-  <div><b data-c="company"></b><p data-t="footerText">Turnkey IT, security, LED, automation and power solutions in the UAE.</p><div class="flex items-center gap-4 mt-3"><a data-ig target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg></a><div id="social" class="flex gap-4 underline"></div></div></div>
-  <div class="flex flex-col"><b>Quick links</b><a href="#services">Services</a><a href="#why">Why us</a><a href="#team">Support</a><a href="#contact">Contact</a><button class="text-left" onclick="privacy.showModal()">Privacy policy</button></div>
-  <div><b>Services</b><ul id="foot"></ul></div>
- </div>
- <p class="max-w-6xl mx-auto mt-8">© <span id="year"></span> <span data-c="company"></span></p>
-</footer>
+<footer><div class="wrap fcols">
+ <div><b data-c="company"></b><p data-t="footerText">Turnkey IT, security, LED, automation and power solutions in the UAE.</p><p style="margin-top:10px"><a data-ig target="_blank" rel="noopener">Instagram</a> <span id="social"></span></p></div>
+ <div><b>Quick links</b><a href="#services">Services</a><a href="#why">Why us</a><a href="#team">Support</a><a href="#contact">Contact</a><button type="button" data-privacy>Privacy policy</button></div>
+ <div><b>Services</b><ul id="foot"></ul></div>
+ <p>© <span id="year"></span> <span data-c="company"></span></p>
+</div></footer>
 
-<div class="fabs">
- <a id="float" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" class="bg-green-600"><svg viewBox="0 0 24 24" class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.4z"/><path fill="currentColor" stroke="none" d="M8.6 7.6c.3-.4 1-.5 1.3 0l1 2.200-.8 1.1c.8 1.6 1.9 2.600 3.500 3.400l.9-1 2.100 1c.3.200.1 1.400-.5 1.800-.8.700-2 .800-3.500.2-2.600-1-4.600-3.200-5.100-5-.2-1.200.3-2.800 1.100-3.700z"/></svg></a>
- <a data-ig target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"  style="background:linear-gradient(45deg,#c2410c,#c13584,#6228d7)"><svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg></a>
- <button type="button" id="wcBtn" aria-label="WeChat" title="WeChat" style="background:#07C160"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3C4.6 3 1 5.9 1 9.500c0 2 1.1 3.800 2.900 5L3 17l3-1.500c.9.300 1.9.500 3 .500h.3c-.2-.6-.3-1.100-.3-1.700 0-3.400 3.300-6 7.200-6h.4C15.9 5.200 12.800 3 9 3z"/><path d="M23 14.300c0-3-3-5.400-6.700-5.400s-6.700 2.400-6.7 5.400 3 5.400 6.700 5.400c.8 0 1.600-.1 2.300-.4L21 20.500l-.7-2.100c1.6-1 2.700-2.500 2.700-4.100z"/></svg></button>
-</div>
+<dialog id="sheet" aria-labelledby="sheetT"><button id="sheetX" aria-label="Close">×</button><div id="track"></div><span id="count" hidden></span><div class="in"><h2 id="sheetT" style="font-size:22px"></h2><ul id="sheetL"></ul><div class="btns" style="margin:0"><button class="btn p" id="sheetQ">Get a quote</button><a class="btn" style="background:#168a47;color:#fff" id="sheetW" target="_blank" rel="noopener">WhatsApp</a></div></div></dialog>
+<dialog id="box" aria-label="Photo viewer">
+ <img id="big" alt="">
+ <button class="ctl" id="shut" aria-label="Close">×</button>
+ <button class="ctl" id="prev" aria-label="Previous photo">‹</button>
+ <button class="ctl" id="next" aria-label="Next photo">›</button>
+ <p id="cap"></p>
+</dialog>
+
+<dialog id="wc" aria-label="WeChat">
+ <button type="button" id="wcShut" aria-label="Close">×</button>
+ <h2>WeChat</h2>
+ <p id="wcId"></p>
+ <img id="wcQr" alt="WeChat QR code" hidden onerror="this.hidden=true">
+ <button type="button" id="wcCopy" style="background:#07C160">Copy ID</button>
+</dialog>
+
+<dialog id="privacy">
+ <h2>Privacy policy</h2>
+ <p data-t="privacyText">We use the details you send in the quote form only to reply to your enquiry. The form is delivered by Web3Forms. We do not sell your data. Your theme choice and a copy of this site are stored on your device. Contact us to have your details deleted.</p>
+ <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<div id="fab"><div id="fabList" hidden>
+ <a id="fabWa" target="_blank" rel="noopener" style="background:#168a47">WhatsApp</a>
+ <a id="fabIg" data-ig target="_blank" rel="noopener" style="background:linear-gradient(45deg,#c2410c,#c13584,#6228d7)">Instagram</a>
+ <button type="button" id="fabWc" style="background:#078a45">WeChat</button></div>
+ <button type="button" id="fabMain" aria-label="Contact us" aria-expanded="false"><svg class="i"><use href="#msg"/></svg></button></div>
 
 <div id="bot" role="button" tabindex="0" aria-label="Ask DJX AI (drag to move)"></div>
 <div id="bubble" role="status" hidden><span id="bubbleText"></span><button type="button" id="bubbleShut" aria-label="Dismiss tips">×</button></div>
@@ -210,28 +302,6 @@ footer .flex-col a,footer .flex-col button{justify-content:flex-start}
  </form>
 </section>
 
-<dialog id="box" aria-label="Photo viewer">
- <img id="big" alt="">
- <button class="ctl top-3 right-3" id="shut" aria-label="Close">×</button>
- <button class="ctl left-2 top-1/2" id="prev" aria-label="Previous photo">‹</button>
- <button class="ctl right-2 top-1/2" id="next" aria-label="Next photo">›</button>
- <p id="cap" class="absolute bottom-4 inset-x-20 text-center text-sm"></p>
-</dialog>
-
-<dialog id="wc" aria-label="WeChat" class="relative w-72 max-w-[90vw] rounded-xl p-6 text-center bg-white text-slate-900">
- <button type="button" id="wcShut" aria-label="Close" class="absolute top-1 right-1 w-11 h-11 text-2xl">×</button>
- <h2 class="text-lg font-bold">WeChat</h2>
- <p id="wcId" class="mt-3 text-lg font-semibold break-all select-all"></p>
- <img id="wcQr" alt="WeChat QR code" class="mx-auto mt-3 w-48" hidden onerror="this.hidden=true">
- <button type="button" id="wcCopy" class="mt-4 rounded-md px-5 py-3 font-semibold text-white" style="background:#07C160">Copy ID</button>
-</dialog>
-
-<dialog id="privacy" class="max-w-md rounded-lg p-6">
- <h2 class="text-xl font-bold">Privacy policy</h2>
- <p class="mt-3" data-t="privacyText">We use the details you send in the quote form only to reply to your enquiry. The form is delivered by Web3Forms. We do not sell your data. Your theme choice and a copy of this site are stored on your device. The page loads styling from the Tailwind CDN. Contact us to have your details deleted.</p>
- <form method="dialog"><button class="mt-4 underline">Close</button></form>
-</dialog>
-
 <script src="mascot.js"></script>
 <script type="module">
 // ===== EDIT YOUR DETAILS HERE =====
@@ -246,53 +316,85 @@ const SITE_CONFIG={
  serviceAreas:['Dubai','Umm Al Quwain','Sharjah','Abu Dhabi'],
  wechatId:'your-wechat-id',
  wechatQrImage:'', // e.g. './images/wechat-qr.png'
- instagramUrl:'https://www.instagram.com/shibily_dhanish_villan/', // paste your profile link
+ instagramUrl:'https://www.instagram.com/shibily_dhanish_villan/',
  social:{LinkedIn:'',Facebook:''} // empty = hidden
 };
-// name | icon | items separated by ;
-const SERVICES=[
-['LED display','▦','Indoor & outdoor LED screen installation;Pixel pitch selection & module layout engineering (P1.86, P2.5, P3.9, P5);Video processor setup & receiving card mapping;Cloud CMS configuration & content management;LED power load (SMPS) & MCB protection setup;LED screen troubleshooting & maintenance'],
-['IT, firewall & server','⛨','Multi-brand enterprise firewall configuration & security hardening (Fortinet/FortiGate, Sophos, Palo Alto, Cisco, SonicWall, WatchGuard, Ubiquiti, MikroTik);SSL-VPN & site-to-site IPsec VPN (multi-branch connectivity);Windows Server & Active Directory configuration;Synology NAS storage setup & management;SQL Server database administration & integration;Enterprise email setup & migration;Automated security alerts & Geo-IP filtering'],
-['Cabling & networking','⇄','Structured cabling (Cat6 / Cat6A / Cat7 data & voice cabling);Server rack dressing, patch panel termination & cable labeling;Fiber optic cabling, splicing, OTDR testing & SFP/SFP+ uplinks;Network backbone & managed PoE+ switch infrastructure;Enterprise Wi-Fi & access point deployment;Computer networking & router configuration;EPABX & PA system configuration;System security, upgrades & technical support'],
-['Software & ERP','⌘','ERP, CRM & SAP implementation, configuration & integration;Custom web applications (HRMS, production trackers, vehicle management);Mobile app development (Android & iOS);Biometric attendance to cloud API integration;Workflow automation & custom scripting'],
-['Security & surveillance','◉','IP & fiber CCTV system installation;NVR configuration & remote monitoring setup;AI/smart CCTV & PC-based attendance integration (working hours calculation & analytics);Biometric attendance & access control systems;Boom barrier & flap barrier installation (RFID / NFC / Emirates ID integration);Fire alarm & burglar alarm systems;Video & audio door phone systems;Guard tour patrol systems'],
-['Automation & BMS','⚙','Gate automation;Home automation;Building management systems (BMS)'],
-['Electrical & power','⚡','Electrical works & installations;Three-phase power load distribution & diagnostics;UPS installation;Generator installation;Solar panel installation'],
-['Support & AMC','✚','Annual maintenance contracts (AMC) for CCTV, network, firewall, LED, server & access control systems;24/7 technical support & emergency troubleshooting']];
-// Fallback photos, used only if gallery.json cannot be loaded. Manage photos in admin.html
-const IDS=["led", "it", "cabling", "software", "security", "automation", "power", "support"];
-const DEFAULTS={"led":["Led-1.jpeg","Led-2.jpeg","Led-3.jpeg"],"it":["IT Infrastructure & Server Solutions-1.jpeg","IT & Firewall Server Solutions.jpeg","IT Infrastructure & Server Solutions-2.jpeg"],"cabling":["Structured Cabling & Fiber Splicing.jpeg"],"software":["Software-erp.jpeg"],"security":["Security & Surveillance Systems-1.jpeg","Flap-barrier-install.jpeg","Boom-barrier-install.jpeg","Security & Surveillance Systems-2.jpeg"],"automation":["automation-bms.jpeg"],"power":["Electrical-power-1.jpeg","Electrical-power-2.jpeg"],"support":["Ongoing Support & AMC.jpeg"]};
-const src=n=>'./images/'+encodeURIComponent(n);
-const BRANDS='Fortinet,Cisco,Palo Alto,Sophos,SonicWall,WatchGuard,Ubiquiti,MikroTik,Linksys,Hikvision,Dahua,Synology,Colorlight,ZKTeco,Microsoft,SAP';
-
+const FALLBACK={"services": [{"id": "led", "title": "LED display", "icon": "▦", "bullets": ["Indoor & outdoor LED screen installation", "Pixel pitch selection & module layout engineering (P1.86, P2.5, P3.9, P5)", "Video processor setup & receiving card mapping", "Cloud CMS configuration & content management", "LED power load (SMPS) & MCB protection setup", "LED screen troubleshooting & maintenance"]}, {"id": "it", "title": "IT, firewall & server", "icon": "⛨", "bullets": ["Multi-brand enterprise firewall configuration & security hardening (Fortinet/FortiGate, Sophos, Palo Alto, Cisco, SonicWall, WatchGuard, Ubiquiti, MikroTik)", "SSL-VPN & site-to-site IPsec VPN (multi-branch connectivity)", "Windows Server & Active Directory configuration", "Synology NAS storage setup & management", "SQL Server database administration & integration", "Enterprise email setup & migration", "Automated security alerts & Geo-IP filtering"]}, {"id": "cabling", "title": "Cabling & networking", "icon": "⇄", "bullets": ["Structured cabling (Cat6 / Cat6A / Cat7 data & voice cabling)", "Server rack dressing, patch panel termination & cable labeling", "Fiber optic cabling, splicing, OTDR testing & SFP/SFP+ uplinks", "Network backbone & managed PoE+ switch infrastructure", "Enterprise Wi-Fi & access point deployment", "Computer networking & router configuration", "EPABX & PA system configuration", "System security, upgrades & technical support"]}, {"id": "software", "title": "Software & ERP", "icon": "⌘", "bullets": ["ERP, CRM & SAP implementation, configuration & integration", "Custom web applications (HRMS, production trackers, vehicle management)", "Mobile app development (Android & iOS)", "Biometric attendance to cloud API integration", "Workflow automation & custom scripting"]}, {"id": "security", "title": "Security & surveillance", "icon": "◉", "bullets": ["IP & fiber CCTV system installation", "NVR configuration & remote monitoring setup", "AI/smart CCTV & PC-based attendance integration (working hours calculation & analytics)", "Biometric attendance & access control systems", "Boom barrier & flap barrier installation (RFID / NFC / Emirates ID integration)", "Fire alarm & burglar alarm systems", "Video & audio door phone systems", "Guard tour patrol systems"]}, {"id": "automation", "title": "Automation & BMS", "icon": "⚙", "bullets": ["Gate automation", "Home automation", "Building management systems (BMS)"]}, {"id": "power", "title": "Electrical & power", "icon": "⚡", "bullets": ["Electrical works & installations", "Three-phase power load distribution & diagnostics", "UPS installation", "Generator installation", "Solar panel installation"]}, {"id": "support", "title": "Support & AMC", "icon": "✚", "bullets": ["Annual maintenance contracts (AMC) for CCTV, network, firewall, LED, server & access control systems", "24/7 technical support & emergency troubleshooting"]}], "why": [{"title": "Everything under one roof", "text": "Hardware, cabling, software, networking and power handled by one team."}, {"title": "Enterprise security standards", "text": "Firewall hardening and secure VPN across multiple brands."}, {"title": "Fast deployment", "text": "Planned installation, testing, labeling and handover."}, {"title": "AMC support", "text": "Maintenance contracts and emergency troubleshooting after handover."}], "gallery": {"led": ["Led-1.jpeg", "Led-2.jpeg", "Led-3.jpeg"], "it": ["IT Infrastructure & Server Solutions-1.jpeg", "IT & Firewall Server Solutions.jpeg", "IT Infrastructure & Server Solutions-2.jpeg"], "cabling": ["Structured Cabling & Fiber Splicing.jpeg"], "software": ["Software-erp.jpeg"], "security": ["Security & Surveillance Systems-1.jpeg", "Flap-barrier-install.jpeg", "Boom-barrier-install.jpeg", "Security & Surveillance Systems-2.jpeg"], "automation": ["automation-bms.jpeg"], "power": ["Electrical-power-1.jpeg", "Electrical-power-2.jpeg"], "support": ["Ongoing Support & AMC.jpeg"]}, "brandGroups": [{"name": "LED control & video processing", "items": "NovaStar, Huidu, Colorlight, Kystar, Mooncell, Linsn, Magnimage, VDWall, Brompton"}, {"name": "LED screens & power supplies", "items": "Absen, Unilumin, Leyard, Qiangli, Mean Well, G-Energy"}, {"name": "Firewalls", "items": "Fortinet, Sophos, Palo Alto, Cisco, SonicWall, WatchGuard, Check Point, Juniper, MikroTik, Ubiquiti"}, {"name": "Servers, storage & software", "items": "Dell, HPE, Lenovo, Synology, QNAP, Microsoft, SAP, Oracle, Odoo, Zoho"}, {"name": "Networking & Wi-Fi", "items": "Cisco, HPE Aruba, Ubiquiti, MikroTik, Ruijie, TP-Link, D-Link, Netgear, Linksys"}, {"name": "Cabling, EPABX & PA", "items": "CommScope, Panduit, Legrand, Schneider Electric, Belden, Siemon, Nexans, Grandstream, Yeastar, TOA"}, {"name": "CCTV", "items": "Hikvision, Dahua, Uniview, Axis, Hanwha Vision, Bosch, CP Plus"}, {"name": "Access control & barriers", "items": "ZKTeco, Suprema, HID, FAAC, CAME, BFT, Magnetic"}, {"name": "Fire, burglar alarm & door phone", "items": "Honeywell, Bosch, Notifier, Siemens, Hochiki, Apollo, DSC, Paradox, Ajax, Commax, Aiphone, Akuvox, 2N"}, {"name": "Automation & BMS", "items": "Schneider Electric, Siemens, Honeywell, Johnson Controls, ABB, Legrand, Nice, CAME"}, {"name": "Electrical, UPS & generators", "items": "Schneider Electric, ABB, Legrand, APC, Eaton, Vertiv, Cummins, Perkins, Caterpillar"}, {"name": "Solar", "items": "Jinko, LONGi, Trina, Huawei, Sungrow, SMA"}], "salesTeam": [{"name": "Alex (Sales Manager)", "tel": "+971 50 000 0001", "email": "sales1@djxtech.example", "whatsapp": "+971 50 000 0001", "wechat": "djx_sales1", "photo": ""}, {"name": "Sara (Sales Executive)", "tel": "+971 50 000 0002", "email": "sales2@djxtech.example", "whatsapp": "+971 50 000 0002", "wechat": "djx_sales2", "photo": ""}], "technicalTeam": [{"name": "David (LED & Display Support)", "tel": "+971 52 000 0001", "email": "tech1@djxtech.example", "whatsapp": "+971 52 000 0001", "wechat": "djx_tech1", "photo": ""}, {"name": "Ravi (IT, Firewall & Network)", "tel": "+971 52 000 0002", "email": "tech2@djxtech.example", "whatsapp": "+971 52 000 0002", "wechat": "djx_tech2", "photo": ""}, {"name": "Sam (CCTV & Access Control)", "tel": "+971 52 000 0003", "email": "tech3@djxtech.example", "whatsapp": "+971 52 000 0003", "wechat": "djx_tech3", "photo": ""}]};
 const getJSON=async file=>{try{const r=await fetch('./'+file,{cache:'no-cache',signal:AbortSignal.timeout?.(6000)});if(r.ok)return await r.json()||{}}catch(e){}return {}};
 const [gallery,data,X]=await Promise.all(['gallery.json','services.json','site-content.json'].map(getJSON));
 const $=id=>document.getElementById(id), C=SITE_CONFIG;
-// site-content.json replaces the built-in values; empty entries keep them
 for(const k of ['company','tagline','phone','whatsapp','email','instagramUrl','wechatId','wechatQrImage','web3formsKey'])
  if(typeof X[k]==='string'&&X[k]&&(k!=='instagramUrl'||X[k].startsWith('https://')))C[k]=X[k];
 if(Array.isArray(X.serviceAreas))C.serviceAreas=X.serviceAreas;
-document.querySelectorAll('[data-t]').forEach(e=>{const v=X[e.dataset.t];if(typeof v==='string'&&v)e.textContent=v});
-if(Array.isArray(X.stats))$('stats').replaceChildren(...X.stats.map(t=>Object.assign(document.createElement('li'),{textContent:t})));
-if(Array.isArray(X.whyCards))$('whyList').replaceChildren(...X.whyCards.map(c=>{const d=document.createElement('div');
- d.append(Object.assign(document.createElement('h3'),{className:'font-bold',textContent:c.title}),Object.assign(document.createElement('p'),{textContent:c.text}));return d}));
 const el=(tag,text,cls,parent)=>{const e=document.createElement(tag);e.textContent=text;e.className=cls||'';if(parent)parent.append(e);return e};
+const icon=id=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','i');s.setAttribute('aria-hidden','true');s.innerHTML='<use href="#'+id+'"/>';return s};
+const calmQ=matchMedia('(prefers-reduced-motion: reduce)');
+const safeImg=p=>/^(https:\/\/|\.\/)/.test(p||'');
+
+// editable text (admin.html)
+const tx=k=>typeof X[k]==='string'&&X[k]?X[k]:'';
+if(tx('brandsTitle')==='Technologies and brands we work with')X.brandsTitle='';
+if(tx('privacyText'))X.privacyText=X.privacyText.replace(/\s*The page loads styling from the Tailwind CDN\./,'');
+document.querySelectorAll('[data-t]').forEach(e=>{const v=tx(e.dataset.t);if(v)e.textContent=v});
 document.querySelectorAll('[data-c]').forEach(e=>e.textContent=C[e.dataset.c]);
+{const h=tx('heroTitle')||'From the first cable to the last screen, one team builds it.',i=h.lastIndexOf(',');
+ if(i>0)$('hTitle').replaceChildren(h.slice(0,i+1)+' ',el('em',h.slice(i+1).trim()));else $('hTitle').textContent=h}
 document.title=C.company+' | IT, Security, LED, Cabling & Automation in UAE';
+$('year').textContent=new Date().getFullYear();
+if(C.logo){$('logo').src=C.logo;$('logo').hidden=false;$('mono').hidden=true}
 const wa='https://wa.me/'+C.whatsapp.replace(/\D/g,'');
-if(C.logo){$('logo').src=C.logo;$('logo').hidden=false;$('mono').style.display='none'}$('tel').href='tel:'+C.phone.replace(/\s/g,'');$('mail').href='mailto:'+C.email;
-$('wa').href=$('float').href=wa;
-document.querySelectorAll('[data-ig]').forEach(a=>a.href=C.instagramUrl||'https://www.instagram.com/');$('year').textContent=new Date().getFullYear();
-$('areas').textContent=C.serviceAreas.join(', ')+', United Arab Emirates';
-(Array.isArray(X.brands)?X.brands:BRANDS.split(',')).forEach(b=>el('span',b,'',$('brands')));
+$('wa').href=$('fabWa').href=wa;
+$('tel').href='tel:'+C.phone.replace(/\s/g,'');$('mail').href='mailto:'+C.email;
+document.querySelectorAll('[data-ig]').forEach(a=>a.href=C.instagramUrl||'https://www.instagram.com/');
 for(const [n,url] of Object.entries(C.social))if(url){const a=el('a',n,'',$('social'));a.href=url;a.target='_blank';a.rel='noopener'}
 
+// highlights: the built-in four numbers, or whatever was typed in admin.html
+const OLD_STATS=['5+ years experience','End-to-end turnkey execution','Multi-brand enterprise security','24/7 technical support'];
+const stats=Array.isArray(X.stats)&&X.stats.join('|')!==OLD_STATS.join('|')?X.stats:['5+ Years experience','8 Service categories',C.serviceAreas.length+' Emirates served','24/7 Technical support'];
+const countUp=b=>{const m=b.textContent.match(/^(\d+)(.*)$/);if(!m||calmQ.matches)return;const n=+m[1],s=m[2],t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-(1-k)**3))+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+stats.forEach(s=>{const d=el('div','','stat',$('stats')),m=s.match(/^(\d\S*)\s+(.+)$/);
+ if(m){el('b',m[1],'',d);el('span',m[2],'',d)}else el('strong',s,'',d)});
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){$('stats').querySelectorAll('b').forEach(countUp);o.disconnect()}}).observe($('stats'));
+
+// header, menu, theme, contact button
+const head=$('head'),menu=$('menu'),burger=$('burger');
+const solid=()=>head.classList.toggle('solid',scrollY>20||!menu.hidden);addEventListener('scroll',solid,{passive:true});solid();
+const setMenu=o=>{menu.hidden=!o;burger.setAttribute('aria-expanded',o);solid()};
+burger.onclick=e=>{e.stopPropagation();setMenu(menu.hidden)};addEventListener('click',()=>{if(!menu.hidden)setMenu(false)});
+$('theme').onclick=()=>{const d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}};
+const fab=o=>{$('fabList').hidden=!o;$('fabMain').setAttribute('aria-expanded',o)};
+$('fabMain').onclick=e=>{e.stopPropagation();fab($('fabList').hidden)};addEventListener('click',()=>fab(false));
+document.querySelectorAll('[data-privacy]').forEach(b=>b.onclick=()=>$('privacy').showModal());
+
+// WeChat
+let wcCurrent='';
+const openWeChat=(id,qr)=>{wcCurrent=id;$('wcId').textContent=id;$('wcCopy').textContent='Copy ID';
+ $('wcQr').hidden=!safeImg(qr);if(safeImg(qr))$('wcQr').src=qr;$('wc').showModal()};
+$('fabWc').onclick=()=>openWeChat(C.wechatId,C.wechatQrImage);
+$('wcShut').onclick=()=>$('wc').close();
+$('wc').onclick=e=>{if(e.target===$('wc'))$('wc').close()};
+$('wcCopy').onclick=async()=>{try{await navigator.clipboard.writeText(wcCurrent);$('wcCopy').textContent='Copied'}catch(e){$('wcCopy').textContent='Press and hold the ID to copy'}};
+
+// video
+const vid=$('vid'),vb=$('vbtn');
+const vicon=()=>{vb.textContent=vid.paused?'▶':'❚❚';vb.setAttribute('aria-label',vid.paused?'Play video':'Pause video')};
+vid.onplay=vid.onpause=vicon;vb.onclick=()=>vid.paused?vid.play():vid.pause();
+if(calmQ.matches){vid.autoplay=false;vid.pause()}else vid.play().catch(()=>{});vicon();
+// LED pixel wave behind the headline
+(()=>{const c=$('pix'),g=c.getContext('2d');let cols,rows,seen=true,last=0;
+ const size=()=>{c.width=c.offsetWidth;c.height=c.offsetHeight;cols=Math.ceil(c.width/22);rows=Math.ceil(c.height/22);draw(last)};
+ const draw=t=>{last=t;g.clearRect(0,0,c.width,c.height);const s=t/1000;for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const w=Math.sin(i*.23-s*1.3)+Math.sin(j*.31+s*.9)+Math.sin((i+j)*.11+s*.6);
+  if(w<.6)continue;g.fillStyle=`hsla(${w>2.2?38:208-w*8},95%,58%,${Math.min(.55,(w-.6)*.24)})`;g.fillRect(i*22,j*22,4,4)}};
+ size();addEventListener('resize',size);new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(c);
+ if(!calmQ.matches)(function loop(t){if(seen&&t-last>50)draw(t);requestAnimationFrame(loop)})(0)})();
+
+
+// photo viewer
 let set=[],pos=0,startX=0;
 const show=k=>{pos=(k+set.length)%set.length;const p=set[pos],big=$('big');big.className='';$('cap').textContent='Loading…';
  big.onload=big.onerror=e=>$('cap').textContent=e.type==='error'?'Photo could not load':p.alt+' ('+(pos+1)+' / '+set.length+')';big.src=p.src;big.alt=p.alt;
  $('prev').hidden=$('next').hidden=set.length<2};
-const openBox=(photos,k)=>{set=photos;show(k);$('box').showModal();document.body.style.overflow='hidden'};
-$('box').onclose=()=>document.body.style.overflow='';
+const openBox=(photos,k)=>{set=photos;show(k);$('box').showModal()};
 $('shut').onclick=()=>$('box').close();$('prev').onclick=()=>show(pos-1);$('next').onclick=()=>show(pos+1);
 $('big').onclick=()=>$('big').classList.toggle('zoom');
 $('box').onclick=e=>{if(e.target===$('box'))$('box').close()};
@@ -300,114 +402,97 @@ $('box').onkeydown=e=>{if(e.key==='ArrowLeft')show(pos-1);if(e.key==='ArrowRight
 $('box').ontouchstart=e=>startX=e.touches[0].clientX;
 $('box').ontouchend=e=>{const d=e.changedTouches[0].clientX-startX;if(Math.abs(d)>60&&set.length>1&&!$('big').classList.contains('zoom'))show(pos+(d<0?1:-1))};
 
-let wcCurrent='';
-const openWeChat=(id,qr)=>{wcCurrent=id;$('wcId').textContent=id;$('wcCopy').textContent='Copy ID';
- $('wcQr').hidden=!qr;if(qr)$('wcQr').src=qr;$('wc').showModal()};
-$('wcBtn').onclick=()=>openWeChat(C.wechatId,C.wechatQrImage);
-$('wcShut').onclick=()=>$('wc').close();
-$('wc').onclick=e=>{if(e.target===$('wc'))$('wc').close()};
-$('wcCopy').onclick=async()=>{try{await navigator.clipboard.writeText(wcCurrent);$('wcCopy').textContent='Copied'}catch(e){$('wcCopy').textContent='Press and hold the ID to copy'}};
+// services (services.json) and their photos (gallery.json)
+const services=FALLBACK.services.map(f=>{const d=Array.isArray(data.services)&&data.services.find(x=>x.id===f.id);return {...f,...(d||{})}});
+let cur=0;
+const openService=n=>{const s=services[n];cur=n;$('sheetT').textContent=s.title;
+ const files=Array.isArray(gallery[s.id])?gallery[s.id]:FALLBACK.gallery[s.id]||[],track=$('track'),art='images/s-'+s.id+'.jpg';
+ const photos=files.map((f,k)=>({src:'./images/'+encodeURIComponent(f),alt:s.title+' photo '+(k+1)}));
+ const count=$('count');
+ const cover=()=>{track.replaceChildren();const i=el('img','','slide',track);i.src=art;i.alt='';count.hidden=true};
+ track.replaceChildren();track.scrollLeft=0;
+ photos.forEach((p,k)=>{const b=el('button','','slide',track);b.type='button';b.setAttribute('aria-label','Enlarge '+p.alt);
+  const img=el('img','','',b);img.alt=p.alt;img.loading=k?'lazy':'eager';
+  img.onerror=()=>{b.remove();photos.splice(photos.indexOf(p),1);if(!track.children.length)cover();else label()};
+  img.src=p.src;b.onclick=()=>openBox(photos,photos.indexOf(p))});
+ const label=()=>{count.hidden=photos.length<2;count.textContent='Swipe · '+(Math.round(track.scrollLeft/(track.clientWidth||1))+1)+' / '+photos.length};
+ track.onscroll=label;label();if(!photos.length)cover();
+ $('sheetL').replaceChildren(...s.bullets.map(b=>el('li',b)));$('sheetW').href=wa+'?text='+encodeURIComponent('Hello, I need help with '+s.title);$('sheet').showModal();$('sheet').scrollTop=0};
+$('sheetX').onclick=()=>$('sheet').close();$('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').close()};
+$('sheetQ').onclick=()=>{$('sheet').close();$('service').value=services[cur].title;$('contact').scrollIntoView()};
+services.forEach((s,n)=>{const t=el('button','','tile',$('tiles'));t.type='button';const im=el('img','','',t);im.src='images/s-'+s.id+'.jpg';im.alt='';
+ const d=el('div','','',t);d.append(icon(s.id));el('h3',s.title,'',d);el('small','Details →','',d);t.onclick=()=>openService(n);
+ el('option',s.title,'',$('service'));const li=el('li','','',$('foot'));const b=el('button',s.title,'',li);b.type='button';b.onclick=()=>openService(n)});
 
-// text from services.json replaces the built-in fallback above
-SERVICES.forEach((row,i)=>{
- row[2]=row[2].split(';');
- const d=Array.isArray(data.services)&&data.services.find(x=>x.id===IDS[i]);
- if(!d)return;
- if(d.title)row[0]=d.title;
- if(d.icon)row[1]=d.icon;
- if(Array.isArray(d.bullets))row[2]=d.bullets;
-});
+// why us, areas
+(Array.isArray(X.whyCards)&&X.whyCards.length?X.whyCards:FALLBACK.why).forEach((w,i)=>{const d=el('div','','why',$('whyList'));d.append(icon(['box3','it','bolt','support'][i%4]));const x=el('div','','',d);el('h3',w.title,'',x);el('p',w.text,'',x)});
+C.serviceAreas.forEach(a=>{const s=el('span','','',$('areas'));s.append(icon('pin'),a)});
 
-// Support & sales team (edit in admin.html)
-const TEAM={"teamTitle":"Get in touch","salesTeam":[{"name":"Alex (Sales Manager)","tel":"+971 50 000 0001","email":"sales1@djxtech.example","whatsapp":"+971 50 000 0001","wechat":"djx_sales1","photo":""},{"name":"Sara (Sales Executive)","tel":"+971 50 000 0002","email":"sales2@djxtech.example","whatsapp":"+971 50 000 0002","wechat":"djx_sales2","photo":""}],"technicalTeam":[{"name":"David (LED & Display Support)","tel":"+971 52 000 0001","email":"tech1@djxtech.example","whatsapp":"+971 52 000 0001","wechat":"djx_tech1","photo":""},{"name":"Ravi (IT, Firewall & Network)","tel":"+971 52 000 0002","email":"tech2@djxtech.example","whatsapp":"+971 52 000 0002","wechat":"djx_tech2","photo":""},{"name":"Sam (CCTV & Access Control)","tel":"+971 52 000 0003","email":"tech3@djxtech.example","whatsapp":"+971 52 000 0003","wechat":"djx_tech3","photo":""}]};
-const PERSON='<svg viewBox="0 0 24 24" class="w-9 h-9" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7z"/></svg>';
-const teams=[['Sales','salesTeam'],['Technical','technicalTeam']].map(([label,key])=>[label,Array.isArray(X[key])?X[key]:TEAM[key]]);
+// brands by category
+const split=v=>String(v||'').split(',').map(s=>s.trim()).filter(Boolean);
+let groups=(Array.isArray(X.brandGroups)&&X.brandGroups.length?X.brandGroups:FALLBACK.brandGroups).map(g=>[g.name,split(g.items)]).filter(g=>g[1].length);
+if(!(Array.isArray(X.brandGroups)&&X.brandGroups.length)&&Array.isArray(X.brands)){
+ const known=new Set(groups.flatMap(g=>g[1]).map(s=>s.toLowerCase())),extra=X.brands.filter(b=>!known.has(b.toLowerCase())&&b!=='Schneider');
+ if(extra.length)groups.push(['More brands',extra])}
+const gIcon=n=>/led|screen|display/i.test(n)?'led':/firewall/i.test(n)?'it':/server|software/i.test(n)?'software':/network|cabl/i.test(n)?'cabling':/cctv|access|fire|alarm|secur/i.test(n)?'security':/automat|bms/i.test(n)?'automation':/electric|solar|power|ups/i.test(n)?'power':'box3';
+const showBrands=n=>{[...$('btabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+ $('bgrid').replaceChildren(...groups[n][1].map((x,i)=>{const s=el('span',x);s.style.animationDelay=Math.min(i,15)*35+'ms';return s}))};
+groups.forEach(([name],n)=>{const b=el('button','','',$('btabs'));b.type='button';b.append(icon(gIcon(name)),name);b.onclick=()=>showBrands(n)});
+if(groups.length)showBrands(0);else $('brandsSec').hidden=true;
+
+// clients: moving rows; hidden until names are added in admin.html (?demo shows placeholders)
+const demo=new URLSearchParams(location.search).has('demo');
+let clients=Array.isArray(X.clients)?X.clients.filter(Boolean):[];
+if(!clients.length&&demo){clients=Array.from({length:10},(_,i)=>'Your client '+(i+1));$('demoNote').hidden=false}
+const marquee=()=>{
+ const rows=clients.length>=8?[clients.filter((_,i)=>!(i%2)),clients.filter((_,i)=>i%2)]:[clients];
+ $('clientRows').replaceChildren();
+ rows.forEach(list=>{const box=el('div','','marq',$('clientRows')),row=el('div','','',box);
+  const add=copy=>list.forEach(c=>{const s=el('span',c,'',row);if(copy)s.setAttribute('aria-hidden','true')});
+  // repeat short lists until one half is wider than the screen, then double it for a seamless loop
+  add(false);let n=1;while(row.scrollWidth<box.clientWidth&&n<20){add(true);n++}
+  [...row.children].forEach(s=>{const c=s.cloneNode(true);c.setAttribute('aria-hidden','true');row.append(c)});
+  row.style.animationDuration=Math.max(14,row.scrollWidth/2/45)+'s'})};
+if(clients.length){$('clients').hidden=false;marquee();document.fonts?.ready.then(marquee);let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;marquee()}})}
+
+// support & sales team
+const teams=[['Sales','salesTeam'],['Technical','technicalTeam']].map(([label,key])=>[label,Array.isArray(X[key])?X[key]:FALLBACK[key]]);
 let openTeam=-1;
 const closeTeam=()=>{openTeam=-1;$('teamPanel').hidden=true;[...$('teamCards').children].forEach(c=>c.setAttribute('aria-expanded','false'))};
 const showTeam=n=>{
  if(openTeam===n)return closeTeam();
- openTeam=n;$('teamPanel').hidden=false;$('teamName').textContent=banners[n][0];
- [...$('teamCards').children].forEach((c,i)=>c.setAttribute('aria-expanded',i===n));
- $('teamList').replaceChildren();
- teams[n][1].forEach(m=>{
-  const card=el('article','','flex gap-4 items-start p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm min-w-0',$('teamList'));
-  const info=el('div','','flex-1 min-w-0',card);
-  el('h3',m.name||'','text-lg font-bold mb-1',info);
-  const row=(icon,label,value,href)=>{if(!value)return;
-   const a=el(href?'a':'button','','flex items-center gap-3 min-h-[44px] text-left break-all hover:text-signal',info);
-   el('span',icon,'w-5 shrink-0 text-center text-signal',a).setAttribute('aria-hidden','true');el('span',label+': '+value,'',a);
+ openTeam=n;$('teamPanel').hidden=false;[...$('teamCards').children].forEach((c,i)=>c.setAttribute('aria-expanded',i===n));
+ $('teamPanel').replaceChildren();
+ teams[n][1].forEach(m=>{const card=el('article','','member',$('teamPanel'));
+  const top=el('div','','mtop',card),face=el('span','','av',top);face.append(icon('person'));el('h3',m.name||'','',top);
+  if(safeImg(m.photo)){const img=new Image();img.alt=m.name||'';img.onload=()=>face.replaceChildren(img);img.src=m.photo}
+  const row=(ic,label,value,href)=>{if(!value)return;const a=el(href?'a':'button','','',card);a.append(icon(ic),label+': '+value);
    if(href){a.href=href;if(href.startsWith('https')){a.target='_blank';a.rel='noopener'}}else{a.type='button';a.onclick=()=>openWeChat(value,'')}};
   const digits=v=>(v||'').replace(/[^0-9+]/g,'');
-  row('☎','Tel',m.tel,'tel:'+digits(m.tel));
-  row('✉','Email',m.email,'mailto:'+m.email);
-  row('✆','WhatsApp',m.whatsapp,'https://wa.me/'+digits(m.whatsapp).replace('+',''));
-  row('💬','WeChat',m.wechat);
-  const face=el('div','','w-16 h-16 shrink-0 rounded-full overflow-hidden grid place-items-center bg-signal text-white',card);
-  face.innerHTML=PERSON;
-  if(/^(https:\/\/|\.\/)/.test(m.photo||'')){const img=new Image();img.alt=m.name||'';img.className='w-full h-full object-cover';img.onload=()=>face.replaceChildren(img);img.src=m.photo}
- });
-};
-// built-in placeholder banners, used until a photo is set in admin.html
-const art=icon=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#0b1f33"/><stop offset="1" stop-color="#0a66d6"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">'+icon+'</g></svg>');
-const banners=[
- [X.salesCardTitle||'Sales Manager',X.salesBanner,art('<circle cx="320" cy="140" r="42"/><path d="M240 265c0-100 160-100 160 0"/><circle cx="190" cy="165" r="28"/><path d="M135 255c0-55 55-70 85-50"/><circle cx="450" cy="165" r="28"/><path d="M505 255c0-55-55-70-85-50"/>')],
- [X.technicalCardTitle||'Technical Support',X.technicalBanner,art('<path d="M225 200v-30a95 95 0 0 1 190 0v30"/><rect x="205" y="185" width="45" height="75" rx="18"/><rect x="390" y="185" width="45" height="75" rx="18"/><path d="M412 260c0 35-35 45-80 45"/>')]];
-banners.forEach(([title,photo,fallback],i)=>{
- const card=el('button','','banner block w-full overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm',$('teamCards'));
- card.type='button';card.setAttribute('aria-expanded','false');card.setAttribute('aria-controls','teamPanel');
- const img=el('img','','w-full aspect-video object-cover',card);img.alt='';
- img.onerror=()=>{img.onerror=null;img.src=fallback};
- img.src=/^(https:\/\/|\.\/)/.test(photo||'')?photo:fallback;
- el('span',title,'block py-4 text-xl font-semibold',card);
- card.hidden=!teams[i][1].length;
- card.onclick=()=>{showTeam(i);if(openTeam===i)$('teamPanel').scrollIntoView({block:'nearest'})}});
-$('teamClose').onclick=()=>{const c=$('teamCards').children[openTeam];closeTeam();c.focus()};
+  row('tel','Tel',m.tel,'tel:'+digits(m.tel));row('mail','Email',m.email,'mailto:'+m.email);
+  row('msg','WhatsApp',m.whatsapp,'https://wa.me/'+digits(m.whatsapp).replace('+',''));row('msg','WeChat',m.wechat)})};
+[[tx('salesCardTitle')||'Sales Manager','Quotes and new projects',X.salesBanner,'person'],[tx('technicalCardTitle')||'Technical Support','Faults, maintenance and AMC',X.technicalBanner,'support']].forEach(([t,sub,photo,ic],i)=>{
+ const b=el('button','','teamCard',$('teamCards'));b.type='button';b.setAttribute('aria-expanded','false');b.hidden=!teams[i][1].length;
+ const a=el('span','','av',b);a.append(icon(ic));if(safeImg(photo)){const img=new Image();img.alt='';img.onload=()=>{a.replaceWith(img);img.className='banner'};img.src=photo}
+ const x=el('span','','',b);el('h3',t,'',x);el('span',sub,'',x);b.onclick=()=>showTeam(i)});
 if(!teams.some(t=>t[1].length))$('team').hidden=true;
 
-const cards=SERVICES.map(([name,icon,items],n)=>{
- const card=el('article','','card flex flex-col min-w-0 p-4 rounded-xl border border-slate-200 dark:border-slate-700 border-t-4 border-t-signal bg-white dark:bg-slate-900/40 shadow-sm',$('list'));
- const wrap=el('div','','relative group mb-4 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800',card);
- const track=el('div','','track flex overflow-x-auto',wrap), files=Array.isArray(gallery[IDS[n]])?gallery[IDS[n]]:DEFAULTS[IDS[n]], many=files.length>1;
- if(!files.length)el('div',icon,'aspect-video grid place-items-center text-5xl text-signal',track).style.flex='0 0 100%';
- const photos=files.map((f,k)=>({src:src(f),alt:name+' photo '+(k+1)}));
- photos.forEach((p,k)=>{
-  const slide=el('button','','slide relative aspect-video overflow-hidden',track);slide.type='button';slide.setAttribute('aria-label','Enlarge '+p.alt);
-  const fb=el('span',icon,'absolute inset-0 grid place-items-center text-5xl text-signal',slide);
-  const img=el('img','','photo absolute inset-0 w-full h-full',slide);
-  img.alt=p.alt;img.loading=k?'lazy':'eager';img.decoding='async';
-  img.onload=()=>{img.classList.add('loaded');fb.hidden=true};img.onerror=()=>{img.remove();slide.disabled=true};img.src=p.src;
-  slide.onclick=()=>openBox(photos,k)});
- if(many){
-  const count=el('span','1 / '+files.length,'absolute top-2 right-2 rounded-full bg-black/70 text-white text-xs px-2 py-1',wrap);
-  const dots=el('div','','absolute bottom-2 inset-x-0 flex justify-center gap-1.5 pointer-events-none',wrap);
-  files.forEach(()=>el('span','','dot',dots));dots.firstChild.classList.add('on');
-  const at=()=>Math.round(track.scrollLeft/(track.clientWidth||1));
-  track.onscroll=()=>{const k=at();count.textContent=(k+1)+' / '+files.length;[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===k))};
-  [-1,1].forEach(d=>{const b=el('button',d<0?'‹':'›','arrow '+(d<0?'left-2':'right-2'),wrap);b.type='button';b.setAttribute('aria-label',d<0?'Previous photo':'Next photo');
-   b.onclick=()=>track.scrollTo({left:((at()+d+files.length)%files.length)*track.clientWidth})});
- }
- el('h3',icon+'  '+name,'text-xl font-bold mb-3',card);
- const ul=el('ul','','list-disc pl-5 space-y-2 text-slate-600 dark:text-slate-300',card);
- items.forEach(i=>el('li',i,'',ul));
- el('option',name,'',$('service'));el('li',name,'',$('foot'));
- return card});
-['All',...SERVICES.map(s=>s[0])].forEach((name,i)=>{
- const b=el('button',name,'whitespace-nowrap border rounded-full px-4 py-2 aria-pressed:bg-signal aria-pressed:text-white',$('tabs'));
- b.setAttribute('aria-pressed',!i);
- b.onclick=()=>{[...$('tabs').children].forEach(x=>x.setAttribute('aria-pressed',x===b));cards.forEach((c,j)=>c.hidden=i>0&&j!==i-1)}});
-
-$('theme').onclick=()=>{const d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}};
-
+// quote form
 $('form').onsubmit=async e=>{
  e.preventDefault();const f=e.target,s=$('status'),btn=f.querySelector('button');
  if(!navigator.onLine)return s.textContent='You are offline. Reconnect and send again.';
  if(C.web3formsKey.startsWith('YOUR_'))return s.textContent='The form is not active yet. Please use WhatsApp or email.';
  btn.disabled=true;s.textContent='Sending…';
- try{const data=new FormData(f);data.append('access_key',C.web3formsKey);data.append('subject','New quote request');
-  const r=await (await fetch('https://api.web3forms.com/submit',{method:'POST',body:data})).json();
+ try{const body=new FormData(f);body.append('access_key',C.web3formsKey);body.append('subject','New quote request');
+  const r=await (await fetch('https://api.web3forms.com/submit',{method:'POST',body})).json();
   if(!r.success)throw 0;f.reset();s.textContent='Request sent.';
  }catch(err){s.textContent='Could not send. Please try again or use WhatsApp.'}
  btn.disabled=false};
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelector('.steps')?.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
 // ===== DJX assistant (animation code is in mascot.js) =====
 const bot=$('bot'),chat=$('chat'),bubble=$('bubble'),log=$('chatLog');
@@ -478,7 +563,7 @@ let last=-1;
 setTimeout(()=>{if(free()){play('hover',3000);showBubble(HOVER_TEXT,3500)}},2500);
 setInterval(()=>{if(!tipsOff&&free()&&bubble.hidden)showBubble(TIPS[tip++%TIPS.length],5000)},23000);
 
-const goServices=n=>{closeChat();$('tabs').children[n+1]?.click();$('services').scrollIntoView()};
+const goServices=n=>{closeChat();openService(n)};
 const goTeam=n=>{closeChat();if(openTeam!==n)showTeam(n);$('team').scrollIntoView()};
 const whats=topic=>['WhatsApp us',()=>open(wa+'?text='+encodeURIComponent('Hello, I need help with '+topic),'_blank','noopener')];
 const TOPICS=[
@@ -540,7 +625,7 @@ activity();
 text.onfocus=text.oninput=()=>setState('listen');
 text.onblur=()=>{if(state==='listen')setState('idle')};
 
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js');
+
 </script>
 </body>
 </html>
