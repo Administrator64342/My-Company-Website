@@ -1,6 +1,6 @@
 // Change VERSION whenever you want old caches cleared
-const VERSION='site-v18';
-const FILES=['./','./manifest.json','./gallery.json','./services.json','./site-content.json','./mascot.js','./poster.jpg','./head.ttf','./images/s-led.jpg','./images/s-it.jpg','./images/s-cabling.jpg','./images/s-software.jpg','./images/s-security.jpg','./images/s-automation.jpg','./images/s-power.jpg','./images/s-support.jpg','./images/girl-n.webp','./images/girl-clasp.webp','./images/girl-left.webp','./images/girl-right.webp','./images/girl-tumble.webp','./images/girl-back.webp','./images/girl-cheer.webp','./images/girl-look.webp','./images/girl-up2.webp','./images/girl-stand.webp','./images/girl-hi.webp','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png'];
+const VERSION='site-v20';
+const FILES=['./','./manifest.json','./gallery.json','./services.json','./site-content.json','./mascot.js','./bot-poses.js','./poster.jpg','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(VERSION);
   // a missing file must not stop installation; photos are cached when viewed
