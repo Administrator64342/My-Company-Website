@@ -5,7 +5,7 @@
   "whatsapp": "+971 52 581 1072",
   "instagramUrl": "https://www.instagram.com/shibily_dhanish_villan/",
   "wechatQrImage": "",
-  "email": "",
+  "email": "sdv64342@gmail.com",
   "wechatId": "",
   "web3formsKey": "",
   "logoText": "DJX",
@@ -18,13 +18,13 @@
   "heroTitle": "From the first cable to the last screen, one team builds it.",
   "heroSubtitle": "IT, multi-brand firewalls, structured cabling, security, LED displays, automation and power solutions.",
   "servicesTitle": "Our services",
-  "brandsTitle": "Technologies and brands we work with",
+  "brandsTitle": "Brands we supply & install",
   "whyTitle": "Why choose us",
   "areasTitle": "Service areas",
   "contactTitle": "Request a quote",
   "contactIntro": "Tell us what you need, or contact us directly.",
   "footerText": "Turnkey IT, security, LED, automation and power solutions in the UAE.",
-  "privacyText": "We use the details you send in the quote form only to reply to your enquiry. The form is delivered by Web3Forms. We do not sell your data. Your theme choice and a copy of this site are stored on your device. The page loads styling from the Tailwind CDN. Contact us to have your details deleted.",
+  "privacyText": "We use the details you send in the quote form only to reply to your enquiry. The form is delivered by Web3Forms. We do not sell your data. Your theme choice and a copy of this site are stored on your device. Contact us to have your details deleted.",
   "stats": [
     "5+ years experience",
     "End-to-end turnkey execution",
@@ -115,5 +115,189 @@
   "salesCardTitle": "Sales",
   "technicalCardTitle": "Technical Support",
   "salesBanner": "./images/salesBanner-1798284529477.jpeg",
-  "technicalBanner": "./images/technicalBanner-1798284544367.jpeg"
+  "technicalBanner": "./images/technicalBanner-1798284544367.jpeg",
+  "logoImage": "",
+  "pageTitle": "DJX Technologies | IT, Security, LED, Cabling & Automation in UAE",
+  "pageDescription": "Turnkey IT, firewall, structured cabling, CCTV, access control, LED display, software, automation and power solutions across the UAE.",
+  "linkedinUrl": "",
+  "facebookUrl": "",
+  "tiktokUrl": "",
+  "youtubeUrl": "",
+  "xUrl": "",
+  "telegramUrl": "",
+  "snapchatUrl": "",
+  "pinterestUrl": "",
+  "threadsUrl": "",
+  "mapUrl": "",
+  "colorMain": "#1677ff",
+  "colorAccent": "#ffb020",
+  "navServices": "Services",
+  "navHow": "How we work",
+  "navWhy": "Why us",
+  "navTeam": "Support",
+  "navContact": "Contact",
+  "heroQuote": "Get a quote",
+  "heroServices": "View services",
+  "showVideo": true,
+  "heroVideo": "./hero.mp4",
+  "heroPoster": "./poster.jpg",
+  "showStats": true,
+  "highlights": [
+    {
+      "value": "5+",
+      "label": "Years experience"
+    },
+    {
+      "value": "8",
+      "label": "Service categories"
+    },
+    {
+      "value": "4",
+      "label": "Emirates served"
+    },
+    {
+      "value": "24/7",
+      "label": "Technical support"
+    }
+  ],
+  "servicesKick": "What we do",
+  "detailsLabel": "Details →",
+  "showHow": true,
+  "howKick": "Simple process",
+  "howTitle": "How we work",
+  "steps": [
+    {
+      "title": "1. Site visit",
+      "text": "We see the location and understand what you need."
+    },
+    {
+      "title": "2. Design & quote",
+      "text": "A clear plan, the equipment list and the price."
+    },
+    {
+      "title": "3. Installation",
+      "text": "Planned fitting, testing, labeling and handover."
+    },
+    {
+      "title": "4. Support & AMC",
+      "text": "Maintenance and help after the job is done."
+    }
+  ],
+  "showWhy": true,
+  "whyKick": "Our strengths",
+  "showAreas": true,
+  "showBrands": true,
+  "brandsKick": "Our supply range",
+  "brandsIntro": "We source equipment from leading manufacturers and choose what suits your project and budget.",
+  "brandsNote": "Brand names are trademarks of their owners and are listed to show the products we work with. They do not indicate a client relationship, partnership or authorised dealership.",
+  "brandGroups": [
+    {
+      "name": "LED control & video processing",
+      "items": "NovaStar, Huidu, Colorlight, Kystar, Mooncell, Linsn, Magnimage, VDWall, Brompton"
+    },
+    {
+      "name": "LED screens & power supplies",
+      "items": "Absen, Unilumin, Leyard, Qiangli, Mean Well, G-Energy"
+    },
+    {
+      "name": "Firewalls",
+      "items": "Fortinet, Sophos, Palo Alto, Cisco, SonicWall, WatchGuard, Check Point, Juniper, MikroTik, Ubiquiti"
+    },
+    {
+      "name": "Servers, storage & software",
+      "items": "Dell, HPE, Lenovo, Synology, QNAP, Microsoft, SAP, Oracle, Odoo, Zoho"
+    },
+    {
+      "name": "Networking & Wi-Fi",
+      "items": "Cisco, HPE Aruba, Ubiquiti, MikroTik, Ruijie, TP-Link, D-Link, Netgear, Linksys"
+    },
+    {
+      "name": "Cabling, EPABX & PA",
+      "items": "CommScope, Panduit, Legrand, Schneider Electric, Belden, Siemon, Nexans, Grandstream, Yeastar, TOA"
+    },
+    {
+      "name": "CCTV",
+      "items": "Hikvision, Dahua, Uniview, Axis, Hanwha Vision, Bosch, CP Plus"
+    },
+    {
+      "name": "Access control & barriers",
+      "items": "ZKTeco, Suprema, HID, FAAC, CAME, BFT, Magnetic"
+    },
+    {
+      "name": "Fire, burglar alarm & door phone",
+      "items": "Honeywell, Bosch, Notifier, Siemens, Hochiki, Apollo, DSC, Paradox, Ajax, Commax, Aiphone, Akuvox, 2N"
+    },
+    {
+      "name": "Automation & BMS",
+      "items": "Schneider Electric, Siemens, Honeywell, Johnson Controls, ABB, Legrand, Nice, CAME"
+    },
+    {
+      "name": "Electrical, UPS & generators",
+      "items": "Schneider Electric, ABB, Legrand, APC, Eaton, Vertiv, Cummins, Perkins, Caterpillar"
+    },
+    {
+      "name": "Solar",
+      "items": "Jinko, LONGi, Trina, Huawei, Sungrow, SMA"
+    }
+  ],
+  "showProjects": true,
+  "navProjects": "Projects",
+  "projectsKick": "Our work",
+  "projectsTitle": "Our projects",
+  "projects": [],
+  "showClients": true,
+  "clientsKick": "Trusted by",
+  "clientsTitle": "Our clients",
+  "clients": [],
+  "showTeam": true,
+  "teamKick": "Talk to us",
+  "salesCardText": "Quotes and new projects",
+  "technicalCardText": "Faults, maintenance and AMC",
+  "showContact": true,
+  "contactKick": "Free enquiry",
+  "formName": "Name",
+  "formPhone": "Phone or WhatsApp",
+  "formEmail": "Email",
+  "formService": "Service needed",
+  "formMessage": "Message",
+  "sendLabel": "Send request",
+  "showAssistant": true,
+  "botName": "Ask DJX AI",
+  "botSub": "Your IT, Security & LED Assistant",
+  "botGreeting": "Hi! I am the DJX automated assistant. What do you need help with?",
+  "botFallback": "I can help with LED screens, CCTV and access control, or IT and networking. Pick a topic below, or message our team.",
+  "botHover": "Need help with LED, CCTV, or IT?",
+  "botTips": [
+    "Need help with LED or CCTV?",
+    "Drag me anywhere!",
+    "Tap to ask DJX AI",
+    "Double-tap me for a surprise!"
+  ],
+  "botTopics": [
+    {
+      "chip": "LED Screen Quote & Specs",
+      "keys": "led, screen, display, pixel, video wall",
+      "text": "We supply and install indoor and outdoor LED screens (P1.86, P2.5, P3.9, P5), with video processor setup, content management and maintenance. For a quote, send us the screen size, indoor or outdoor, and location.",
+      "service": "led"
+    },
+    {
+      "chip": "CCTV & Access Control Setup",
+      "keys": "cctv, camera, access, biometric, barrier, alarm, security, attendance",
+      "text": "We install IP and fiber CCTV with NVR and remote viewing, biometric access and attendance, boom and flap barriers, alarms and door phones.",
+      "service": "security"
+    },
+    {
+      "chip": "IT, Firewall & Networking",
+      "keys": "firewall, network, server, wifi, wi-fi, cabl, fiber, fibre, vpn, router",
+      "text": "We configure multi-brand firewalls and VPNs, servers, NAS and email, plus structured and fiber cabling, switches and Wi-Fi.",
+      "service": "it"
+    },
+    {
+      "chip": "Talk to Sales / Technical Team",
+      "keys": "sales, technical, support, team, contact, call, price, quote, human",
+      "text": "Choose the team you need, or message us on WhatsApp.",
+      "service": "team"
+    }
+  ],
+  "v": 2
 }
