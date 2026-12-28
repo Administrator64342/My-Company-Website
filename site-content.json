@@ -11,9 +11,12 @@
   "logoText": "DJX",
   "serviceAreas": [
     "Dubai",
-    "Umm Al Quwain",
+    "Abu Dhabi",
     "Sharjah",
-    "Abu Dhabi"
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
   ],
   "heroTitle": "From the first cable to the last screen, one team builds it.",
   "heroSubtitle": "IT, multi-brand firewalls, structured cabling, security, LED displays, automation and power solutions.",
@@ -70,46 +73,46 @@
   "teamTitle": "Get in touch",
   "salesTeam": [
     {
-      "name": "Alex (Sales Manager)",
-      "tel": "+971 50 000 0001",
+      "name": "ASKAR (Sales Manager)",
+      "tel": "+971 50 663 5144",
       "email": "sales1@djxtech.example",
-      "whatsapp": "+971 50 000 0001",
+      "whatsapp": "+971 50 663 5144",
       "wechat": "djx_sales1",
-      "photo": ""
+      "photo": "./images/pic-1798488953107.jpeg"
     },
     {
-      "name": "Sara (Sales Executive)",
-      "tel": "+971 50 000 0002",
+      "name": "SUDHEESH (Sales Executive)",
+      "tel": "+971 55 372 3715",
       "email": "sales2@djxtech.example",
       "whatsapp": "+971 50 000 0002",
       "wechat": "djx_sales2",
-      "photo": ""
+      "photo": "./images/pic-1798489161251.jpeg"
     }
   ],
   "technicalTeam": [
     {
-      "name": "David (LED & Display Support)",
+      "name": "VISHNU (LED & Display Support)",
       "tel": "+971 52 000 0001",
       "email": "tech1@djxtech.example",
       "whatsapp": "+971 52 000 0001",
       "wechat": "djx_tech1",
-      "photo": ""
+      "photo": "./images/pic-1798489277216.jpeg"
     },
     {
-      "name": "Ravi (IT, Firewall & Network)",
-      "tel": "+971 52 000 0002",
+      "name": "Danish (IT, Firewall & Network)",
+      "tel": "+971 52 5810072",
       "email": "tech2@djxtech.example",
-      "whatsapp": "+971 52 000 0002",
+      "whatsapp": "+971 52 5810072",
       "wechat": "djx_tech2",
-      "photo": ""
+      "photo": "./images/pic-1798489360693.jpeg"
     },
     {
-      "name": "Sam (CCTV & Access Control)",
-      "tel": "+971 52 000 0003",
+      "name": "RAHEES (CCTV & Access Control)",
+      "tel": "+91 755 895 4856",
       "email": "tech3@djxtech.example",
-      "whatsapp": "+971 52 000 0003",
+      "whatsapp": "+91 755 895 4856",
       "wechat": "djx_tech3",
-      "photo": ""
+      "photo": "./images/pic-1798489480912.jpeg"
     }
   ],
   "salesCardTitle": "Sales",
@@ -152,7 +155,7 @@
       "label": "Service categories"
     },
     {
-      "value": "4",
+      "value": "7",
       "label": "Emirates served"
     },
     {
@@ -299,5 +302,7 @@
       "service": "team"
     }
   ],
-  "v": 2
+  "v": 2,
+  "areasAll": true,
+  "texts": {}
 }
