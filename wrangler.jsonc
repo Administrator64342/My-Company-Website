@@ -1,0 +1,9 @@
+{
+  // DJX website: static files from this folder, plus the chat assistant at /api/chat
+  "name": "my-company-website",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/api/*", "/.git/*", "/.wrangler/*", "/worker.js", "/wrangler.jsonc"] },
+  "ai": { "binding": "AI" },
+  "observability": { "enabled": true }
+}

@@ -1,6 +1,6 @@
 // Change VERSION whenever you want old caches cleared
-const VERSION='site-v24';
-const FILES=['./','./manifest.json','./gallery.json','./services.json','./site-content.json','./mascot.js','./bot-poses.js','./poster.jpg','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png'];
+const VERSION='site-v25';
+const FILES=['./','./manifest.json','./gallery.json','./services.json','./site-content.json','./mascot.js','./brain.js','./bot-poses.js','./poster.jpg','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(VERSION);
   // a missing file must not stop installation; photos are cached when viewed
@@ -15,7 +15,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
 self.addEventListener('fetch',e=>{
   const r=e.request;
   // the video streams in parts, so leave it to the browser
-  if(r.method!=='GET' || r.url.endsWith('.mp4')) return;
+  if(r.url.includes('/api/') || r.method!=='GET' || r.url.endsWith('.mp4')) return;
   if(!r.url.startsWith(self.location.origin)) return;
   e.respondWith((async()=>{
     const c=await caches.open(VERSION);
