@@ -98,6 +98,7 @@ const SECTIONS=[
 ['Menu, colours, footer & Google',[['navServices','Menu: services'],['navProjects','Menu: projects'],['navHow','Menu: how we work'],['navWhy','Menu: why us'],['navTeam','Menu: support'],['navContact','Menu: contact'],['colorMain','Main colour','color'],['colorAccent','Second colour','color'],['footerText','Footer text','area'],['privacyText','Privacy policy','area'],['pageTitle','Browser tab title'],['pageDescription','Short description','area']]]];
 
 const $=id=>document.getElementById(id);
+const ANIM=['led','it','cabling','software','security','automation','power','support'];
 const EMIRATES=['Dubai','Abu Dhabi','Sharjah','Ajman','Umm Al Quwain','Ras Al Khaimah','Fujairah'];
 let token='',site={},services=[],gallery={},shas={},files={},local={},openSet=new Set(),dirtySite=false,dirtyServices=false,busy=false;
 try{token=localStorage.getItem('ghToken')||''}catch(e){}
@@ -240,17 +241,26 @@ function servicesEditor(box,only){
   const add=make('label',{className:'add',textContent:'Upload tile picture'},d);
   make('input',{type:'file',accept:'image/*',hidden:true,onchange:e=>{const f=e.target.files[0];if(f)upload(f,'image',s,'image','services',redraw)}},add);
   if(s.image){const t=make('div',{className:'tools'},d);make('button',{type:'button',textContent:ART[s.id]?'Use the original drawing':'Remove picture',onclick:()=>{delete s.image;touch('services');redraw()}},t)}
+  {make('label',{className:'f',textContent:'Animation video (plays on the tile and when it is tapped)'},d);
+   const std=ANIM.includes(s.id)?'./anim-'+s.id+'.mp4':'',now=s.video===undefined?(s.image?'':std):s.video;
+   if(now)make('video',{className:'prev',src:preview(now),muted:true,loop:true,autoplay:true,playsInline:true,controls:true},d);else make('small',{textContent:'No video: the tile picture is shown.'},d);
+   const up=make('label',{className:'add',textContent:'Upload video'},d);
+   make('input',{type:'file',accept:'video/mp4',hidden:true,onchange:e=>{const f=e.target.files[0];if(f)upload(f,'video',s,'video','services',redraw)}},up);
+   const t=make('div',{className:'tools'},d);
+   if(std&&now!==std)make('button',{type:'button',textContent:'Use the standard animation',onclick:()=>{s.video=std;touch('services');redraw()}},t);
+   if(now)make('button',{type:'button',className:'del',textContent:'Remove video',onclick:()=>{s.video='';touch('services');redraw()}},t);
+   make('small',{textContent:'MP4, up to 15 MB. A short silent loop works best.'},d)}
   make('label',{className:'f',textContent:'Icon'},d);
   const sel=make('select',{ariaLabel:'Icon',onchange:e=>{s.iconId=e.target.value;touch('services')}},d);
   ICONS.forEach(v=>make('option',{value:v,textContent:v},sel));sel.value=s.iconId||(ICONS.includes(s.id)?s.id:'box3');
   make('label',{className:'f',textContent:'Bullet points'},d);
   listEditor(make('div',{},d),s,'bullets','Bullet point',null,'services');
-  make('label',{className:'f',textContent:'Photos shown when the tile is tapped ('+names.length+')'},d);
+  make('label',{className:'f',textContent:'Photos and videos shown when the tile is tapped ('+names.length+')'},d);
   const grid=make('div',{className:'grid'},d);
-  names.forEach(n=>{const fig=make('figure',{},grid);make('img',{alt:n,loading:'lazy',src:local['./images/'+n]||files[n]?.download_url||''},fig);make('button',{type:'button',className:'del',textContent:'Delete photo',onclick:()=>removePhoto(s.id,n)},fig)});
-  const more=make('label',{className:'add',textContent:'Add photos'},d);
-  make('input',{type:'file',accept:'image/*',multiple:true,hidden:true,onchange:e=>addPhotos(s.id,[...e.target.files])},more);
-  make('small',{textContent:'Photos are saved at once.'},d);
+  names.forEach(n=>{const fig=make('figure',{},grid);const src=local['./images/'+n]||files[n]?.download_url||'';if(/\.mp4$/i.test(n))make('video',{src,controls:true,muted:true,preload:'metadata'},fig);else make('img',{alt:n,loading:'lazy',src},fig);make('button',{type:'button',className:'del',textContent:'Delete',onclick:()=>removePhoto(s.id,n)},fig)});
+  const more=make('label',{className:'add',textContent:'Add photos or videos'},d);
+  make('input',{type:'file',accept:'image/*,video/mp4',multiple:true,hidden:true,onchange:e=>addPhotos(s.id,[...e.target.files])},more);
+  make('small',{textContent:'These are saved at once. Videos: MP4, up to 15 MB.'},d);
   moveTools(d,services,i,redraw,'services','service');
  });
  if(!only)make('button',{type:'button',textContent:'+ Add a new service',onclick:()=>{const id='s'+Date.now();services.push({id,title:'New service',iconId:'box3',bullets:['']});openSet.add('sv'+id);touch('services');redraw()}},box);
@@ -296,13 +306,15 @@ function firstFrame(src){return new Promise((ok,no)=>{const v=document.createEle
 // photos are stored in gallery.json right away
 async function changeGallery(change){const g=await readJSON('gallery.json');change(g.data);shas['gallery.json']=g.sha;await writeJSON('gallery.json',g.data);gallery=g.data}
 function addPhotos(id,list){run(async()=>{
- const added=[];
+ const added=[],skipped=[];
  for(const [i,f] of list.entries()){say('Uploading '+(i+1)+' of '+list.length+'... keep this page open');
-  const name=id+'-'+Date.now()+'-'+i+'.jpeg',content=await compress(f);
-  await api('images/'+name,'PUT',{message:'Add photo '+name,content});local['./images/'+name]='data:image/jpeg;base64,'+content;added.push(name)}
- if(!added.length)return;
+  const video=f.type==='video/mp4';
+  if(video&&f.size>15*1024*1024){skipped.push(f.name);continue}
+  const name=id+'-'+Date.now()+'-'+i+(video?'.mp4':'.jpeg'),content=video?b64(new Uint8Array(await f.arrayBuffer())):await compress(f);
+  await api('images/'+name,'PUT',{message:'Add '+name,content});local['./images/'+name]=video?URL.createObjectURL(f):'data:image/jpeg;base64,'+content;added.push(name)}
+ if(!added.length){if(skipped.length)say('Too large (over 15 MB): '+skipped.join(', '),true);return}
  await changeGallery(g=>g[id]=[...(g[id]||[]),...added]);
- render();say('Photos saved. The site updates in 1-2 minutes.');
+ render();say(skipped.length?'Saved, but too large (over 15 MB): '+skipped.join(', '):'Saved. The site updates in 1-2 minutes.',skipped.length>0);
 })}
 function removePhoto(id,name){
  if(!confirm('Delete this photo from the website?'))return;
