@@ -355,6 +355,20 @@ if(X.v!==2){
 if(!X.areasAll&&[...C.serviceAreas].sort().join('|')==='Abu Dhabi|Dubai|Sharjah|Umm Al Quwain'){
  C.serviceAreas=['Dubai','Abu Dhabi','Sharjah','Ajman','Umm Al Quwain','Ras Al Khaimah','Fujairah'];
  C.highlights=C.highlights.map(h=>h.value==='4'&&/emirates/i.test(h.label)?{...h,value:'7'}:h)}
+// services added after the first version; merged once into older services.json files, keeping the owner's edits
+const upgradeServices=d=>{const list=structuredClone(Array.isArray(d.services)?d.services:[]);if(d.set>=2||!list.length)return list;
+ const add=(id,...items)=>{const s=list.find(x=>x.id===id);if(s)s.bullets=[...(s.bullets||[]),...items.filter(t=>!(s.bullets||[]).includes(t))]};
+ add('it','IP PBX telephone systems (extensions, IVR, call recording & SIP trunks)');
+ add('software','Website design & development (company websites, online stores & hosting)','Project tracking system (project tracker with tasks, stages & reports)');
+ const fresh=[{id:'carpentry',title:'Carpentry & CNC',iconId:'saw',bullets:['Custom carpentry & joinery works','CNC router cutting & engraving (wood, MDF, acrylic & ACP)','Laser cutting & engraving','Kitchen cabinets, wardrobes & storage units','Reception counters, office furniture & workstations','Shop & retail fit-out: display units, racks & counters','Wooden partitions, wall panelling & cladding','Doors, frames & wooden flooring','Veneer, laminate & edge banding finishes','Painting, polishing & repair works']},
+  {id:'ceiling',title:'Stretch ceiling & light box',iconId:'lamp',bullets:['Stretch ceiling supply & installation (matte, gloss, translucent & printed)','Backlit stretch ceilings with LED lighting','Fabric, acrylic & slim LED light boxes','Indoor & outdoor, single & double-sided light boxes','LED lighting replacement & maintenance']}].filter(f=>!list.some(x=>x.id===f.id));
+ const i=list.findIndex(x=>x.id==='support');list.splice(i<0?list.length:i,0,...fresh);return list};
+
+// wording saved before the new services were added follows them; anything the owner reworded is left alone
+{const n=upgradeServices(data.services?.length?data:{services:FALLBACK.services}).length;
+ C.highlights=C.highlights.map(h=>h.value==='8'&&/service/i.test(h.label)?{...h,value:String(n)}:h);
+ if(C.heroSubtitle==='IT, multi-brand firewalls, structured cabling, security, LED displays, automation and power solutions.')C.heroSubtitle='IT, firewalls, cabling, security, LED displays, software and websites, automation, power, carpentry and CNC, stretch ceilings and light boxes.';
+ if(C.footerText==='Turnkey IT, security, LED, automation and power solutions in the UAE.')C.footerText='Turnkey IT, security, LED, software, automation, power, carpentry and ceiling solutions in the UAE.'}
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls,parent)=>{const e=document.createElement(tag);e.textContent=text;e.className=cls||'';if(parent)parent.append(e);return e};
 const icon=id=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','i');s.setAttribute('aria-hidden','true');s.innerHTML='<use href="#'+id+'"/>';return s};
@@ -453,15 +467,6 @@ $('box').ontouchstart=e=>startX=e.touches[0].clientX;
 $('box').ontouchend=e=>{const d=e.changedTouches[0].clientX-startX;if(Math.abs(d)>60&&set.length>1&&!$('big').classList.contains('zoom'))show(pos+(d<0?1:-1))};
 
 // services (services.json) and their photos (gallery.json)
-// services added after the first version; merged once into older services.json files, keeping the owner's edits
-const upgradeServices=d=>{const list=structuredClone(Array.isArray(d.services)?d.services:[]);if(d.set>=2||!list.length)return list;
- const add=(id,...items)=>{const s=list.find(x=>x.id===id);if(s)s.bullets=[...(s.bullets||[]),...items.filter(t=>!(s.bullets||[]).includes(t))]};
- add('it','IP PBX telephone systems (extensions, IVR, call recording & SIP trunks)');
- add('software','Website design & development (company websites, online stores & hosting)','Project tracking system (project tracker with tasks, stages & reports)');
- const fresh=[{id:'carpentry',title:'Carpentry & CNC',iconId:'saw',bullets:['Custom carpentry & joinery works','CNC router cutting & engraving (wood, MDF, acrylic & ACP)','Laser cutting & engraving','Kitchen cabinets, wardrobes & storage units','Reception counters, office furniture & workstations','Shop & retail fit-out: display units, racks & counters','Wooden partitions, wall panelling & cladding','Doors, frames & wooden flooring','Veneer, laminate & edge banding finishes','Painting, polishing & repair works']},
-  {id:'ceiling',title:'Stretch ceiling & light box',iconId:'lamp',bullets:['Stretch ceiling supply & installation (matte, gloss, translucent & printed)','Backlit stretch ceilings with LED lighting','Fabric, acrylic & slim LED light boxes','Indoor & outdoor, single & double-sided light boxes','LED lighting replacement & maintenance']}].filter(f=>!list.some(x=>x.id===f.id));
- const i=list.findIndex(x=>x.id==='support');list.splice(i<0?list.length:i,0,...fresh);return list};
-
 const services=upgradeServices(Array.isArray(data.services)&&data.services.length?data:{services:FALLBACK.services});
 const hasIcon=id=>!!(id&&document.getElementById(id));
 const iconOf=s=>hasIcon(s.iconId)?s.iconId:hasIcon(s.id)?s.id:'box3';

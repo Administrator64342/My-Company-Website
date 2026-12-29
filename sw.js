@@ -1,5 +1,5 @@
 // Change VERSION whenever you want old caches cleared
-const VERSION='site-v30';
+const VERSION='site-v31';
 const FILES=['./','./manifest.json','./gallery.json','./services.json','./site-content.json','./mascot.js','./brain.js','./bot-poses.js','./poster.jpg','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(VERSION);
