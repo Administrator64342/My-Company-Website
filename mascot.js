@@ -142,7 +142,8 @@ window.DJXGirl=(host,onFail)=>{
     const dx=s[0]<L?L-s[0]:s[1]>R?R-s[1]:0,dy=s[2]<U?U-s[2]:s[3]>D?D-s[3]:0;
     return[a[0]+dx,a[1]+dy,a[2],a[3]*f,a[4]*f]};
   let shown='t0',popAt=-1e9,lastMode='',lastStep=null;
-  const frame=ms=>{requestAnimationFrame(frame);if(!box.offsetWidth)return;const t=calm.matches?0:ms/1000,m=mode,sin=Math.sin;
+  let drawn=0;
+  const frame=ms=>{requestAnimationFrame(frame);if(!box.offsetWidth||ms-drawn<31)return;drawn=ms;const t=calm.matches?0:ms/1000,m=mode,sin=Math.sin;
    let pose=REST[m]||'t0',a=[0,0,0,1,1];
    if(m==='talk')pose=t%2.6<1.5?'explain':'listen';
    const q=seq;if(q){if(q.t0==null)q.t0=ms;let left=ms-q.t0,st=null;for(const x of q.steps){if(left<x[1]){st=x;break;}left-=x[1];}

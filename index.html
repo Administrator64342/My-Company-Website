@@ -204,6 +204,7 @@ footer .socials a.so,footer .socials button.so{display:inline-grid;margin:0;padd
 #slPrev{left:10px}#slNext{right:10px}
 #contactSocial{display:none!important}
 @media(min-width:1000px){.tiles{grid-template-columns:repeat(5,1fr)}}
+header.solid{background:#06142afa;backdrop-filter:none;-webkit-backdrop-filter:none}#chat{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fffffff7}.dark #chat{background:#0b1f33f7}
 </style>
 </head>
 <body>
@@ -442,7 +443,7 @@ $('wcCopy').onclick=async()=>{try{await navigator.clipboard.writeText(wcCurrent)
 // video
 const vid=$('vid'),vb=$('vbtn');
 const vicon=()=>{vb.textContent=vid.paused?'▶':'❚❚';vb.setAttribute('aria-label',vid.paused?'Play video':'Pause video')};
-vid.onplay=vid.onpause=vicon;vb.onclick=()=>vid.paused?vid.play():vid.pause();
+vid.onplay=vid.onpause=vicon;{let rest=false;new IntersectionObserver(e=>{if(!e[0].isIntersecting){if(!vid.paused){rest=true;vid.pause()}}else if(rest){rest=false;vid.play().catch(()=>{})}}).observe(vid)}vb.onclick=()=>vid.paused?vid.play():vid.pause();
 if(C.showVideo&&C.heroVideo){vid.poster=C.heroPoster;vid.src=C.heroVideo;if(calmQ.matches)vid.autoplay=false;else vid.play().catch(()=>{});vicon()}else $('screen').hidden=true;
 // LED pixel wave behind the headline
 (()=>{const c=$('pix'),g=c.getContext('2d');let cols,rows,seen=true,last=0;
@@ -477,7 +478,12 @@ const ANIM=['led','it','cabling','software','security','automation','power','sup
 const videoOf=s=>{const v=s.video===undefined?(!s.image&&ANIM.includes(s.id)?'./anim-'+s.id+'.mp4':''):s.video;return /^(\.\/|https:\/\/|blob:|data:video\/)/.test(v)?v:''};
 const loop=(src,poster)=>{const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='none';if(poster)v.poster=poster;v.src=src;return v};
 // videos play only while they are on screen, and stay still if the visitor asked for less motion
-const seeing=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!calmQ.matches)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.25});
+const onScreen=new Set(),run=v=>{if(!calmQ.matches)v.play().catch(()=>{})};let scrolling=0;
+const seeing=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){onScreen.add(e.target);if(!scrolling)run(e.target)}else{onScreen.delete(e.target);e.target.pause()}}),{threshold:.25});
+// videos rest while the page is moving, so scrolling stays smooth
+addEventListener('scroll',()=>{if(!scrolling)onScreen.forEach(v=>v.pause());clearTimeout(scrolling);scrolling=setTimeout(()=>{scrolling=0;onScreen.forEach(v=>{if(v.isConnected)run(v);else onScreen.delete(v)})},220)},{passive:true});
+// tiles are small, so they use a light copy of each standard animation
+const small=src=>src.replace(/^(\.\/anim-[a-z]+)\.mp4$/,'$1-s.mp4');
 const openService=n=>{const s=services[n];cur=n;$('sheetT').textContent=s.title;
  const files=Array.isArray(gallery[s.id])?gallery[s.id]:FALLBACK.gallery[s.id]||[],track=$('track'),art=tileSrc(s);
  const photos=files.map((f,k)=>({src:'./images/'+encodeURIComponent(f),alt:s.title+' photo '+(k+1)}));
@@ -506,7 +512,7 @@ $('sheetQ').hidden=!C.showContact;
 services.forEach((s,n)=>{const t=el('button','','tile',$('tiles'));t.type='button';
  const art=()=>{const a=el('span','','noart');a.append(icon(iconOf(s)));return a};
  const still=()=>{if(!tileSrc(s))return art();const im=el('img','');im.alt='';im.onerror=()=>im.replaceWith(art());im.src=tileSrc(s);return im};
- if(videoOf(s)){const v=loop(videoOf(s),tileSrc(s));v.className='tvid';v.setAttribute('aria-hidden','true');v.onerror=()=>v.replaceWith(still());t.append(v);seeing.observe(v)}else t.append(still());
+ if(videoOf(s)){const full=videoOf(s),v=loop(small(full),tileSrc(s));v.className='tvid';v.setAttribute('aria-hidden','true');v.onerror=()=>{if(v.getAttribute('src')!==full)v.src=full;else v.replaceWith(still())};t.append(v);seeing.observe(v)}else t.append(still());
  const d=el('div','','',t);d.append(icon(iconOf(s)));el('h3',s.title,'',d);el('small',C.detailsLabel,'',d);t.onclick=()=>openService(n);
  el('option',s.title,'',$('service'));const li=el('li','','',$('foot'));const b=el('button',s.title,'',li);b.type='button';b.onclick=()=>openService(n)});
 
