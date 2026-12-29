@@ -196,6 +196,12 @@ footer .socials a.so,footer .socials button.so{display:inline-grid;margin:0;padd
 #chatHead p{font-size:11.5px;line-height:1.35;margin:2px 0 0;opacity:.85}
 #chat .chip{min-height:36px;padding:4px 12px;font-size:12.5px}
 @media(max-height:560px){#chatFace{width:66px;height:88px}}
+#sheetX{z-index:5}
+#slider{position:relative}
+.sarrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid #ffffff55;background:#04101fa6;color:#fff;font-size:17px;line-height:1;display:grid;place-items:center;padding:0;cursor:pointer;z-index:2;transition:background .2s}
+.sarrow:hover{background:#0a66d6}
+.sarrow[hidden]{display:none}
+#slPrev{left:10px}#slNext{right:10px}
 </style>
 </head>
 <body>
@@ -279,7 +285,7 @@ footer .socials a.so,footer .socials button.so{display:inline-grid;margin:0;padd
  <p>© <span id="year"></span> <span data-c="company"></span></p>
 </div></footer>
 
-<dialog id="sheet" aria-labelledby="sheetT"><button id="sheetX" aria-label="Close">×</button><div id="track"></div><span id="count" hidden></span><div class="in"><h2 id="sheetT" style="font-size:22px"></h2><ul id="sheetL"></ul><div class="btns" style="margin:0"><button class="btn p" id="sheetQ">Get a quote</button><a class="btn" style="background:#168a47;color:#fff" id="sheetW" target="_blank" rel="noopener">WhatsApp</a></div></div></dialog>
+<dialog id="sheet" aria-labelledby="sheetT"><button id="sheetX" aria-label="Close">×</button><div id="slider"><div id="track"></div><button type="button" class="sarrow" id="slPrev" aria-label="Previous photo" hidden>&#10094;</button><button type="button" class="sarrow" id="slNext" aria-label="Next photo" hidden>&#10095;</button></div><span id="count" hidden></span><div class="in"><h2 id="sheetT" style="font-size:22px"></h2><ul id="sheetL"></ul><div class="btns" style="margin:0"><button class="btn p" id="sheetQ">Get a quote</button><a class="btn" style="background:#168a47;color:#fff" id="sheetW" target="_blank" rel="noopener">WhatsApp</a></div></div></dialog>
 <dialog id="box" aria-label="Photo viewer">
  <img id="big" alt="">
  <button class="ctl" id="shut" aria-label="Close">×</button>
@@ -469,10 +475,15 @@ const openService=n=>{const s=services[n];cur=n;$('sheetT').textContent=s.title;
   const img=el('img','','',b);img.alt=p.alt;img.loading=k?'lazy':'eager';
   img.onerror=()=>{b.remove();photos.splice(photos.indexOf(p),1);if(!track.children.length)cover();else label()};
   img.src=p.src;b.onclick=()=>openBox(photos,photos.indexOf(p))});
- const label=()=>{const n=track.children.length;count.hidden=n<2;count.textContent='Swipe · '+(Math.round(track.scrollLeft/(track.clientWidth||1))+1)+' / '+n};
+ const label=()=>{const n=track.children.length;count.hidden=n<2;count.textContent=(Math.round(track.scrollLeft/(track.clientWidth||1))+1)+' / '+n};
  track.onscroll=label;label();if(!track.children.length)cover();
  $('sheetL').replaceChildren(...(s.bullets||[]).map(b=>el('li',b)));$('sheetW').href=wa+'?text='+encodeURIComponent('Hello, I need help with '+s.title);$('sheet').showModal();$('sheet').scrollTop=0};
 $('sheet').addEventListener('close',()=>$('track').querySelectorAll('video').forEach(v=>v.pause()));
+{const tr=$('track'),arrows=[$('slPrev'),$('slNext')];
+ const step=d=>{const n=tr.children.length,w=tr.clientWidth;if(n<2||!w)return;const i=(Math.round(tr.scrollLeft/w)+d+n)%n;tr.scrollTo({left:i*w,behavior:calmQ.matches?'auto':'smooth'})};
+ arrows.forEach((a,k)=>a.onclick=()=>step(k?1:-1));
+ new MutationObserver(()=>arrows.forEach(a=>a.hidden=tr.children.length<2)).observe(tr,{childList:true});
+ $('sheet').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}})}
 $('sheetX').onclick=()=>$('sheet').close();$('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').close()};
 $('sheetQ').onclick=()=>{$('sheet').close();$('service').value=services[cur]?.title||'';$('contact').scrollIntoView()};
 $('sheetQ').hidden=!C.showContact;
@@ -500,7 +511,7 @@ if(groups.length)showBrands(0);else $('brandsSec').hidden=true;
 let projects=C.showProjects?C.projects.filter(p=>p.title||p.photos?.length):[];
 if(!projects.length&&new URLSearchParams(location.search).has('demo')){projects=Array.from({length:4},(_,i)=>({title:'Sample project '+(i+1),client:'Client or location',description:'Preview only. Add your real projects in the admin page.',photos:[]}));$('projectNote').hidden=false}
 const openProject=p=>{const track=$('track'),photos=(p.photos||[]).filter(safeImg).map((src,k)=>({src,alt:(p.title||'Project')+' photo '+(k+1)}));
- const count=$('count'),label=()=>{count.hidden=photos.length<2;count.textContent='Swipe · '+(Math.round(track.scrollLeft/(track.clientWidth||1))+1)+' / '+photos.length};
+ const count=$('count'),label=()=>{count.hidden=photos.length<2;count.textContent=(Math.round(track.scrollLeft/(track.clientWidth||1))+1)+' / '+photos.length};
  track.replaceChildren();track.hidden=!photos.length;track.scrollLeft=0;
  photos.forEach((ph,k)=>{const b=el('button','','slide',track);b.type='button';b.setAttribute('aria-label','Enlarge '+ph.alt);const img=el('img','','',b);img.alt=ph.alt;img.src=ph.src;b.onclick=()=>openBox(photos,k)});
  track.onscroll=label;label();
