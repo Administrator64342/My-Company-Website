@@ -8,6 +8,13 @@ const upgradeServices=d=>{const list=structuredClone(Array.isArray(d.services)?d
  const fresh=[{id:'carpentry',title:'Carpentry & CNC',iconId:'saw',bullets:['Custom carpentry & joinery works','CNC router cutting & engraving (wood, MDF, acrylic & ACP)','Laser cutting & engraving','Kitchen cabinets, wardrobes & storage units','Reception counters, office furniture & workstations','Shop & retail fit-out: display units, racks & counters','Wooden partitions, wall panelling & cladding','Doors, frames & wooden flooring','Veneer, laminate & edge banding finishes','Painting, polishing & repair works']},
   {id:'ceiling',title:'Stretch ceiling & light box',iconId:'lamp',bullets:['Stretch ceiling supply & installation (matte, gloss, translucent & printed)','Backlit stretch ceilings with LED lighting','Fabric, acrylic & slim LED light boxes','Indoor & outdoor, single & double-sided light boxes','LED lighting replacement & maintenance']}].filter(f=>!list.some(x=>x.id===f.id));
  const i=list.findIndex(x=>x.id==='support');list.splice(i<0?list.length:i,0,...fresh);return list};
+// brand categories for the new services, added once; names already there are left as the owner has them
+const upgradeBrands=(groups,set)=>{if(set>=2||!Array.isArray(groups)||!groups.length)return groups;
+ const fresh=[['IP PBX & telephony','Yeastar, Grandstream, 3CX, Yealink, Fanvil, Avaya, Cisco, Panasonic'],
+  ['Software, ERP & websites','SAP, Odoo, Zoho, Tally, Microsoft Dynamics, WordPress, WooCommerce, Shopify'],
+  ['Carpentry boards, laminates & hardware','Egger, Formica, Greenlam, Merino, Blum, Hettich, Häfele'],
+  ['Stretch ceiling & light box','Barrisol, Clipso, Newmat, Samsung LED, Osram, Philips, 3M, Avery Dennison']];
+ return [...groups,...fresh.filter(([n])=>!groups.some(g=>g.name===n)).map(([name,items])=>({name,items}))]};
 
 // tried in order; the next one answers if a model is busy or has been retired
 const MODELS=[['@cf/google/gemma-4-26b-a4b-it',{chat_template_kwargs:{enable_thinking:false}}],['@cf/meta/llama-3.3-70b-instruct-fp8-fast',{}]];
@@ -22,6 +29,7 @@ async function knowledge(env,url){
  const [X,S,G]=await Promise.all([read('site-content.json'),read('services.json'),read('gallery.json')]);
  const C={...DEF.site};for(const k in C){const v=X[k];if(v!==undefined&&typeof v===typeof C[k]&&Array.isArray(v)===Array.isArray(C[k])&&(X.v===2||(v!==''&&!(Array.isArray(v)&&!v.length))))C[k]=v}
  if(!X.areasAll&&[...C.serviceAreas].sort().join('|')==='Abu Dhabi|Dubai|Sharjah|Umm Al Quwain')C.serviceAreas=['Dubai','Abu Dhabi','Sharjah','Ajman','Umm Al Quwain','Ras Al Khaimah','Fujairah'];
+ C.brandGroups=upgradeBrands(C.brandGroups,X.brandSet);
  const services=upgradeServices(S.services?.length?S:{services:DEF.services});
  const people=[...(C.salesTeam||[]),...(C.technicalTeam||[])].filter(m=>real(m.tel)||real(m.whatsapp)||real(m.email)).map(m=>`${m.name}: ${[m.tel,m.whatsapp,m.email].filter(real).join(', ')}`);
  return [

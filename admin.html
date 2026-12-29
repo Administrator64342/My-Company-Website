@@ -108,6 +108,13 @@ const upgradeServices=d=>{const list=structuredClone(Array.isArray(d.services)?d
  const fresh=[{id:'carpentry',title:'Carpentry & CNC',iconId:'saw',bullets:['Custom carpentry & joinery works','CNC router cutting & engraving (wood, MDF, acrylic & ACP)','Laser cutting & engraving','Kitchen cabinets, wardrobes & storage units','Reception counters, office furniture & workstations','Shop & retail fit-out: display units, racks & counters','Wooden partitions, wall panelling & cladding','Doors, frames & wooden flooring','Veneer, laminate & edge banding finishes','Painting, polishing & repair works']},
   {id:'ceiling',title:'Stretch ceiling & light box',iconId:'lamp',bullets:['Stretch ceiling supply & installation (matte, gloss, translucent & printed)','Backlit stretch ceilings with LED lighting','Fabric, acrylic & slim LED light boxes','Indoor & outdoor, single & double-sided light boxes','LED lighting replacement & maintenance']}].filter(f=>!list.some(x=>x.id===f.id));
  const i=list.findIndex(x=>x.id==='support');list.splice(i<0?list.length:i,0,...fresh);return list};
+// brand categories for the new services, added once; names already there are left as the owner has them
+const upgradeBrands=(groups,set)=>{if(set>=2||!Array.isArray(groups)||!groups.length)return groups;
+ const fresh=[['IP PBX & telephony','Yeastar, Grandstream, 3CX, Yealink, Fanvil, Avaya, Cisco, Panasonic'],
+  ['Software, ERP & websites','SAP, Odoo, Zoho, Tally, Microsoft Dynamics, WordPress, WooCommerce, Shopify'],
+  ['Carpentry boards, laminates & hardware','Egger, Formica, Greenlam, Merino, Blum, Hettich, Häfele'],
+  ['Stretch ceiling & light box','Barrisol, Clipso, Newmat, Samsung LED, Osram, Philips, 3M, Avery Dennison']];
+ return [...groups,...fresh.filter(([n])=>!groups.some(g=>g.name===n)).map(([name,items])=>({name,items}))]};
 
 let token='',site={},services=[],gallery={},shas={},files={},local={},openSet=new Set(),dirtySite=false,dirtyServices=false,busy=false;
 try{token=localStorage.getItem('ghToken')||''}catch(e){}
@@ -150,6 +157,7 @@ async function load(){
    if(Array.isArray(X.stats)&&X.stats.join('|')!==old.join('|'))site.highlights=X.stats.map(t=>{const m=t.match(/^(\d\S*)\s+(.+)$/);return m?{value:m[1],label:m[2]}:{value:'',label:t}});
    if(!X.brandGroups&&Array.isArray(X.brands)){const known=site.brandGroups.flatMap(g=>g.items.toLowerCase().split(', ')),extra=X.brands.filter(b=>!known.includes(b.toLowerCase()));if(extra.length)site.brandGroups.push({name:'More brands',items:extra.join(', ')})}
   }
+  site.brandGroups=upgradeBrands(site.brandGroups,X.brandSet);
  }
  if(!dirtyServices)services=upgradeServices(v.data?.services?.length?v.data:{services:FALLBACK.services});
  files={};(await api('images')).forEach(f=>files[f.name]=f);
@@ -336,7 +344,7 @@ function removePhoto(id,name){
 const trim=v=>typeof v==='string'?v.trim():Array.isArray(v)?v.map(trim).filter(x=>x!==''&&!(x&&typeof x==='object'&&Object.values(x).every(y=>y===''))):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,trim(x)])):v;
 $('save').onclick=()=>run(async()=>{
  if(dirtySite){
-  const clean=trim(site);clean.v=2;clean.areasAll=true;
+  const clean=trim(site);clean.v=2;clean.areasAll=true;clean.brandSet=2;
   if(!clean.company)throw new Error('Company name cannot be empty.');
   for(const k of ['instagramUrl','linkedinUrl','facebookUrl','tiktokUrl','youtubeUrl','xUrl','telegramUrl','snapchatUrl','pinterestUrl','threadsUrl','mapUrl'])if(clean[k]&&!clean[k].startsWith('https://'))throw new Error('Links must start with https://');
   for(const k of ['phone','whatsapp'])if(clean[k]&&clean[k].replace(/\D/g,'').length<8)throw new Error('Check the '+k+' number.');
@@ -362,7 +370,7 @@ onbeforeunload=e=>{if(busy||dirty())e.preventDefault()};
 const frame=$('frame');
 let editing=true,timer=0,scrollKeep=0;
 const deep=v=>typeof v==='string'?(local[v]||v):Array.isArray(v)?v.map(deep):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,deep(x)])):v;
-window.DJXDraft=file=>JSON.stringify(file==='site-content.json'?{...deep(site),v:2,areasAll:true}:file==='services.json'?{services:deep(services),set:2}:gallery);
+window.DJXDraft=file=>JSON.stringify(file==='site-content.json'?{...deep(site),v:2,areasAll:true,brandSet:2}:file==='services.json'?{services:deep(services),set:2}:gallery);
 function later(ms=900){clearTimeout(timer);timer=setTimeout(()=>{
  if(!frame.src){frame.src='./?edit';return}
  try{scrollKeep=frame.contentWindow.scrollY}catch(e){}frame.contentWindow.location.reload()},ms)}

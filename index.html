@@ -364,8 +364,16 @@ const upgradeServices=d=>{const list=structuredClone(Array.isArray(d.services)?d
  const fresh=[{id:'carpentry',title:'Carpentry & CNC',iconId:'saw',bullets:['Custom carpentry & joinery works','CNC router cutting & engraving (wood, MDF, acrylic & ACP)','Laser cutting & engraving','Kitchen cabinets, wardrobes & storage units','Reception counters, office furniture & workstations','Shop & retail fit-out: display units, racks & counters','Wooden partitions, wall panelling & cladding','Doors, frames & wooden flooring','Veneer, laminate & edge banding finishes','Painting, polishing & repair works']},
   {id:'ceiling',title:'Stretch ceiling & light box',iconId:'lamp',bullets:['Stretch ceiling supply & installation (matte, gloss, translucent & printed)','Backlit stretch ceilings with LED lighting','Fabric, acrylic & slim LED light boxes','Indoor & outdoor, single & double-sided light boxes','LED lighting replacement & maintenance']}].filter(f=>!list.some(x=>x.id===f.id));
  const i=list.findIndex(x=>x.id==='support');list.splice(i<0?list.length:i,0,...fresh);return list};
+// brand categories for the new services, added once; names already there are left as the owner has them
+const upgradeBrands=(groups,set)=>{if(set>=2||!Array.isArray(groups)||!groups.length)return groups;
+ const fresh=[['IP PBX & telephony','Yeastar, Grandstream, 3CX, Yealink, Fanvil, Avaya, Cisco, Panasonic'],
+  ['Software, ERP & websites','SAP, Odoo, Zoho, Tally, Microsoft Dynamics, WordPress, WooCommerce, Shopify'],
+  ['Carpentry boards, laminates & hardware','Egger, Formica, Greenlam, Merino, Blum, Hettich, Häfele'],
+  ['Stretch ceiling & light box','Barrisol, Clipso, Newmat, Samsung LED, Osram, Philips, 3M, Avery Dennison']];
+ return [...groups,...fresh.filter(([n])=>!groups.some(g=>g.name===n)).map(([name,items])=>({name,items}))]};
 
 // wording saved before the new services were added follows them; anything the owner reworded is left alone
+C.brandGroups=upgradeBrands(C.brandGroups,X.brandSet);
 {const n=upgradeServices(data.services?.length?data:{services:FALLBACK.services}).length;
  C.highlights=C.highlights.map(h=>h.value==='8'&&/service/i.test(h.label)?{...h,value:String(n)}:h);
  if(C.heroSubtitle==='IT, multi-brand firewalls, structured cabling, security, LED displays, automation and power solutions.')C.heroSubtitle='IT, firewalls, cabling, security, LED displays, software and websites, automation, power, carpentry and CNC, stretch ceilings and light boxes.';
@@ -523,7 +531,7 @@ C.serviceAreas.forEach(a=>{const s=el('span','','',$('areas'));s.append(icon('pi
 // brands by category
 const split=v=>String(v||'').split(',').map(s=>s.trim()).filter(Boolean);
 const groups=C.brandGroups.map(g=>[g.name,split(g.items)]).filter(g=>g[1].length);
-const gIcon=n=>/led|screen|display/i.test(n)?'led':/firewall/i.test(n)?'it':/server|software/i.test(n)?'software':/network|cabl/i.test(n)?'cabling':/cctv|access|fire|alarm|secur/i.test(n)?'security':/automat|bms/i.test(n)?'automation':/electric|solar|power|ups/i.test(n)?'power':'box3';
+const gIcon=n=>/pbx|telephony/i.test(n)?'cabling':/carpent/i.test(n)?'saw':/ceiling|light box/i.test(n)?'lamp':/website/i.test(n)?'software':/led|screen|display/i.test(n)?'led':/firewall/i.test(n)?'it':/server|software/i.test(n)?'software':/network|cabl/i.test(n)?'cabling':/cctv|access|fire|alarm|secur/i.test(n)?'security':/automat|bms/i.test(n)?'automation':/electric|solar|power|ups/i.test(n)?'power':'box3';
 const showBrands=n=>{[...$('btabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
  $('bgrid').replaceChildren(...groups[n][1].map((x,i)=>{const s=el('span',x);s.style.animationDelay=Math.min(i,15)*35+'ms';return s}))};
 groups.forEach(([name],n)=>{const b=el('button','','',$('btabs'));b.type='button';b.append(icon(gIcon(name)),name);b.onclick=()=>showBrands(n)});
