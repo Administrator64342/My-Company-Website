@@ -1,6 +1,6 @@
 // Change VERSION whenever you want old caches cleared
-const VERSION='site-v33';
-const FILES=['./','./manifest.json','./gallery.json','./services.json','./site-content.json','./mascot.js','./brain.js','./bot-poses.js','./poster.jpg','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png'];
+const VERSION='site-v34';
+const FILES=['./','./manifest.json','./gallery.json','./services.json','./site-content.json','./mascot.js','./brain.js','./bot-poses.js','./poster.jpg','./logo-mark.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(VERSION);
   // a missing file must not stop installation; photos are cached when viewed

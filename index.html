@@ -9,8 +9,8 @@
 <meta property="og:title" content="DJX Technologies | Turnkey IT &amp; Security in UAE">
 <meta property="og:description" content="Cabling, firewalls, CCTV, LED, software, automation and power from one team.">
 <meta name="theme-color" content="#0b1f33">
-<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="manifest" href="./manifest.json">
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>
@@ -142,7 +142,7 @@ footer{background:var(--navy);color:#c3d4ee;padding:40px 0 150px;font-size:14px}
 .chip{min-height:44px;padding:6px 14px;border-radius:9999px;border:1px solid #0a66d6;font-size:13px;font-weight:600}
 @media(prefers-reduced-motion:reduce){.girl-body,#bot.asleep::after{animation:none!important}}
 #chips .chip{flex:0 0 auto}
-#logo{width:34px;height:34px;border-radius:9px}
+#logo{width:44px;height:44px;object-fit:contain}
 .stat strong{font:700 15px "Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;display:block}
 .tile .noart{display:grid;place-items:center;aspect-ratio:16/10;background:linear-gradient(135deg,#06142a,#12407a)}.tile .noart svg{width:40px;height:40px;color:#38d5ff}
 @media(min-width:800px){.steps{grid-template-columns:repeat(var(--n,4),1fr)}}
@@ -392,7 +392,7 @@ document.documentElement.style.setProperty('--blue',C.colorMain);document.docume
 {const h=C.heroTitle,i=h.lastIndexOf(',');if(i>0)$('hTitle').replaceChildren(h.slice(0,i+1)+' ',el('em',h.slice(i+1).trim()));else $('hTitle').textContent=h}
 document.title=C.pageTitle||C.company;document.querySelector('meta[name=description]')?.setAttribute('content',C.pageDescription);
 $('year').textContent=new Date().getFullYear();
-if(safeImg(C.logoImage)){$('logo').src=C.logoImage;$('logo').hidden=false;$('mono').hidden=true;$('logo').onerror=()=>{$('logo').hidden=true;$('mono').hidden=false}}
+if(!C.logoImage)C.logoImage='./logo-mark.png';if(safeImg(C.logoImage)){$('logo').src=C.logoImage;$('logo').hidden=false;$('mono').hidden=true;$('logo').onerror=()=>{$('logo').hidden=true;$('mono').hidden=false}}
 const wa='https://wa.me/'+C.whatsapp.replace(/\D/g,'');
 $('wa').href=$('fabWa').href=wa;
 $('telLink').href='tel:'+C.phone.replace(/\s/g,'');$('mailLink').href='mailto:'+C.email;
